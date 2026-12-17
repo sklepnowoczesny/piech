@@ -1,0 +1,30 @@
+*{box-sizing:border-box}body{margin:0;color:#173b2d;background:#faf9f2;font:16px/1.58 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:4px}img{max-width:100%;display:block}
+main,.top,footer{width:min(92%,1170px);margin:auto}
+.top,nav,footer,.lang,.tools,.search-form{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap}
+.top{justify-content:space-between;padding:18px 0}.top a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
+.lang{gap:9px;color:#516741}.hero{position:relative;background:#173b2d;color:white;isolation:isolate;min-height:clamp(340px,40vw,530px);display:flex;align-items:end;padding:5%}
+.hero img,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:'';background:linear-gradient(10deg,#082114ef,transparent 95%);z-index:-1}
+h1,h2,h3,.hdate,.oferta h3{font:normal clamp(1.7rem,3vw,2.4rem)/1.13 Georgia,serif;margin:0 0 1.2rem}
+h1,.hero h1{font-size:clamp(2.6rem,6.6vw,5.8rem);letter-spacing:-.04em}
+.hero a,button,.asubmit,.search-submit{display:inline-block;background:#d6ef95;color:#163627;padding:.8rem 1rem;margin:4px 5px 4px 0;text-decoration:none;font-weight:600;cursor:pointer;border:none}
+.hero a+a{color:white;background:#143f2e}.hero a:hover,button:hover,button[aria-pressed=true]{color:white;background:#42621e}
+main>div,main>section:not(.hero),footer{border-top:1px solid #cad4c1;margin-top:3rem;padding:2rem 0 0}
+.olinks,.more,.galeria>.wrap,.histwrap,.kontakt>.wrap,.onas>.wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.olinks{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1.4rem 0}
+.olink{display:flex;align-items:center;gap:16px;padding:1.1rem;background:#204a38;color:white;text-decoration:none}.olink:hover{background:#43672b}
+.olink img{width:42px;filter:brightness(0) invert(1)}.olink h2,.post-gallery h3{font:600 1rem/1.3 system-ui;margin:0}
+.more,.galeria>.wrap{grid-template-columns:repeat(4,minmax(0,1fr))}.more img,.post-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:12px}.more .mtop{display:none}
+.oneunit p{margin:0 0 .4rem}.oneunit br:first-child{display:none}.oneunit a{font-weight:600}
+.galtitle,.kontakt>.wrap>.kifull{grid-column:1/-1}.post-history{border-top:1px solid #cad4c1;padding:1rem 0}.hdate{color:#607332}
+.entry-content{max-width:76ch}.entry-content h3{font:600 1.1rem system-ui;margin-top:1.5rem}
+footer{padding-bottom:2rem;font-size:.88rem}.tools{gap:8px;position:sticky;top:0;background:#faf9f2;padding:10px 0;z-index:2}
+button,input,textarea,select{font:inherit;max-width:100%;min-width:0;padding:10px;border:1px solid #b1bfa9;border-radius:4px}
+.tools>*{flex:1 1 200px}.tools button{margin:0}.notice{color:#784916}.info,#count{font-size:.9rem}
+#rows article{display:grid;grid-template-columns:2fr 1fr 1.4fr 1fr 88px;gap:10px;align-items:center;border-top:1px solid #c9d2c2;padding:14px 0}
+#rows article>div:first-child{font-weight:650}small,#rows label{display:block;color:#546652;font-size:.8rem;font-weight:400}
+#rows input{width:100%;background:white;font-size:1rem}.aftertable{margin-top:24px}.aftertable input,.aftertable textarea{margin:3px}.money{font-weight:bold;font-size:1.2rem}.asubmit:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:850px){.olinks,.more,.galeria>.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}nav{gap:12px;font-size:.93rem}.top{flex-wrap:nowrap}.top>a{flex:none}.top img{width:54px}.tools>*{flex-basis:40%}}
+@media(max-width:640px){.olinks,.histwrap,.kontakt>.wrap,.onas>.wrap{grid-template-columns:1fr}.olink{padding:10px}.olink img{width:32px}.hero a{font-size:.88rem}.hero{padding-bottom:25px}.more,.galeria>.wrap{gap:14px}.tools{gap:6px}.tools button{flex-basis:100%}#rows article{grid-template-columns:1fr 1fr}#rows article>div:first-child{grid-column:1/-1}#rows label{display:flex;align-items:center;gap:8px}#rows input{width:75px}.search-form{gap:6px}.search-field{flex:1}.aftertable input:not([type=checkbox]),textarea{width:96%}h3{font-size:1.45rem}}

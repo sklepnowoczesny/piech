@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "tytul": "Drzewa i krzewy liściaste",
+    "url": "https://piech.pl/category/drzewa-krzewy-pojemniki/",
+    "liczba": 463
+  },
+  {
+    "id": 2,
+    "tytul": "Drzewa i krzewy iglaste",
+    "url": "https://piech.pl/category/drzewa-krzewy-iglaste/",
+    "liczba": 202
+  },
+  {
+    "id": 3,
+    "tytul": "Byliny",
+    "url": "https://piech.pl/category/byliny/",
+    "liczba": 281
+  },
+  {
+    "id": 4,
+    "tytul": "Trawy ozdobne i byliny",
+    "url": "https://piech.pl/category/trawy-ozdobne-i-byliny-2/",
+    "liczba": 0
+  },
+  {
+    "id": 5,
+    "tytul": "Krzewy liściaste z gołym korzeniem",
+    "url": "https://piech.pl/category/krzewy-korzen/",
+    "liczba": 0
+  },
+  {
+    "id": 6,
+    "tytul": "Formularz zamówienia - Wszystkie produkty",
+    "url": "https://piech.pl/wszystkie-produkty/",
+    "liczba": 946
+  }
+]

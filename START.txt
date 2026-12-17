@@ -1,0 +1,18 @@
+PIECH.PL    /    DwaKliki • Michał Goluch    /    17.12.2026
+
+1. Rozpakuj ZIP do nowego folderu i otwórz Piech-Claude w Claude Code. Jeśli pracujesz przez GitHub, użyj oddzielnego prywatnego repozytorium i dodaj rozpakowane pliki z zachowaniem struktury.
+2. Wklej wiadomość z PROMPT.txt. Główne instrukcje znajdziesz w CLAUDE.md.
+3. Gotową wersję do pokazania klientce znajdziesz w public/. W folderze jest już działający punkt wyjścia. Wygląd docelowy ma opracować Claude.
+
+Podgląd lokalny
+W katalogu Piech-Claude uruchom polecenie
+python3 -m http.server 8080 --bind 127.0.0.1 --directory public
+Na Windows zamiast python3 możesz użyć py. Otwórz http://127.0.0.1:8080/
+Dwuklik w plik HTML może zablokować wczytanie katalogu JSON.
+
+Twój hosting
+Utwórz pusty, osobny katalog testowy, np. public_html/piech-demo/ albo katalog subdomeny z HTTPS. Skopiuj tam zawartość public/ razem z media/. Nie przenoś folderu materialy ani instrukcji do publicznego katalogu. Zachowaj małe litery w nazwach. Serwer ma zwracać rosliny.json jako application/json. Działa bez WordPressa, npm, PHP i bazy. Nie zastępuj obecnej witryny.
+Włącz ochronę hasłem w panelu hostingu, jeśli podgląd ma być prywatny. Znacznik noindex sam w sobie nie ogranicza dostępu. Sprawdź stronę główną i oferta.html na telefonie po wgraniu.
+
+Zakres
+To wersja do prezentacji. Cennik jest kopią z 17.12.2026. Nie synchronizuje stanów ani cen. Wybór roślin jest lokalny w bieżącej karcie. Formularz nie pobiera danych kontaktowych i nie wysyła zamówień. Oryginalne materiały Piech wykorzystuj w projekcie klientki. Przed publicznym uruchomieniem potwierdź zgodę na publikację materiałów oraz kwestie z materialy/DO-UZGODNIENIA.md.
