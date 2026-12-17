@@ -37,6 +37,7 @@ const el = {
   barList: $('[data-bar-list]'), barListN: $('[data-bar-list-n]'), showN: $('[data-show-n]'),
   deptPick: $('[data-dept-pick]'), deptCur: $('[data-dept-cur]'), info: $('[data-info]'),
   orderMeta: $('[data-order-meta]'), orderMsg: $('[data-order-msg]'), orderActions: $('[data-order-actions]'),
+  recapMeta: $('[data-recap-meta]'), recapTotal: $('[data-recap-total]'), orderForm: $('[data-order-form]'),
 };
 
 const parsePLN = v => {
@@ -336,6 +337,10 @@ function renderList(source) {
   el.barListN.textContent = `(${t.pieces} szt.)`;
   el.orderMeta.textContent = el.listMeta.textContent;
   el.orderActions.hidden = !t.lines;
+  el.recapMeta.textContent = el.listMeta.textContent;
+  el.recapTotal.textContent = sum;
+  if (!t.lines && orderStep > 1) goStep(1, false);
+  else if (orderStep === 3) fillReview();
   document.body.classList.toggle('has-list', t.lines > 0);
   renderSummary(ids, t);
 }
@@ -489,11 +494,12 @@ document.addEventListener('click', e => {
     if (el.sheetList.open) { el.sheetList._goto = true; el.sheetList.close(); }
     history.replaceState(history.state, '', '#zamowienie');
     holdMore = Date.now() + 1500;
+    goStep(store.totals(byId).lines ? 2 : 1, false);
     // ponownie po klatce: zamknięcie arkusza i dorysowanie wierszy mogą przesunąć sekcję
     const land = () => $('#zamowienie').scrollIntoView({ behavior: 'instant' });
     land(); requestAnimationFrame(land); setTimeout(land, 250);
-    $('#zamowienie-t').focus({ preventScroll: true });
-    const box = $('[data-order-summary]');
+    $(`[data-stepbox="${orderStep}"] .c-stepbox__t`).focus({ preventScroll: true });
+    const box = $(`[data-stepbox="${orderStep}"]`);
     box.classList.remove('is-arrived'); void box.offsetWidth; box.classList.add('is-arrived');
     return;
   }
@@ -657,7 +663,7 @@ function buildPrint() {
   const now = new Date();
   const d = now.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
   const h = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
-  const fields = $$('.c-form .c-field > span').map(s => `<div class="c-print__field${s.parentElement.classList.contains('c-field--wide') ? ' c-print__field--wide' : ''}"><span>${esc(s.textContent)}</span></div>`).join('');
+  const fields = $$('.c-form .c-field').map(f => { const v = $('input, textarea', f).value.trim(); return `<div class="c-print__field${f.classList.contains('c-field--wide') ? ' c-print__field--wide' : ''}"><span>${esc($('span', f).textContent)}</span>${v ? `<b>${esc(v)}</b>` : ''}</div>`; }).join('');
   doc.innerHTML = `<header class="c-print__head"><img src="media/logo.png" width="106" height="143" alt=""><div><p class="c-print__addr">24-170 Kurów, ul. Puławska 40<br>droga nr 874 23km/800</p><p class="c-print__addr">+48 572 011 275 · piech@piech.pl<br>www.piech.pl</p></div></header>`
     + `<h1 class="c-print__t">Moja lista</h1>`
     + `<p class="c-print__meta">Wydruk: ${d}, ${h} · ${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.</p>`
@@ -698,6 +704,86 @@ store.subscribe(e => { if (state.only && !e.qty && document.activeElement?.close
 const bar = $('[data-bar]');
 new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1), { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe(bar);
 
+// ---------- Kroki formularza --------------------------------------------------
+// Dane z formularza zostają tylko w polach strony: nie są zapisywane ani wysyłane (podgląd).
+let orderStep = 1;
+const F = name => el.orderForm.elements[name];
+const LBL = name => $('span', F(name).closest('.c-field')).textContent;
+function fieldError(name, msg) {
+  const input = name === 'rodo' ? $('#f-rodo') : F(name);
+  const out = $('#e-' + name);
+  input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  if (out) out.textContent = msg || '';
+}
+function validateData(show = true) {
+  const v = n => F(n).value.trim();
+  const errs = [];
+  if (!v('name')) errs.push(['name', 'Wpisz nazwę firmy albo imię i nazwisko.']);
+  if (!v('phone') && !v('email')) errs.push(['phone', 'Podaj telefon albo mail, żebyśmy mogli się skontaktować.']);
+  if (v('phone') && v('phone').replace(/\D/g, '').length < 9) errs.push(['phone', 'Numer telefonu wygląda na niepełny.']);
+  if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errs.push(['email', 'Sprawdź adres mail, np. nazwa@firma.pl.']);
+  if (v('code') && !/^\d{2}-?\d{3}$/.test(v('code'))) errs.push(['code', 'Kod pocztowy w formacie 00-000.']);
+  if (!show) return !errs.length;
+  ['name', 'phone', 'email', 'code'].forEach(n => fieldError(n, ''));
+  errs.forEach(([n, m]) => fieldError(n, m));
+  const sum = $('[data-errsum]');
+  sum.hidden = !errs.length;
+  sum.innerHTML = errs.length ? `<p><strong>Popraw ${errs.length === 1 ? 'jedno pole' : 'zaznaczone pola'}:</strong></p><ul>${errs.map(([n, m]) => `<li><a href="#f-${n}">${esc(LBL(n))}</a>: ${esc(m)}</li>`).join('')}</ul>` : '';
+  if (errs.length) F(errs[0][0]).focus();
+  return !errs.length;
+}
+function fillReview() {
+  const names = ['name', 'place', 'code', 'street', 'phone', 'email', 'comment'];
+  $('[data-review-data]').innerHTML = names.filter(n => F(n).value.trim()).map(n => `<dt>${esc(LBL(n))}</dt><dd>${esc(F(n).value.trim())}</dd>`).join('');
+  $('[data-review-list]').innerHTML = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => {
+    const p = byId.get(id);
+    return `<li><span class="c-review__name">${nameHTML(p.nazwa)}</span><span class="c-review__meta">${esc(p.pojemnik)}${p.wysokosc ? ' · ' + esc(p.wysokosc) : ''} · ${q} szt. × ${money(p.netto_gr)} PLN</span><span class="c-review__val p-num">${money(q * p.netto_gr)} PLN</span></li>`;
+  }).join('');
+}
+function goStep(n, focus = true) {
+  const t = store.totals(byId);
+  if (n > 1 && !t.lines) n = 1;
+  let invalid = false;
+  if (n === 3 && orderStep !== 3 && !validateData(orderStep === 2)) { n = 2; invalid = orderStep === 2; }
+  orderStep = n;
+  $$('[data-stepbox]').forEach(b => { b.hidden = Number(b.dataset.stepbox) !== n; });
+  $$('.c-steps [data-go-step]').forEach(b => {
+    const k = Number(b.dataset.goStep);
+    b.toggleAttribute('aria-current', k === n);
+    if (k === n) b.setAttribute('aria-current', 'step');
+    b.classList.toggle('is-done', k < n);
+    b.disabled = k > 1 && !t.lines;
+  });
+  if (n === 3) fillReview();
+  $('[data-sendmsg]').hidden = true;
+  if (focus && !invalid) {
+    const sec = $('#zamowienie');
+    if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: 'instant' });
+    $(`[data-stepbox="${n}"] .c-stepbox__t`).focus({ preventScroll: true });
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go-step]');
+  if (!b) return;
+  if (el.sheetList.open) { el.sheetList._goto = true; el.sheetList.close(); }
+  goStep(Number(b.dataset.goStep));
+});
+el.orderForm.addEventListener('input', e => {
+  const n = e.target.name;
+  if (e.target.getAttribute('aria-invalid') === 'true') fieldError(n === 'rodo' ? 'rodo' : n, '');
+});
+el.orderForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (orderStep !== 3) { goStep(orderStep + 1); return; }
+  const rodo = $('#f-rodo');
+  if (!rodo.checked) { fieldError('rodo', 'Zaznacz zgodę, aby wysłać zamówienie.'); rodo.focus(); return; }
+  fieldError('rodo', '');
+  const msg = $('[data-sendmsg]');
+  msg.hidden = false;
+  msg.innerHTML = `<p><strong>Podgląd projektu · Wysyłka zamówień jest wyłączona.</strong></p><p>To zamówienie nie zostało wysłane. W tej wersji możesz je wydrukować lub zapisać jako PDF i przesłać na <a href="mailto:piech@piech.pl">piech@piech.pl</a>.</p><p><button type="button" class="p-btn p-btn--line" data-print>Drukuj / zapisz PDF</button></p>`;
+  $('[data-print]', msg).addEventListener('click', () => { buildPrint(); setTimeout(() => print(), 50); });
+});
+
 // ---------- Start --------------------------------------------------------------
 readURL();
 syncControls();
@@ -711,6 +797,7 @@ fetch('data/rosliny.json')
     fillDeptCounts();
     render();
     renderList();
+    goStep(1, false);
     $('.c-results').removeAttribute('aria-busy');
     const u = new URLSearchParams(location.search);
     if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();

@@ -190,6 +190,18 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 .p-social a { display: grid; place-items: center; width: 36px; height: 36px; }
 .p-social svg { width: 18px; height: 18px; fill: currentColor; }
 
+/* Pasek kontaktu i języków nad nagłówkiem */
+.p-top { background: var(--p-forest); color: var(--p-on-dark); font-size: .875rem; }
+.p-top__in { display: flex; align-items: center; gap: 1.5rem; min-height: 40px; }
+.p-top__link { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; color: var(--p-on-dark); text-decoration: none; }
+.p-top__link:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.p-top__link svg { width: 16px; height: 16px; color: var(--p-leaf); flex: none; }
+.p-top__lang { margin-left: auto; gap: 0; }
+.p-top__lang a, .p-top__lang span { display: grid; place-items: center; min-width: 40px; min-height: 40px; padding: 0 .4rem; text-transform: uppercase; font-weight: 600; letter-spacing: .02em; color: var(--p-on-dark); text-decoration: none; }
+.p-top__lang span { color: var(--p-forest); background: var(--p-leaf); }
+.p-top__lang a:hover { background: var(--p-forest-3); }
+@media (max-width: 640px) { .p-top__tel { display: none; } .p-top__in { gap: 1rem; } }
+
 .p-head {
   position: sticky; top: 0; z-index: 40;
   background: color-mix(in srgb, var(--p-paper) 92%, transparent);
@@ -274,11 +286,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 .p-drawer nav ul { list-style: none; margin: 1rem 0 1.5rem; padding: 0; }
 .p-drawer nav a {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: .7rem 0; font-family: var(--p-serif); font-weight: 500; font-size: clamp(2.25rem, 11vw, 3.5rem);
-  line-height: 1; letter-spacing: -.035em; text-decoration: none; border-bottom: 1px solid var(--p-forest-3);
+  min-height: 56px; padding: .6rem 0; font-family: var(--p-sans); font-weight: 500; font-size: 1.25rem;
+  line-height: 1.2; letter-spacing: 0; text-decoration: none; border-bottom: 1px solid var(--p-forest-3);
 }
 .p-drawer nav a span::first-letter { text-transform: uppercase; }
-.p-drawer nav a svg { width: 26px; height: 26px; color: var(--p-leaf); flex: none; transition: transform .3s var(--p-ease); }
+.p-drawer nav a svg { width: 22px; height: 22px; color: var(--p-leaf); flex: none; transition: transform .3s var(--p-ease); }
 .p-drawer nav a:hover svg { transform: translateX(4px); }
 .p-drawer__offer {
   display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 0 1.25rem;
@@ -331,6 +343,11 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 .p-foot__col p { margin: 0 0 .75rem; line-height: 1.55; }
 .p-foot__addr { color: var(--p-on-dark); }
 .p-foot .p-lang { margin-left: -.5rem; }
+.p-soc { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.p-foot__col .p-soc a { display: inline-flex; align-items: center; gap: .75rem; padding: .25rem 0; text-decoration: none; }
+.p-soc svg { width: 40px; height: 40px; padding: 9px; border: 1px solid var(--p-forest-3); color: var(--p-white); flex: none; transition: background-color .2s, border-color .2s, color .2s; }
+.p-soc a:hover svg { background: var(--p-leaf); border-color: var(--p-leaf); color: var(--p-forest); }
+.p-soc a:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .p-foot__note {
   display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 1.25rem 0 calc(1.5rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--p-forest-3); color: var(--p-on-dark-2); font-size: .8125rem;
@@ -362,3 +379,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
   .p-head, .p-foot, .p-skip { display: none !important; }
   body { background: #fff; }
 }
+
+/* Informacja: brak sprzedaży wysyłkowej */
+.p-noship { display: flex; align-items: center; gap: .75rem; margin: 1rem 0 0; padding: .75rem 1rem; border: 2px solid currentColor; font-size: .9375rem; line-height: 1.3; }
+.p-noship svg { width: 30px; height: 30px; flex: none; color: #b5452a; }
+.p-noship strong { font-weight: 700; letter-spacing: .01em; }
+.p-dark .p-noship { border-color: var(--p-forest-3); background: var(--p-forest-2); color: var(--p-white); }
+.p-dark .p-noship svg { color: #f08a6b; }

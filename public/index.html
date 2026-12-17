@@ -43,7 +43,7 @@
     { "@type": "ContactPoint", "contactType": "sales", "telephone": "+48572011275", "areaServed": "PL" },
     { "@type": "ContactPoint", "contactType": "sales", "name": "Eksport", "telephone": ["+48780031730", "+48602553543"] }
   ],
-  "sameAs": ["https://www.facebook.com/szkolkipiech", "https://uk.pinterest.com/szkolkapiech/", "https://instagram.com/szkolkapiech/"]
+  "sameAs": ["https://www.facebook.com/szkolkipiech", "https://instagram.com/szkolkapiech/"]
 }
 </script>
 <script type="module" src="js/site.js"></script>
@@ -53,6 +53,13 @@
 <a class="p-skip" href="#tresc">Przejdź do treści</a>
 
 
+<div class="p-top">
+  <div class="p-wrap p-top__in">
+    <a class="p-top__link" href="mailto:piech@piech.pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>piech@piech.pl</span></a>
+    <a class="p-top__link p-top__tel" href="tel:+48572011275"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>+48 572 011 275</span></a>
+    <div class="p-lang p-top__lang" aria-label="Język"><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a></div>
+  </div>
+</div>
 <header class="p-head" data-head>
   <div class="p-wrap">
     <a class="p-logo" href="index.html" title="Piech"><img src="media/logo.png" width="106" height="143" alt="Piech"></a>
@@ -65,7 +72,6 @@
       </ul>
     </nav>
     <div class="p-head__cta">
-      <a class="p-head__tel" href="tel:+48572011275">+48 572 011 275</a>
       <a class="p-head__offer" href="oferta.html"><span>Oferta</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
     </div>
@@ -147,14 +153,15 @@
           <button type="submit" class="h-search__submit" aria-label="Wyszukaj produkty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
         </form>
         <p class="h-offer__b2b">Jesteś firmą? <a class="p-link" href="#wspolpraca">Warunki sprzedaży</a></p>
+        <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
       </div>
       <ul class="h-depts" role="list" data-dept-counts>
-        <li><a class="h-dept" href="oferta.html?dzial=1" data-from-home><span class="h-dept__name">Drzewa i krzewy liściaste</span><span class="h-dept__n p-num" data-count="1"></span></a></li>
-        <li><a class="h-dept" href="oferta.html?dzial=2" data-from-home><span class="h-dept__name">Drzewa i krzewy iglaste</span><span class="h-dept__n p-num" data-count="2"></span></a></li>
-        <li><a class="h-dept" href="oferta.html?dzial=3" data-from-home><span class="h-dept__name">Byliny</span><span class="h-dept__n p-num" data-count="3"></span></a></li>
-        <li><a class="h-dept" href="oferta.html?dzial=4" data-from-home><span class="h-dept__name">Trawy ozdobne i byliny</span><span class="h-dept__n p-num" data-count="4"></span></a></li>
-        <li><a class="h-dept" href="oferta.html?dzial=5" data-from-home><span class="h-dept__name">Krzewy liściaste z gołym korzeniem</span><span class="h-dept__n p-num" data-count="5"></span></a></li>
-        <li><a class="h-dept h-dept--all" href="oferta.html?dzial=6" data-from-home><span class="h-dept__name">Formularz zamówienia - Wszystkie produkty</span><span class="h-dept__n p-num" data-count="6"></span></a></li>
+        <li><a class="h-dept" href="oferta.html?dzial=1" data-from-home><img class="h-dept__ico" src="media/d1.svg" width="40" height="40" alt=""><span class="h-dept__name">Drzewa i krzewy liściaste</span><span class="h-dept__n p-num" data-count="1"></span></a></li>
+        <li><a class="h-dept" href="oferta.html?dzial=2" data-from-home><img class="h-dept__ico" src="media/d2.svg" width="40" height="40" alt=""><span class="h-dept__name">Drzewa i krzewy iglaste</span><span class="h-dept__n p-num" data-count="2"></span></a></li>
+        <li><a class="h-dept" href="oferta.html?dzial=3" data-from-home><img class="h-dept__ico" src="media/d3.svg" width="40" height="40" alt=""><span class="h-dept__name">Byliny</span><span class="h-dept__n p-num" data-count="3"></span></a></li>
+        <li><a class="h-dept" href="oferta.html?dzial=4" data-from-home><img class="h-dept__ico" src="media/d4.svg" width="40" height="40" alt=""><span class="h-dept__name">Trawy ozdobne i byliny</span><span class="h-dept__n p-num" data-count="4"></span></a></li>
+        <li><a class="h-dept" href="oferta.html?dzial=5" data-from-home><img class="h-dept__ico" src="media/d5.svg" width="40" height="40" alt=""><span class="h-dept__name">Krzewy liściaste z gołym korzeniem</span><span class="h-dept__n p-num" data-count="5"></span></a></li>
+        <li><a class="h-dept h-dept--all" href="oferta.html?dzial=6" data-from-home><span class="h-dept__ico h-dept__ico--all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="h-dept__name">Formularz zamówienia - Wszystkie produkty</span><span class="h-dept__n p-num" data-count="6"></span></a></li>
       </ul>
     </div>
   </section>
@@ -166,7 +173,7 @@
       <div class="h-terms__col">
         <h3 class="p-h3">Zamówienia</h3>
         <p>Zamówienia prosimy składać pisemnie za pośrednictwem formularza na stronie <a href="oferta.html">WWW.PIECH.PL</a> lub poprzez e-mail ( <a href="mailto:piech@piech.pl">piech@piech.pl</a> ). W przypadku odbioru większych ilości materiału prosimy o wcześniejszy kontakt.</p>
-        <p class="h-terms__strong"><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
+        <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
       </div>
       <div class="h-terms__col">
         <h3 class="p-h3">Ceny</h3>
@@ -413,10 +420,9 @@
       </div>
       <nav class="p-foot__col" aria-label="Linki w stopce">
         <h2 class="p-foot__h">Obserwuj</h2>
-        <ul>
-          <li><a href="https://www.facebook.com/szkolkipiech">Piech Facebook</a></li>
-          <li><a href="https://uk.pinterest.com/szkolkapiech/">Piech Pinterest</a></li>
-          <li><a href="https://instagram.com/szkolkapiech/">Piech Instagram</a></li>
+        <ul class="p-soc">
+          <li><a href="https://www.facebook.com/szkolkipiech" title="Piech Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21h2.9z"/></svg><span>Facebook</span></a></li>
+          <li><a href="https://instagram.com/szkolkapiech/" title="Piech Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
         </ul>
       </nav>
       <div class="p-foot__col">

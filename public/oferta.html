@@ -22,6 +22,13 @@
 <a class="p-skip" href="#produkty">Przejdź do produktów</a>
 
 
+<div class="p-top">
+  <div class="p-wrap p-top__in">
+    <a class="p-top__link" href="mailto:piech@piech.pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>piech@piech.pl</span></a>
+    <a class="p-top__link p-top__tel" href="tel:+48572011275"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>+48 572 011 275</span></a>
+    <div class="p-lang p-top__lang" aria-label="Język"><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a></div>
+  </div>
+</div>
 <header class="p-head" data-head>
   <div class="p-wrap">
     <a class="p-logo" href="index.html" title="Piech"><img src="media/logo.png" width="106" height="143" alt="Piech"></a>
@@ -34,7 +41,6 @@
       </ul>
     </nav>
     <div class="p-head__cta">
-      <a class="p-head__tel" href="tel:+48572011275">+48 572 011 275</a>
       <a class="p-head__offer" href="oferta.html" aria-current="page"><span>Oferta</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
     </div>
@@ -213,6 +219,7 @@
           <div class="c-list__foot" data-list-foot>
             <p class="c-total"><span>Wartość zamówienia:</span> <strong class="p-num"><span data-total>0,00</span> PLN</strong></p>
             <p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
+            <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
             <div class="c-list__actions">
               <a class="p-btn c-list__go" href="#zamowienie" data-goto-form><span>Przejdź do formularza</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
@@ -228,35 +235,87 @@
   <section class="c-order" id="zamowienie" aria-labelledby="zamowienie-t">
     <div class="p-wrap">
       <div class="c-order__head">
-        <h2 id="zamowienie-t" class="p-h2" tabindex="-1">Moja lista</h2>
+        <h2 id="zamowienie-t" class="p-h2" tabindex="-1">Formularz zamówienia</h2>
         <p class="c-order__meta p-num" data-order-meta></p>
         <a class="c-order__back" href="#produkty" data-back-results><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Wróć do wyników</a>
       </div>
-    </div>
-    <div class="p-wrap c-order__grid">
-      <div class="c-order__summary" data-order-summary>
-        <div data-summary></div>
-        <div class="c-order__actions" data-order-actions>
-          <button type="button" class="p-btn" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Drukuj / zapisz PDF</button>
-          <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
+      <ol class="c-steps" aria-label="Kroki zamówienia">
+        <li><button type="button" data-go-step="1"><b>1</b><span>Moja lista</span></button></li>
+        <li><button type="button" data-go-step="2"><b>2</b><span>Dane do zamówienia</span></button></li>
+        <li><button type="button" data-go-step="3"><b>3</b><span>Sprawdź i wyślij</span></button></li>
+      </ol>
+
+      <div class="c-stepbox" data-stepbox="1">
+        <h3 class="c-stepbox__t" tabindex="-1">Moja lista</h3>
+        <div class="c-order__summary" data-order-summary>
+          <div data-summary></div>
+          <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
+          <div class="c-order__actions" data-order-actions>
+            <button type="button" class="p-btn c-next" data-go-step="2"><span>Dalej: dane do zamówienia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <button type="button" class="p-btn p-btn--line" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Drukuj / zapisz PDF</button>
+            <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
+          </div>
+          <p class="c-list__msg" data-order-msg role="status" aria-live="polite"></p>
         </div>
-        <p class="c-list__msg" data-order-msg role="status" aria-live="polite"></p>
       </div>
-      <form class="c-form" aria-describedby="form-note" onsubmit="return false">
-        <h3 class="c-form__t">Dane do zamówienia</h3>
-        <p id="form-note" class="c-notice">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>
-        <div class="c-form__grid">
-          <label class="c-field"><span>Nazwa firmy (Imię i nazwisko)</span><input type="text" name="name" disabled></label>
-          <label class="c-field"><span>Miejscowość</span><input type="text" name="place" disabled></label>
-          <label class="c-field"><span>Kod pocztowy</span><input type="text" name="code" disabled></label>
-          <label class="c-field"><span>Ulica i numer lokalu</span><input type="text" name="street" disabled></label>
-          <label class="c-field"><span>Telefon</span><input type="text" name="phone" disabled></label>
-          <label class="c-field"><span>Mail</span><input type="text" name="email" disabled></label>
-          <label class="c-field c-field--wide"><span>Uwagi do zamówienia</span><textarea name="comment" rows="4" disabled></textarea></label>
+
+      <form class="c-form" data-order-form novalidate onsubmit="return false" aria-describedby="form-note">
+        <div class="c-stepbox" data-stepbox="2" hidden>
+          <div class="c-stepbox__grid">
+            <div>
+              <h3 class="c-stepbox__t" tabindex="-1">Dane do zamówienia</h3>
+              <p id="form-note" class="c-notice">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>
+              <div class="c-errsum" data-errsum role="alert" hidden></div>
+              <div class="c-form__grid">
+          <label class="c-field"><span>Nazwa firmy (Imię i nazwisko)</span><input type="text" name="name" autocomplete="organization" id="f-name" aria-describedby="e-name"><em class="c-field__err" id="e-name"></em></label>
+          <label class="c-field"><span>Miejscowość</span><input type="text" name="place" autocomplete="address-level2" id="f-place" aria-describedby="e-place"><em class="c-field__err" id="e-place"></em></label>
+          <label class="c-field"><span>Kod pocztowy</span><input type="text" name="code" autocomplete="postal-code" id="f-code" aria-describedby="e-code" inputmode="numeric"><em class="c-field__err" id="e-code"></em></label>
+          <label class="c-field"><span>Ulica i numer lokalu</span><input type="text" name="street" autocomplete="street-address" id="f-street" aria-describedby="e-street"><em class="c-field__err" id="e-street"></em></label>
+          <label class="c-field"><span>Telefon</span><input type="tel" name="phone" autocomplete="tel" id="f-phone" aria-describedby="e-phone"><em class="c-field__err" id="e-phone"></em></label>
+          <label class="c-field"><span>Mail</span><input type="email" name="email" autocomplete="email" id="f-email" aria-describedby="e-email"><em class="c-field__err" id="e-email"></em></label>
+          <label class="c-field c-field--wide"><span>Uwagi do zamówienia</span><textarea name="comment" autocomplete="off" id="f-comment" aria-describedby="e-comment" rows="4"></textarea><em class="c-field__err" id="e-comment"></em></label>
+              </div>
+              <div class="c-stepnav">
+                <button type="button" class="p-btn p-btn--line" data-go-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Wstecz</button>
+                <button type="button" class="p-btn c-next" data-go-step="3"><span>Dalej: sprawdź zamówienie</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </div>
+            </div>
+            <aside class="c-recap" aria-label="Moja lista">
+              <p class="c-recap__t">Moja lista</p>
+              <p class="c-recap__meta p-num" data-recap-meta></p>
+              <p class="c-recap__sum p-num"><span data-recap-total>0,00</span> PLN</p>
+              <p class="c-recap__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
+              <button type="button" class="c-textbtn" data-go-step="1">Zmień listę</button>
+              <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
+            </aside>
+          </div>
         </div>
-        <p class="c-total c-total--form"><span>Wartość zamówienia:</span> <strong class="p-num"><span id="suma">0,00</span> <b>PLN</b></strong></p>
-        <label class="c-rodo"><input type="checkbox" name="rodo" disabled><span>Zezwalam zgodę na przetwarzanie przez piech.pl moich danych osobowych w celu realizacji kontaktu i oświadczam, że zapoznałem/am się z <a href="https://piech.pl/polityka-prywatnosci/" title="Polityka prywatności" target="_blank" rel="noopener">polityką prywatności</a>.</span></label>
-        <button class="p-btn" type="submit" disabled>Wyślij</button>
+
+        <div class="c-stepbox" data-stepbox="3" hidden>
+          <h3 class="c-stepbox__t" tabindex="-1">Sprawdź i wyślij</h3>
+          <div class="c-review">
+            <div class="c-review__col">
+              <div class="c-review__h"><h4>Dane do zamówienia</h4><button type="button" class="c-textbtn" data-go-step="2">Zmień</button></div>
+              <dl class="c-review__dl" data-review-data></dl>
+            </div>
+            <div class="c-review__col">
+              <div class="c-review__h"><h4>Moja lista</h4><button type="button" class="c-textbtn" data-go-step="1">Zmień</button></div>
+              <ol class="c-review__list" data-review-list></ol>
+              <p class="c-total c-total--form"><span>Wartość zamówienia:</span> <strong class="p-num"><span id="suma">0,00</span> <b>PLN</b></strong></p>
+              <p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
+              <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
+            </div>
+          </div>
+          <div class="c-send">
+            <label class="c-rodo"><input type="checkbox" name="rodo" id="f-rodo"><span>Zezwalam zgodę na przetwarzanie przez piech.pl moich danych osobowych w celu realizacji kontaktu i oświadczam, że zapoznałem/am się z <a href="https://piech.pl/polityka-prywatnosci/" title="Polityka prywatności" target="_blank" rel="noopener">polityką prywatności</a>.</span></label>
+            <em class="c-field__err" id="e-rodo"></em>
+            <div class="c-stepnav">
+              <button type="button" class="p-btn p-btn--line" data-go-step="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Wstecz</button>
+              <button class="p-btn c-next" type="submit" data-send><span>Wyślij</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="c-sendmsg" data-sendmsg role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
       </form>
     </div>
   </section>
@@ -267,7 +326,7 @@
       <div class="h-terms__col">
         <h3 class="p-h3">Zamówienia</h3>
         <p>Zamówienia prosimy składać pisemnie za pośrednictwem formularza na stronie <a href="index.html">WWW.PIECH.PL</a> lub poprzez e-mail ( <a href="mailto:piech@piech.pl">piech@piech.pl</a> ). W przypadku odbioru większych ilości materiału prosimy o wcześniejszy kontakt.</p>
-        <p class="h-terms__strong"><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
+        <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
       </div>
       <div class="h-terms__col">
         <h3 class="p-h3">Ceny</h3>
@@ -311,10 +370,9 @@
       </div>
       <nav class="p-foot__col" aria-label="Linki w stopce">
         <h2 class="p-foot__h">Obserwuj</h2>
-        <ul>
-          <li><a href="https://www.facebook.com/szkolkipiech">Piech Facebook</a></li>
-          <li><a href="https://uk.pinterest.com/szkolkapiech/">Piech Pinterest</a></li>
-          <li><a href="https://instagram.com/szkolkapiech/">Piech Instagram</a></li>
+        <ul class="p-soc">
+          <li><a href="https://www.facebook.com/szkolkipiech" title="Piech Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.6V21h2.9z"/></svg><span>Facebook</span></a></li>
+          <li><a href="https://instagram.com/szkolkapiech/" title="Piech Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
         </ul>
       </nav>
       <div class="p-foot__col">

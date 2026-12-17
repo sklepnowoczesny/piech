@@ -57,3 +57,14 @@ Nie zmieniono położenia wyszukiwarki na stronie głównej: na pierwszym ekrani
 - Testy na lokalnym serwerze bez kompresji; na hostingu z gzip/brotli wyniki mogą być lepsze.
 - Nie testowano na fizycznych telefonach ani w Safari/Firefox — tylko Chromium z emulacją szerokości.
 - Brak pełnej bazy polskich synonimów: wyszukiwanie działa po nazwie łacińskiej, pojemniku i wysokości (bez polskich znaków diakrytycznych w porównaniu).
+
+## Runda 5 (17.12.2026)
+
+Zmiany: kroki formularza (lista → dane → sprawdzenie), pasek z mailem, telefonem i językami, nowa animacja trasy na mapie, ikony działów i serwisów w stopce, bez Pinteresta, wyraźny komunikat o braku sprzedaży wysyłkowej, mniejsze litery w menu mobilnym.
+
+Testy uruchomione lokalnie (Playwright, Chromium) przy 1440×900 i 390×844:
+- akceptacja: Acer z głównej, 2× C45 + 1× Nanum, Abies i zmiana działu → 3 szt., 760,00 PLN; odświeżenie; usunięcie pozycji; pusty dział; brak wyników; brak przewijania w bok; brak błędów konsoli;
+- formularz: krok 2 bez danych pokazuje podsumowanie błędów i fokus na pierwszym polu; po wypełnieniu krok 3 pokazuje dane, 2 pozycje i 760,00; bez zgody komunikat; ze zgodą komunikat podglądu bez wysyłki; w sessionStorage tylko lista, bez danych formularza;
+- główna: liczniki działów 463/202/281, puste działy bez liczby.
+
+Nie testowano: 360 i 768 px w tej rundzie, czytniki ekranu, Safari/Firefox, wydruk na fizycznej drukarce.
