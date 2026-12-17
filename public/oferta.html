@@ -134,27 +134,39 @@
             <button type="button" class="p-close c-only-dialog" data-close-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Zamknij</button>
           </div>
           <div class="c-filters__body">
-          <fieldset class="c-fs">
-            <legend>Pojemnik</legend>
-            <div class="c-opts" data-facet="poj"></div>
-          </fieldset>
-          <fieldset class="c-fs">
-            <legend>Wysokość</legend>
-            <div class="c-opts" data-facet="wys"></div>
-            <p class="c-fs__note">Według podanej wysokości rośliny. Bez form piennych (Pa), bonsai i pozycji bez wysokości.</p>
-          </fieldset>
-          <fieldset class="c-fs">
-            <legend>Forma</legend>
-            <div class="c-opts" data-facet="forma"></div>
-          </fieldset>
-          <fieldset class="c-fs">
-            <legend>Cena netto [PLN]</legend>
-            <div class="c-price">
-              <label><span>od</span><input type="text" inputmode="decimal" id="cmin" autocomplete="off" placeholder="0"></label>
-              <label><span>do</span><input type="text" inputmode="decimal" id="cmax" autocomplete="off" placeholder="bez limitu"></label>
-            </div>
-          </fieldset>
-          <fieldset class="c-fs">
+          <details class="c-acc" data-acc="poj" open>
+            <summary><span class="c-acc__t">Pojemnik</span><span class="c-acc__n p-num" data-acc-n="poj" hidden></span><svg class="c-acc__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <fieldset class="c-fs">
+              <legend class="p-sr">Pojemnik</legend>
+              <div class="c-opts" data-facet="poj"></div>
+            </fieldset>
+          </details>
+          <details class="c-acc" data-acc="wys" open>
+            <summary><span class="c-acc__t">Wysokość</span><span class="c-acc__n p-num" data-acc-n="wys" hidden></span><svg class="c-acc__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <fieldset class="c-fs">
+              <legend class="p-sr">Wysokość</legend>
+              <div class="c-opts" data-facet="wys"></div>
+              <p class="c-fs__note">Według podanej wysokości rośliny. Bez form piennych (Pa), bonsai i pozycji bez wysokości.</p>
+            </fieldset>
+          </details>
+          <details class="c-acc" data-acc="forma" open>
+            <summary><span class="c-acc__t">Forma</span><span class="c-acc__n p-num" data-acc-n="forma" hidden></span><svg class="c-acc__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <fieldset class="c-fs">
+              <legend class="p-sr">Forma</legend>
+              <div class="c-opts" data-facet="forma"></div>
+            </fieldset>
+          </details>
+          <details class="c-acc" data-acc="cena" open>
+            <summary><span class="c-acc__t">Cena netto [PLN]</span><span class="c-acc__n p-num" data-acc-n="cena" hidden></span><svg class="c-acc__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+            <fieldset class="c-fs">
+              <legend class="p-sr">Cena netto [PLN]</legend>
+              <div class="c-price">
+                <label><span>od</span><input type="text" inputmode="decimal" id="cmin" autocomplete="off" placeholder="0"></label>
+                <label><span>do</span><input type="text" inputmode="decimal" id="cmax" autocomplete="off" placeholder="bez limitu"></label>
+              </div>
+            </fieldset>
+          </details>
+          <fieldset class="c-fs c-fs--more">
             <legend class="p-sr">Pozostałe</legend>
             <label class="c-check"><input type="checkbox" id="nowe"><span>Tylko nowości (NEW)</span><span class="c-check__n p-num" data-new-count></span></label>
             <label class="c-check"><input type="checkbox" id="only"><span>Tylko wybrane pozycje</span></label>
@@ -192,7 +204,7 @@
             <h2 id="lista-t" class="c-panel__t">Moja lista</h2>
             <button type="button" class="p-close c-only-dialog" data-close-list><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Wróć do wyników</button>
           </div>
-          <p class="c-list__meta p-num" data-list-meta></p>
+          <div class="c-list__bar"><p class="c-list__meta p-num" data-list-meta></p><button type="button" class="c-textbtn" data-clear-list>Wyczyść listę</button></div>
           <ol class="c-list__items" data-list-items role="list"></ol>
           <div class="c-list__empty" data-list-empty>
             <p><strong>Lista jest pusta.</strong></p>
@@ -202,10 +214,9 @@
             <p class="c-total"><span>Wartość zamówienia:</span> <strong class="p-num"><span data-total>0,00</span> PLN</strong></p>
             <p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
             <div class="c-list__actions">
-              <a class="p-btn" href="#zamowienie" data-goto-form>Przejdź do formularza</a>
+              <a class="p-btn c-list__go" href="#zamowienie" data-goto-form><span>Przejdź do formularza</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
-              <button type="button" class="p-btn p-btn--line" data-print>Drukuj</button>
-              <button type="button" class="c-textbtn" data-clear-list>Wyczyść listę</button>
+              <button type="button" class="p-btn p-btn--line" data-print>Drukuj / PDF</button>
             </div>
             <p class="c-list__msg" data-list-msg role="status" aria-live="polite"></p>
           </div>
@@ -215,12 +226,24 @@
   </section>
 
   <section class="c-order" id="zamowienie" aria-labelledby="zamowienie-t">
+    <div class="p-wrap">
+      <div class="c-order__head">
+        <h2 id="zamowienie-t" class="p-h2" tabindex="-1">Moja lista</h2>
+        <p class="c-order__meta p-num" data-order-meta></p>
+        <a class="c-order__back" href="#produkty" data-back-results><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Wróć do wyników</a>
+      </div>
+    </div>
     <div class="p-wrap c-order__grid">
-      <div class="c-order__summary">
-        <h2 id="zamowienie-t" class="p-h2">Moja lista</h2>
+      <div class="c-order__summary" data-order-summary>
         <div data-summary></div>
+        <div class="c-order__actions" data-order-actions>
+          <button type="button" class="p-btn" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Drukuj / zapisz PDF</button>
+          <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
+        </div>
+        <p class="c-list__msg" data-order-msg role="status" aria-live="polite"></p>
       </div>
       <form class="c-form" aria-describedby="form-note" onsubmit="return false">
+        <h3 class="c-form__t">Dane do zamówienia</h3>
         <p id="form-note" class="c-notice">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>
         <div class="c-form__grid">
           <label class="c-field"><span>Nazwa firmy (Imię i nazwisko)</span><input type="text" name="name" disabled></label>
@@ -259,6 +282,7 @@
   <button type="button" class="c-dock__btn" id="list" data-open-list aria-haspopup="dialog">
     <span class="c-dock__l"><span class="c-dock__t">Moja lista</span><span class="c-dock__n p-num" data-dock-count>0 szt.</span></span>
     <span class="c-dock__sum p-num"><span data-dock-total>0,00</span> PLN</span>
+    <span class="c-dock__go"><span>Zobacz listę</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
   </button>
 </div>
 

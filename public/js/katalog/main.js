@@ -36,6 +36,7 @@ const el = {
   sheetFilters: $('#sheet-filters'), sheetList: $('#sheet-list'),
   barList: $('[data-bar-list]'), barListN: $('[data-bar-list-n]'), showN: $('[data-show-n]'),
   deptPick: $('[data-dept-pick]'), deptCur: $('[data-dept-cur]'), info: $('[data-info]'),
+  orderMeta: $('[data-order-meta]'), orderMsg: $('[data-order-msg]'), orderActions: $('[data-order-actions]'),
 };
 
 const parsePLN = v => {
@@ -87,15 +88,15 @@ function syncControls() {
   if (opt) el.deptCur.innerHTML = `<span>${esc(DZIALY[state.dzial])}</span> <span class="c-pick__n p-num">${esc(opt.dataset.n ?? '')}</span>`;
 }
 
-// Liczby pozycji w działach z cennika: zakładki, lista wyboru (puste działy pokazują 0)
+// Liczby pozycji w działach z cennika: zakładki, lista wyboru (puste działy bez liczby)
 function fillDeptCounts() {
   const n = { 6: plants.length };
   for (const p of plants) n[p.dzial] = (n[p.dzial] || 0) + 1;
-  $$('[data-count]').forEach(e => { e.textContent = String(n[e.dataset.count] || 0); });
+  $$('[data-count]').forEach(e => { e.textContent = n[e.dataset.count] ? String(n[e.dataset.count]) : ''; });
   [...el.deptPick.options].forEach(o => {
     const k = n[o.value] || 0;
-    o.dataset.n = String(k);
-    o.textContent = `${DZIALY[o.value]} (${k})`;
+    o.dataset.n = k ? String(k) : '';
+    o.textContent = k ? `${DZIALY[o.value]} (${k})` : DZIALY[o.value];
   });
 }
 
@@ -267,6 +268,8 @@ function renderFacets() {
   facet('forma', FORMA, (p, d) => p.forma.has(d.id));
   el.newCount.textContent = plants.filter(p => passes(p, 'nowe') && p.isNew).length;
   [el.cmin, el.cmax, el.nowe].forEach(i => { i.disabled = state.only; });
+  const accN = { poj: state.poj.size, wys: state.wys.size, forma: state.forma.size, cena: (state.cmin != null) + (state.cmax != null) };
+  $$('[data-acc-n]').forEach(b => { const k = accN[b.dataset.accN]; b.hidden = !k; b.textContent = k ? `wybrano ${k}` : ''; });
   const c = activeFilterCount();
   el.filterCount.hidden = !c;
   el.filterCount.textContent = c;
@@ -331,19 +334,45 @@ function renderList(source) {
   el.dockCount.textContent = `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.`;
   el.dockTotal.textContent = sum;
   el.barListN.textContent = `(${t.pieces} szt.)`;
+  el.orderMeta.textContent = el.listMeta.textContent;
+  el.orderActions.hidden = !t.lines;
   document.body.classList.toggle('has-list', t.lines > 0);
   renderSummary(ids, t);
 }
 
 function renderSummary(ids, t) {
+  let tbl = el.summary.querySelector('.c-sum');
   if (!ids.length) {
-    el.summary.innerHTML = `<p class="c-summary__empty">Lista jest pusta. <a href="#produkty">Wybierz produkty</a></p>`;
+    el.summary.innerHTML = `<div class="c-summary__empty"><p><strong>Lista jest pusta.</strong></p><p>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p><p><a class="p-btn" href="#produkty" data-back-results>Wybierz produkty</a></p></div>`;
     return;
   }
-  el.summary.innerHTML = `<table class="c-sum"><caption class="p-sr">Wybrane pozycje</caption><thead><tr><th scope="col">Gatunek, odmiana</th><th scope="col">Pojemnik [L]</th><th scope="col">Wysokość [CM]</th><th scope="col" class="c-num">Ilość</th><th scope="col" class="c-num">Cena</th><th scope="col" class="c-num">Wartość</th></tr></thead><tbody>`
-    + ids.map(id => { const p = byId.get(id), q = store.getQty(id); return `<tr><th scope="row">${nameHTML(p.nazwa)}</th><td data-l="Pojemnik [L]">${esc(p.pojemnik)}</td><td data-l="Wysokość [CM]">${esc(p.wysokosc)}</td><td class="c-num p-num" data-l="Ilość">${q} szt.</td><td class="c-num p-num" data-l="Cena">${money(p.netto_gr)}</td><td class="c-num p-num" data-l="Wartość">${money(q * p.netto_gr)}</td></tr>`; }).join('')
-    + `</tbody><tfoot><tr><th scope="row" colspan="5">Wartość zamówienia:</th><td class="c-num p-num">${money(t.grosze)} PLN</td></tr></tfoot></table>`
-    + `<p class="c-summary__edit"><button type="button" class="p-btn p-btn--line" data-open-list data-edit-list>Zmień ilości</button></p>`;
+  if (!tbl) {
+    el.summary.innerHTML = `<table class="c-sum"><caption class="p-sr">Wybrane pozycje</caption><thead><tr><th scope="col" class="c-sum__lp">Lp.</th><th scope="col">Gatunek, odmiana</th><th scope="col">Pojemnik [L]</th><th scope="col">Wysokość [CM]</th><th scope="col" class="c-num">Cena</th><th scope="col">Ilość</th><th scope="col" class="c-num">Wartość</th><th scope="col"><span class="p-sr">Usuń</span></th></tr></thead><tbody></tbody>`
+      + `<tfoot><tr><th scope="row" colspan="6">Wartość zamówienia:</th><td class="c-num p-num" colspan="2"><span data-sum-total></span> PLN</td></tr></tfoot></table>`
+      + `<p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>`;
+    tbl = el.summary.querySelector('.c-sum');
+  }
+  const body = tbl.tBodies[0];
+  const existing = new Map([...body.rows].map(r => [r.dataset.id, r]));
+  for (const [id, r] of existing) if (!ids.includes(id)) r.remove();
+  ids.forEach((id, idx) => {
+    const p = byId.get(id), q = store.getQty(id);
+    let r = existing.get(id);
+    if (!r) {
+      r = document.createElement('tr');
+      r.dataset.id = id;
+      r.innerHTML = `<td class="c-sum__lp p-num"></td><th scope="row">${nameHTML(p.nazwa)}</th><td data-l="Pojemnik [L]" class="c-sum__poj">${esc(p.pojemnik)}</td><td data-l="Wysokość [CM]">${esc(p.wysokosc)}</td>`
+        + `<td class="c-num p-num" data-l="Cena">${money(p.netto_gr)} PLN</td><td class="c-sum__qty">${qtyHTML(p)}</td><td class="c-num p-num c-sum__val"></td>`
+        + `<td class="c-sum__rm"><button type="button" class="c-remove" data-remove aria-label="Usuń z listy: ${esc(label(p))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></td>`;
+    }
+    $('.c-sum__lp', r).textContent = `${idx + 1}.`;
+    const input = $('.c-in', r);
+    if (input !== document.activeElement) input.value = q;
+    $('[data-step="-1"]', r).disabled = q <= 1;
+    $('.c-sum__val', r).textContent = money(q * p.netto_gr) + ' PLN';
+    if (body.rows[idx] !== r) body.insertBefore(r, body.rows[idx] || null);
+  });
+  $('[data-sum-total]', tbl).textContent = money(t.grosze);
 }
 
 let announceT;
@@ -375,7 +404,7 @@ function bindQty(root, onAfter) {
       const p = byId.get(li.dataset.id);
       store.setQty(li.dataset.id, 0);
       setMsg(`Usunięto: ${p.nazwa}`);
-      (next?.querySelector('.c-in') || el.listPanel.querySelector('.c-panel__t'))?.focus();
+      (next?.querySelector('.c-in') || (root === el.summary ? $('#zamowienie-t') : el.listPanel.querySelector('.c-panel__t')))?.focus();
     }
   });
   root.addEventListener('input', e => {
@@ -384,7 +413,7 @@ function bindQty(root, onAfter) {
     const clean = input.value.replace(/\D/g, '').slice(0, 5);
     if (clean !== input.value) input.value = clean;
     const id = input.closest('[data-id]').dataset.id;
-    if (root === el.listItems && clean === '') return; // pusty w trakcie edycji na liście
+    if (root !== el.table && clean === '') return; // pusty w trakcie edycji na liście
     store.setQty(id, clean, input);
   });
   root.addEventListener('keydown', e => {
@@ -398,13 +427,14 @@ function bindQty(root, onAfter) {
     const input = e.target.closest?.('.c-in');
     if (!input) return;
     const id = input.closest('[data-id]').dataset.id;
-    if (root === el.listItems && input.value === '') store.setQty(id, 0);
+    if (root !== el.table && input.value === '') store.setQty(id, 0);
     const q = store.getQty(id);
-    input.value = root === el.listItems ? q : (q || '');
+    input.value = root !== el.table ? q : (q || '');
   });
 }
 bindQty(el.table);
 bindQty(el.listItems);
+bindQty(el.summary);
 
 // ---------- Panele: filtry i lista (sidebar lub arkusz) ---------------------
 const mqFilters = matchMedia('(min-width: 1024px)');
@@ -454,7 +484,26 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-close-filters]')) { el.sheetFilters.close(); return; }
   if (e.target.closest('[data-close-list]')) { el.sheetList.close(); return; }
   const go = e.target.closest('[data-goto-form]');
-  if (go && el.sheetList.open) { el.sheetList._goto = true; el.sheetList.close(); }
+  if (go) {
+    e.preventDefault();
+    if (el.sheetList.open) { el.sheetList._goto = true; el.sheetList.close(); }
+    history.replaceState(history.state, '', '#zamowienie');
+    holdMore = Date.now() + 1500;
+    // ponownie po klatce: zamknięcie arkusza i dorysowanie wierszy mogą przesunąć sekcję
+    const land = () => $('#zamowienie').scrollIntoView({ behavior: 'instant' });
+    land(); requestAnimationFrame(land); setTimeout(land, 250);
+    $('#zamowienie-t').focus({ preventScroll: true });
+    const box = $('[data-order-summary]');
+    box.classList.remove('is-arrived'); void box.offsetWidth; box.classList.add('is-arrived');
+    return;
+  }
+  const back = e.target.closest('[data-back-results]');
+  if (back) {
+    e.preventDefault();
+    scrollToResults();
+    (el.table.querySelector('tr.is-sel .c-in') || el.q).focus({ preventScroll: true });
+    return;
+  }
 });
 
 // Widok wyników: pasek z wyszukiwarką, liczba wyników i pierwsza pozycja z ceną na ekranie
@@ -464,7 +513,11 @@ function scrollToResults() {
   scrollTo({ top: Math.max(0, top - head), behavior: 'instant' });
 }
 el.listPanel.querySelector('.c-panel__t').tabIndex = -1;
-mqFilters.addEventListener('change', () => { if (mqFilters.matches && el.sheetFilters.open) el.sheetFilters.close(); });
+mqFilters.addEventListener('change', () => { if (mqFilters.matches && el.sheetFilters.open) el.sheetFilters.close(); setAcc(); });
+function setAcc() {
+  const on = { poj: state.poj.size, wys: state.wys.size, forma: state.forma.size, cena: state.cmin != null || state.cmax != null };
+  $$('details.c-acc').forEach((d, i) => { d.open = !mqFilters.matches || i === 0 || !!on[d.dataset.acc]; });
+}
 mqList.addEventListener('change', () => { if (mqList.matches && el.sheetList.open) el.sheetList.close(); });
 
 // ---------- Kontrolki ---------------------------------------------------------
@@ -560,10 +613,16 @@ function loadMore(fromButton) {
   if (!el.next.hidden) el.next.textContent = `Pokaż więcej (${left} ${plural(left, 'pozycja', 'pozycje', 'pozycji')})`;
   if (fromButton) $$('tbody', el.table)[before]?.querySelector('.c-in')?.focus({ preventScroll: true });
 }
-new IntersectionObserver(([e]) => { if (e.isIntersecting && !el.next.hidden) loadMore(false); }, { rootMargin: '600px 0px' }).observe(el.next);
+// Przy formularzu dolny pasek listy jest zbędny
+new IntersectionObserver(([e]) => document.body.classList.toggle('at-order', e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe($('#zamowienie'));
+let holdMore = 0; // bez doładowywania wyników tuż po przejściu do formularza
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !el.next.hidden && Date.now() > holdMore) loadMore(false); }, { rootMargin: '600px 0px' }).observe(el.next);
 
 // ---------- Akcje listy -----------------------------------------------------
-function setMsg(t) { el.listMsg.textContent = t; clearTimeout(setMsg.t); setMsg.t = setTimeout(() => { el.listMsg.textContent = ''; }, 4000); }
+function setMsg(t) {
+  el.listMsg.textContent = t; el.orderMsg.textContent = t;
+  clearTimeout(setMsg.t); setMsg.t = setTimeout(() => { el.listMsg.textContent = ''; el.orderMsg.textContent = ''; }, 4000);
+}
 function listText() {
   const lines = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => {
     const p = byId.get(id);
@@ -572,7 +631,7 @@ function listText() {
   const t = store.totals(byId);
   return `Moja lista\n\n${lines.join('\n')}\n\nWartość zamówienia: ${money(t.grosze)} PLN`;
 }
-$('[data-copy]').addEventListener('click', async () => {
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   const text = listText();
   try { await navigator.clipboard.writeText(text); setMsg('Skopiowano listę do schowka.'); }
   catch {
@@ -582,8 +641,40 @@ $('[data-copy]').addEventListener('click', async () => {
     const ok = document.execCommand('copy'); ta.remove();
     setMsg(ok ? 'Skopiowano listę do schowka.' : 'Nie udało się skopiować. Zaznacz listę ręcznie.');
   }
-});
-$('[data-print]').addEventListener('click', () => { if (el.sheetList.open) el.sheetList.close(); setTimeout(() => print(), 50); });
+}));
+// Wydruk / PDF: osobny dokument z pełnymi danymi pozycji, budowany tuż przed drukiem
+function buildPrint() {
+  let doc = $('[data-print-doc]');
+  if (!doc) {
+    doc = document.createElement('div');
+    doc.className = 'c-print';
+    doc.dataset.printDoc = '';
+    doc.setAttribute('aria-hidden', 'true');
+    document.body.append(doc);
+  }
+  const rows = store.entries().filter(([id]) => byId.has(id));
+  const t = store.totals(byId);
+  const now = new Date();
+  const d = now.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  const h = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+  const fields = $$('.c-form .c-field > span').map(s => `<div class="c-print__field${s.parentElement.classList.contains('c-field--wide') ? ' c-print__field--wide' : ''}"><span>${esc(s.textContent)}</span></div>`).join('');
+  doc.innerHTML = `<header class="c-print__head"><img src="media/logo.png" width="106" height="143" alt=""><div><p class="c-print__addr">24-170 Kurów, ul. Puławska 40<br>droga nr 874 23km/800</p><p class="c-print__addr">+48 572 011 275 · piech@piech.pl<br>www.piech.pl</p></div></header>`
+    + `<h1 class="c-print__t">Moja lista</h1>`
+    + `<p class="c-print__meta">Wydruk: ${d}, ${h} · ${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.</p>`
+    + `<table class="c-print__tbl"><thead><tr><th>Lp.</th><th>Gatunek, odmiana</th><th>Pojemnik [L]</th><th>Wysokość [CM]</th><th class="c-num">Cena netto [PLN]</th><th class="c-num">Ilość [szt.]</th><th class="c-num">Wartość netto [PLN]</th></tr></thead><tbody>`
+    + rows.map(([id, q], i) => { const p = byId.get(id); return `<tr><td>${i + 1}.</td><td class="c-print__name">${nameHTML(p.nazwa)}</td><td>${esc(p.pojemnik)}</td><td>${esc(p.wysokosc)}</td><td class="c-num">${money(p.netto_gr)}</td><td class="c-num">${q}</td><td class="c-num">${money(q * p.netto_gr)}</td></tr>`; }).join('')
+    + `</tbody><tfoot><tr><td colspan="5">Wartość zamówienia:</td><td class="c-num">${t.pieces}</td><td class="c-num">${money(t.grosze)} PLN</td></tr></tfoot></table>`
+    + `<p class="c-print__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>`
+    + `<section class="c-print__form"><h2>Dane do zamówienia</h2><div class="c-print__fields">${fields}</div></section>`
+    + `<section class="c-print__terms"><h2>Warunki współpracy</h2>${$$('#wspolpraca .h-terms__col p').map(p => `<p>${esc(p.textContent)}</p>`).join('')}</section>`
+    + `<p class="c-print__foot">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>`;
+}
+addEventListener('beforeprint', buildPrint);
+$$('[data-print]').forEach(b => b.addEventListener('click', () => {
+  if (el.sheetList.open) el.sheetList.close();
+  buildPrint();
+  setTimeout(() => print(), 50);
+}));
 const clearBtn = $('[data-clear-list]');
 let clearArm;
 clearBtn.addEventListener('click', () => {
@@ -610,6 +701,7 @@ new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectio
 // ---------- Start --------------------------------------------------------------
 readURL();
 syncControls();
+setAcc();
 el.count.textContent = 'Wczytywanie katalogu…';
 fetch('data/rosliny.json')
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
