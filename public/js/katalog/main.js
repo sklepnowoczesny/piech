@@ -605,7 +605,7 @@ store.subscribe(e => { if (state.only && !e.qty && document.activeElement?.close
 
 // Pasek narzędzi: linia po przyklejeniu
 const bar = $('[data-bar]');
-new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1), { threshold: [1], rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--p-header-h')) + 1}px 0px 0px 0px` }).observe(bar);
+new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1), { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe(bar);
 
 // ---------- Start --------------------------------------------------------------
 readURL();

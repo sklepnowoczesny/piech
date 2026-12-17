@@ -15,8 +15,8 @@ if (head) {
 // Menu mobilne (natywny <dialog>: pułapka fokusu i Esc w przeglądarce)
 const menu = $('#menu');
 if (menu) {
-  const opener = $('[data-menu-open]');
-  opener?.addEventListener('click', () => { menu.showModal(); opener.setAttribute('aria-expanded', 'true'); });
+  let opener = null;
+  $$('[data-menu-open]').forEach(b => b.addEventListener('click', () => { opener = b; menu.showModal(); b.setAttribute('aria-expanded', 'true'); }));
   menu.addEventListener('close', () => {
     opener?.setAttribute('aria-expanded', 'false');
     if (opener && !menu._nav && getComputedStyle(opener).display !== 'none') opener.focus();
@@ -24,7 +24,7 @@ if (menu) {
   });
   $('[data-menu-close]', menu)?.addEventListener('click', () => menu.close());
   $$('a', menu).forEach(a => a.addEventListener('click', () => { menu._nav = true; menu.close(); }));
-  matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+  matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && menu.open && !opener?.closest('.c-bar')) menu.close(); });
 }
 
 // Film: odtwarzacz ładowany dopiero po kliknięciu (youtube-nocookie)
