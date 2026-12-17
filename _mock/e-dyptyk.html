@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>A: Wyszukiwarka</title><link rel="stylesheet" href="../public/css/base.css"><style>.m-film{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;color:inherit;font-weight:600;text-decoration:none}
+.m-btn{display:inline-flex;align-items:center;min-height:54px;padding:0 1.6rem;background:var(--p-leaf);color:#14200d;font-weight:600;text-decoration:none}
+.e{position:relative;display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - 76px);min-height:560px;overflow:hidden;background:#111}
+.e figure{margin:0;position:relative;overflow:hidden}
+.e img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 9s ease-out both}
+.e figure:first-child img{object-position:40% 35%}.e figure:nth-child(2) img{object-position:50% 45%}
+@keyframes kb{from{transform:scale(1.08)}}
+.e::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,14,.82) 0%,rgba(10,20,14,.35) 38%,rgba(10,20,14,0) 60%),linear-gradient(to bottom,rgba(10,20,14,.45),transparent 22%);pointer-events:none}
+.e__txt{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 var(--p-gutter) clamp(1.5rem,4vh,2.75rem);color:#f2f4ec;max-width:var(--p-max);margin:auto}
+.e__kind{position:absolute;z-index:2;top:1.5rem;left:var(--p-gutter);margin:0;color:#f2f4ec;font-weight:600;font-size:1.0625rem}
+.e h1{margin:0;font:300 clamp(64px,13.4vw,250px)/.82 var(--p-serif);letter-spacing:-.045em;white-space:nowrap}
+.e__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-top:1.5rem}
+.e__act{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;align-items:center}
+.e__caps{display:flex;gap:2rem;font-size:.875rem;color:rgba(242,244,236,.82)}
+.e__caps a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(242,244,236,.4);padding-bottom:2px}
+.e__caps b{color:#fff;font-weight:600}
+@media(max-width:767px){.e{grid-template-columns:1fr;grid-template-rows:1fr;height:calc(100svh - 76px)}.e figure:first-child{display:none}.e h1{white-space:normal;font-size:23vw}.e__caps{display:none}}
+</style></head><body>
+<header class="p-head"><div class="p-wrap">
+<a class="p-logo" href="#"><img src="../public/media/logo.png" width="106" height="143" alt="Piech"></a>
+<nav class="p-nav" aria-label="Menu główne"><ul><li><a href="#" aria-current="page">Strona główna</a></li><li><a href="#">O nas</a></li><li><a href="#">galeria</a></li><li><a href="#">kontakt</a></li></ul></nav>
+<div class="p-head__cta"><a class="p-btn" href="#">Oferta</a><button class="p-menu-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button></div>
+</div></header><section class="e"><figure><img src="img/hort.jpg" alt=""></figure><figure><img src="img/pinus.jpg" alt=""></figure>
+<p class="e__kind">Sprzedaż detaliczna i hurtowa · Kurów</p>
+<div class="e__txt"><h1>Szkółka Piech</h1><div class="e__row"><div class="e__act"><a class="m-btn" href="#">Przejdź do oferty</a><a class="m-film" href="#"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Film o szkółce</a></div>
+<p class="e__caps"><a href="#"><b>Hydrangea quercifolia Jetstream®</b> · srebrny medal 2022</a><a href="#"><b>Pinus nigra Ślizów</b> · C285 · 125-150</a></p></div></div></section></body></html>
