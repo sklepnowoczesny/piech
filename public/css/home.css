@@ -2,36 +2,132 @@
    Strona główna
    ========================================================================== */
 
-/* --- 1. Otwarcie: nazwa jak wers katalogu, pas upraw wpisany w drugą linię --- */
-/* Zdjęcie ma 800 × 298 px: pokazujemy je jako panoramiczny pas o wysokości linii,
-   bez rozciągania na pół ekranu. Kolumny 1 i 3 mają szerokość słów „Szkółka” i „Piech”. */
-.h-hero { background: var(--p-paper); }
-.h-hero__in {
-  --F: calc((100vw - 40px) / 6.3);
-  max-width: var(--p-max); margin-inline: auto;
-  padding: 1rem var(--p-gutter) 1.5rem;
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+/* --- 1. Otwarcie: rośliny z cennika stoją przed nazwą szkółki ------------- */
+.h-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 78%, rgba(139, 167, 35, .16), transparent 70%),
+    radial-gradient(ellipse 80% 70% at 30% 0%, #29443a, transparent 70%),
+    var(--p-forest);
+  color: var(--p-on-dark);
 }
-.h-hero__kind { grid-column: 1 / -1; grid-row: 1; margin: 0 0 .25rem; font-size: 1.0625rem; line-height: 1.4; font-weight: 600; color: var(--p-forest); }
-.h-hero__title {
-  grid-column: 1 / -1; grid-row: 2 / 5;
-  display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid;
-  margin: 0; font-family: var(--p-serif); font-weight: 330; font-size: var(--F);
-  line-height: 1.04; letter-spacing: -.03em; color: var(--p-ink);
+.h-stage__in {
+  position: relative; max-width: var(--p-max); margin-inline: auto;
+  padding: 1.25rem var(--p-gutter) 1.5rem;
+  display: grid; grid-template-columns: minmax(0, 1fr);
 }
-.h-hero__w1 { grid-column: 1; grid-row: 1; }
-.h-hero__w2 { grid-column: 3; grid-row: 3; }
-.h-hero__photo {
-  grid-column: 1 / -1; grid-row: 3; position: relative; overflow: hidden;
-  height: clamp(84px, 26vw, 130px); margin-block: .4rem .3rem; background: var(--p-paper-2);
+.h-stage__in > * { grid-column: 1; }
+.h-stage__kind { margin: 0; font-weight: 600; font-size: 1.0625rem; color: var(--p-leaf); }
+.h-stage__title {
+  position: relative; z-index: 1; margin: .1rem 0 0;
+  font-family: var(--p-serif); font-weight: 300; font-size: clamp(76px, 25.5vw, 300px);
+  line-height: .8; letter-spacing: -.045em; color: #e9ede0;
 }
-.h-hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 47% 58%; }
+.h-stage__line { display: block; overflow: hidden; padding: .14em 0 .06em; margin: -.14em 0 -.06em; }
+.h-stage__line > span { display: inline-block; }
+.h-stage__line:first-child { margin-top: -.02em; }
+.h-stage__line--2 { text-align: right; padding-right: .04em; }
 
+/* Rośliny: na telefonie w osobnej scenie pod nazwą */
+.h-plant { position: relative; z-index: 2; margin: 0; pointer-events: none; }
+.h-plant img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(5, 14, 9, .45)); }
+.h-plant figcaption { pointer-events: auto; }
+.h-plant--pine { grid-row: 3; width: 70%; justify-self: end; margin: -5vw -8vw -10vw 0; }
+.h-plant--hort { grid-row: 3; width: 36%; justify-self: start; align-self: end; margin: 0 0 -1vw 0; z-index: 3; }
+.h-plant--hort::after {
+  content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: -3%; height: 9%;
+  background: radial-gradient(closest-side, rgba(5, 14, 9, .55), transparent); 
+}
+
+/* Etykieta szkółkarska z danymi z cennika */
+.h-tag {
+  position: absolute; z-index: 4; display: grid; gap: .1rem; width: max-content; max-width: 15rem;
+  padding: .55rem .75rem .6rem; background: var(--p-white); color: var(--p-ink);
+  border-left: 4px solid var(--p-leaf); text-decoration: none; font-size: .8125rem; line-height: 1.3;
+  box-shadow: 0 10px 24px rgba(5, 14, 9, .35);
+  transform: rotate(-2.5deg); transform-origin: 0 0;
+  transition: transform .35s var(--p-ease);
+}
+.h-tag::before { /* sznurek */
+  content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 26px; background: rgba(238, 240, 230, .55);
+}
+.h-tag:hover, .h-tag:focus-visible { transform: rotate(0deg) translateY(-2px); }
+.h-tag__name { font-family: var(--p-serif); font-size: 1rem; font-weight: 500; color: var(--p-forest); }
+.h-tag__meta { color: var(--p-ink-2); }
+.h-tag__price { font-weight: 600; }
+.h-tag__price:empty { display: none; }
+@media (max-width: 1023px) { .h-tag { max-width: 9.5rem; font-size: .75rem; padding: .4rem .55rem; } .h-tag__name { font-size: .8125rem; } .h-tag__medal { display: none; } }
+.h-tag__medal { margin-top: .2rem; padding-top: .3rem; border-top: 1px solid var(--p-line); color: var(--p-moss); font-weight: 600; }
+.h-plant--pine { z-index: 3; }
+.h-plant--pine .h-tag { right: 6%; bottom: 20%; transform: rotate(3deg); }
+.h-plant--pine .h-tag::before { display: none; }
+.h-plant--hort .h-tag { left: 0; bottom: 102%; transform: rotate(-2deg); }
+.h-plant--hort .h-tag::before { left: 30%; }
+.h-plant--hort .h-tag:hover, .h-plant--hort .h-tag:focus-visible { transform: rotate(0deg) translateY(-2px); }
+
+.h-stage__actions {
+  position: relative; z-index: 5; grid-row: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
+  margin: 1.25rem calc(var(--p-gutter) * -1) 0; padding: 1rem var(--p-gutter) 0;
+  border-top: 1px solid rgba(238, 240, 230, .16);
+}
+.h-stage__cta { min-height: 52px; padding-inline: 1.5rem; background: var(--p-leaf); border-color: var(--p-leaf); color: #182812; }
+.h-stage__cta:hover { background: #9bb733; border-color: #9bb733; color: #182812; text-decoration: underline; }
+.h-stage__film { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; color: var(--p-on-dark); font-weight: 600; text-decoration: none; }
+.h-stage__film svg { width: 18px; height: 18px; }
+.h-stage__film:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.h-stage__next {
+  position: relative; z-index: 5; grid-row: 5; display: inline-flex; align-items: center; gap: .4rem; justify-self: start;
+  min-height: 44px; color: var(--p-on-dark-2); font-size: .9375rem; text-decoration: none;
+}
+.h-stage__next svg { width: 18px; height: 18px; }
+.h-stage__next:hover { color: var(--p-on-dark); text-decoration: underline; }
+.h-stage__credit { position: relative; z-index: 5; grid-row: 6; margin: .25rem 0 0; font-size: .75rem; color: var(--p-on-dark-2); }
+
+/* Od 1024 px: jedna scena na wysokość ekranu, rośliny zachodzą na litery */
+@media (min-width: 1024px) {
+  .h-stage__in {
+    height: clamp(600px, calc(100svh - var(--p-header-h)), 980px);
+    padding: clamp(1.5rem, 3vh, 2.5rem) var(--p-gutter) 2rem;
+    grid-template-rows: auto auto 1fr auto;
+  }
+  .h-stage__kind { font-size: 1.125rem; }
+  .h-stage__title { font-size: clamp(150px, 17.2vw, 290px); grid-row: 2; }
+  .h-plant, .h-stage__next, .h-stage__credit { grid-area: auto; }
+  .h-plant { position: absolute; margin: 0; }
+  .h-plant--pine { width: clamp(420px, 37vw, 640px); right: calc(var(--p-gutter) - 1vw); bottom: -9%; }
+  .h-plant--hort { z-index: 2; width: clamp(230px, 19vw, 340px); left: 29%; bottom: 3%; }
+  .h-plant--pine { z-index: 3; }
+  .h-plant--pine .h-tag { left: -30%; right: auto; top: 14%; bottom: auto; transform: rotate(-2.5deg); }
+  .h-plant--hort .h-tag { left: -72%; top: 8%; bottom: auto; }
+  .h-tag { max-width: 16rem; }
+  .h-tag::before { display: none; }
+  .h-tag::after { /* linka od etykiety do rośliny */
+    content: ""; position: absolute; top: 50%; left: 100%; width: 3rem; height: 1px; background: rgba(238, 240, 230, .5);
+  }
+  .h-stage__actions { grid-row: 4; align-self: end; margin: 0; padding: 0; background: none; border: 0; }
+  .h-stage__next { position: absolute; left: var(--p-gutter); bottom: 5.75rem; grid-row: auto; }
+  .h-stage__credit { position: absolute; right: var(--p-gutter); bottom: .5rem; margin: 0; z-index: 6; color: rgba(238, 240, 230, .7); }
+}
+
+/* Jedno wejście sceny przy otwarciu strony */
+@media (prefers-reduced-motion: no-preference) {
+  .h-stage__line > span { animation: h-rise 1s var(--p-ease) both; }
+  .h-stage__line--2 > span { animation-delay: .12s; }
+  .h-plant--pine img { animation: h-grow 1.2s .25s var(--p-ease) both; }
+  .h-plant--hort img { animation: h-grow 1.1s .4s var(--p-ease) both; }
+  .h-tag { animation: h-swing .9s .9s var(--p-ease) both; }
+  .h-plant { transition: translate .6s var(--p-ease); }
+  .h-stage__title { transition: translate .8s var(--p-ease); }
+}
+@keyframes h-rise { from { transform: translateY(105%); } }
+@keyframes h-grow { from { opacity: 0; transform: translateY(8%) scale(.96); } }
+@keyframes h-swing { from { opacity: 0; translate: 0 -12px; } }
+
+/* --- 2. Działy oferty i wyszukiwarka ------------------------------------- */
 /* Wyszukiwarka */
 .h-search {
-  grid-column: 1 / -1; grid-row: 5;
-  display: flex; width: 100%; max-width: 560px; height: 58px; margin-top: 1rem;
-  background: var(--p-white); border: 1.5px solid var(--p-moss);
+    display: flex; width: 100%; max-width: 560px; height: 58px; margin-top: 1.25rem;
+  background: var(--p-white); border: 0;
 }
 .h-search__field {
   flex: 1; min-width: 0; height: 100%; padding: 0 1rem; border: 0; background: transparent;
@@ -42,44 +138,12 @@
 .h-search:focus-within { outline: 3px solid var(--p-focus); outline-offset: 3px; }
 .h-search__submit {
   flex: none; width: 58px; height: 100%; display: grid; place-items: center; margin: 0;
-  border: 0; background: var(--p-forest); color: var(--p-white);
+  border: 0; background: var(--p-leaf); color: #182812;
 }
-.h-search__submit:hover { background: var(--p-forest-3); }
+.h-search__submit:hover { background: #9bb733; }
 .h-search__submit svg { width: 24px; height: 24px; }
 
-.h-hero__actions { grid-column: 1 / -1; grid-row: 6; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: .9rem; }
-.h-hero__cta { min-height: 50px; }
-.h-hero__film {
-  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px;
-  font-weight: 600; text-decoration: none; color: var(--p-forest);
-}
-.h-hero__film svg { width: 18px; height: 18px; }
-.h-hero__film:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 
-/* Od 600 px: pas zdjęcia w tej samej linii co „Piech” */
-@media (min-width: 600px) {
-  .h-hero__in { --F: calc((100vw - 64px) / 6.4); padding-block: 2rem 2.25rem; }
-  .h-hero__title { grid-row: 2 / 4; }
-  .h-hero__w2 { grid-row: 2; }
-  /* pas od linii wersalików do linii bazowej „Piech” */
-  .h-hero__photo { grid-column: 1 / 3; grid-row: 3; height: calc(var(--F) * .69); margin: calc(var(--F) * .075) calc(var(--F) * .2) 0 0; align-self: start; }
-  .h-hero__photo img { object-position: 45% 40%; }
-  .h-search { grid-row: 4; margin-top: 1.75rem; height: 60px; }
-  .h-search__submit { width: 60px; }
-  .h-hero__actions { grid-row: 5; margin-top: 1.25rem; }
-}
-/* Od 1024 px: wyszukiwarka w pierwszej linii, obok „Szkółka” */
-@media (min-width: 1024px) {
-  .h-hero__in { --F: clamp(96px, 10.2vw, 168px); padding-block: 2.25rem 2.75rem; }
-  .h-hero__kind { font-size: 1.125rem; }
-  /* wyszukiwarka stoi na linii bazowej „Szkółka” */
-  .h-search { grid-column: 2 / 4; grid-row: 2; justify-self: end; align-self: start; margin: calc(var(--F) * .765 - 64px) 0 0 clamp(2rem, 4vw, 4rem); height: 64px; }
-  .h-search__submit { width: 64px; }
-  .h-hero__actions { grid-row: 4; margin-top: 1.5rem; }
-  .h-hero__cta { min-height: 52px; }
-}
-
-/* --- 2. Działy oferty ---------------------------------------------------- */
 .h-offer { padding-block: 1.75rem 2.5rem; }
 .h-offer__in { max-width: var(--p-max); margin-inline: auto; padding-inline: var(--p-gutter); display: grid; gap: 1rem; }
 .h-offer__t { font-family: var(--p-serif); font-weight: 340; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -.015em; color: var(--p-white); }
