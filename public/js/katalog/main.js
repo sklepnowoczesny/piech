@@ -884,7 +884,12 @@ fetch('data/rosliny.json')
     handleShared();
     $('.c-results').removeAttribute('aria-busy');
     const u = new URLSearchParams(location.search);
-    if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();
+    if (location.hash === '#zamowienie') {
+      // wejście z adresu (np. link do listy): bez doładowywania wierszy, kilka prób, bo tabela jeszcze rośnie
+      holdMore = Date.now() + 2000;
+      const land = () => $('#zamowienie').scrollIntoView({ behavior: 'instant' });
+      land(); requestAnimationFrame(land); setTimeout(land, 250); setTimeout(land, 700);
+    }
     else if ((u.get('s') || '').trim() || u.has('dzial')) {
       if (matchMedia('(max-width: 1023px)').matches && scrollY < 10) requestAnimationFrame(scrollToResults);
     }

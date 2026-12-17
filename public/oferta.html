@@ -219,13 +219,14 @@
           <div class="c-list__foot" data-list-foot>
             <p class="c-total"><span>Wartość zamówienia:</span> <strong class="p-num"><span data-total>0,00</span> PLN</strong></p>
             <p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
-            <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
             <div class="c-list__actions">
               <a class="p-btn c-list__go" href="#zamowienie" data-goto-form><span>Przejdź do formularza</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-              <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
-              <button type="button" class="p-btn p-btn--line" data-print>Drukuj / PDF</button>
-              <button type="button" class="p-btn p-btn--line" data-share>Kopiuj link do listy</button>
-              <button type="button" class="p-btn p-btn--line" data-csv>Pobierz CSV</button>
+              <div class="c-tools" role="group" aria-label="Zapisz lub przekaż listę">
+                <button type="button" data-copy title="Kopiuj listę jako tekst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 8h11v12H8z"/><path d="M5 16V4h11"/></svg><span>Kopiuj listę</span></button>
+                <button type="button" data-share title="Kopiuj link, który otwiera tę listę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Link do listy</span></button>
+                <button type="button" data-print title="Drukuj lub zapisz jako PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>Drukuj / PDF</span></button>
+                <button type="button" data-csv title="Pobierz plik CSV do Excela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Plik CSV</span></button>
+              </div>
             </div>
             <p class="c-list__msg" data-list-msg role="status" aria-live="polite"></p>
           </div>
@@ -254,10 +255,12 @@
           <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
           <div class="c-order__actions" data-order-actions>
             <button type="button" class="p-btn c-next" data-go-step="2"><span>Dalej: dane do zamówienia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <button type="button" class="p-btn p-btn--line" data-print><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Drukuj / zapisz PDF</button>
-            <button type="button" class="p-btn p-btn--line" data-copy>Kopiuj listę</button>
-            <button type="button" class="p-btn p-btn--line" data-share>Kopiuj link do listy</button>
-            <button type="button" class="p-btn p-btn--line" data-csv>Pobierz CSV</button>
+            <div class="c-tools" role="group" aria-label="Zapisz lub przekaż listę">
+              <button type="button" data-copy title="Kopiuj listę jako tekst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 8h11v12H8z"/><path d="M5 16V4h11"/></svg><span>Kopiuj listę</span></button>
+              <button type="button" data-share title="Kopiuj link, który otwiera tę listę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Link do listy</span></button>
+              <button type="button" data-print title="Drukuj lub zapisz jako PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg><span>Drukuj / PDF</span></button>
+              <button type="button" data-csv title="Pobierz plik CSV do Excela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Plik CSV</span></button>
+            </div>
           </div>
           <p class="c-list__msg" data-order-msg role="status" aria-live="polite"></p>
         </div>

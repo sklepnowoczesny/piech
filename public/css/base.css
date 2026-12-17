@@ -68,7 +68,7 @@
   --p-step-0: 1.0625rem;
   --p-step-1: 1.25rem;
   --p-step-2: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
-  --p-step-3: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --p-step-3: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
   --p-step-4: clamp(2.6rem, 1.6rem + 4vw, 4.75rem);
   --p-step-5: clamp(3.4rem, 1.8rem + 7.4vw, 9rem);
 
@@ -132,8 +132,8 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 }
 .p-h2 {
   font-family: var(--p-serif);
-  font-size: var(--p-step-4);
-  font-weight: 340;
+  font-size: var(--p-step-3);
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
 }

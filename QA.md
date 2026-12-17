@@ -90,3 +90,13 @@ Testy uruchomione lokalnie (Playwright, Chromium):
 - przejście klawiaturą (Tab) przez pierwsze 45 elementów głównej: kolejność zgodna z układem, fokus widoczny.
 
 Nie testowano: prawdziwego czytnika ekranu (NVDA, VoiceOver), Safari i Firefoxa (View Transitions działają tylko w przeglądarkach na silniku Chromium, inne przechodzą zwykle), skanowania QR telefonem.
+
+## Runda 7 (17.12.2026)
+
+Zmiany:
+- lista: zwarte pozycje (około 88 px zamiast około 120 px, 4 pozycje widoczne naraz także na 390 px), bez komunikatu o wysyłce, „Przejdź do formularza” jako główny przycisk, cztery narzędzia w jednym rzędzie z ikoną i podpisem;
+- formularz: mały nagłówek, mniejsze odstępy, ten sam pasek narzędzi w kroku 1, stabilne wejście z adresu z `#zamowienie`;
+- mniejsze nagłówki sekcji na obu stronach;
+- mapa: domyślnie „Dojazd”, „Okolica” na podkładzie z nazwami miejscowości, bez strzałek z daleka; etykieta węzła Kurów Wschód po prawej; mała tabliczka 874 i podpis zjazdu pod drogą.
+
+Testy: akceptacja przy 1440 i 390 (bez zmian w wynikach: 760,00 PLN, odświeżenie, usunięcie, pusty dział, brak wyników, brak błędów), kroki formularza, link do listy i CSV przy 1440 i 1280.

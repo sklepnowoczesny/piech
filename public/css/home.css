@@ -260,7 +260,7 @@
 /* --- 6. Historia --------------------------------------------------------- */
 .h-history { --h-inset: max(var(--p-gutter), calc((100vw - var(--p-max)) / 2 + var(--p-gutter))); padding-block: var(--p-section); overflow: hidden; }
 .h-history__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
-.h-history__t { font-size: var(--p-step-4); font-weight: 600; line-height: .95; letter-spacing: -.04em; color: var(--p-white); }
+.h-history__t { font-size: var(--p-step-3); font-weight: 600; line-height: .95; letter-spacing: -.04em; color: var(--p-white); }
 .h-history__nav { display: flex; gap: .5rem; }
 .h-history__btn {
   display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
@@ -404,7 +404,7 @@
 .h-map .leaflet-control-attribution { font-size: 11px; background: rgb(255 255 255 / .85); color: #333; }
 .h-map .leaflet-control-attribution a { color: #1e3328; }
 .h-pin { display: grid; place-items: center; }
-.h-pin--road span { display: grid; place-items: center; width: 44px; height: 32px; background: var(--p-leaf); color: var(--p-forest); border: 2px solid var(--p-forest); font: 700 .9375rem/1 var(--p-sans); }
+.h-pin--road span { display: grid; place-items: center; width: 34px; height: 22px; background: var(--p-leaf); color: var(--p-forest); border: 2px solid var(--p-forest); font: 700 .75rem/1 var(--p-sans); }
 .h-pin--home img { width: 52px; height: 52px; padding: 6px; background: var(--p-white); border: 2px solid var(--p-forest); object-fit: contain; }
 .h-tip { padding: .3rem .55rem; border: 0; border-radius: 0; background: var(--p-forest); color: var(--p-white); font: 600 .875rem/1.2 var(--p-sans); box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
 .h-tip::before { display: none; }
@@ -453,3 +453,4 @@
 .h-shield { display: flex !important; gap: 2px; }
 .h-shield span { display: grid; place-items: center; flex: 1; background: #c4432b; color: #fff; font: 700 12px/1 var(--p-sans); border: 2px solid #fff; }
 .leaflet-tooltip.h-tip--road { font-size: .8125rem; padding: .3rem .55rem; }
+.h-map.is-far .h-arrow, .h-map.is-far .h-car { display: none; }
