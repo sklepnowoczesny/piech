@@ -9,7 +9,8 @@
 /* Zdjęcia: na telefonie na górze, mniejsze zachodzi na dolny róg */
 .h-split__media { position: relative; order: -1; padding-bottom: 1.75rem; }
 .h-split__main { position: relative; margin: 0; height: clamp(240px, 36svh, 420px); overflow: hidden; background: var(--p-paper-2); }
-.h-split__main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+.h-split__main img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+@media (max-width: 1023px) { .h-split__main img { object-position: 50% 8%; } }
 .h-split__tag {
   position: absolute; right: 0; bottom: 0; display: grid; gap: .1rem; min-height: 44px; padding: .65rem var(--p-gutter) .7rem 1rem;
   background: var(--p-paper); color: var(--p-ink); text-decoration: none; font-size: .8125rem; line-height: 1.35; text-align: right;
@@ -19,10 +20,10 @@
 .h-split [data-tag-price] { font-weight: 600; color: var(--p-moss); }
 .h-split [data-tag-price]:empty { display: none; }
 .h-split__inset {
-  position: absolute; left: var(--p-gutter); bottom: 0; width: 28%; margin: 0;
+  position: absolute; left: var(--p-gutter); bottom: 0; width: 40%; margin: 0;
   border: 6px solid var(--p-paper); background: var(--p-paper);
 }
-.h-split__inset img { display: block; width: 100%; aspect-ratio: 4 / 5; height: auto; object-fit: cover; object-position: 45% 30%; }
+.h-split__inset img { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: 55% 50%; }
 .h-split__inset figcaption { display: none; }
 
 /* Tekst */
@@ -64,7 +65,7 @@
   .h-split__main { position: absolute; inset: 0; height: auto; }
   .h-split__inset {
     left: auto; right: calc(100% - clamp(80px, 7vw, 140px)); bottom: clamp(2rem, 7vh, 5rem);
-    width: clamp(200px, 17vw, 300px); border-width: 10px;
+    width: clamp(240px, 22vw, 380px); border-width: 10px;
   }
   .h-split__inset figcaption { display: block; }
   .h-split__inset figcaption a { display: grid; gap: .1rem; min-height: 44px; padding: .6rem .15rem .1rem; color: var(--p-ink); text-decoration: none; font-size: .8125rem; line-height: 1.35; }
@@ -77,7 +78,7 @@
   .h-split__text { padding-right: calc(clamp(80px, 7vw, 140px) + 2.5rem); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .h-split__inset { right: auto; left: 1.5rem; width: 190px; border-width: 8px; }
+  .h-split__inset { right: auto; left: 1.5rem; width: 230px; border-width: 8px; }
 }
 
 /* Jedno wejście: zdjęcie odsłania się, hasło wysuwa się od dołu */
