@@ -1,0 +1,49 @@
+# Publikacja wersji demonstracyjnej na GitHub Pages.
+# Wysyła wyłącznie zawartość katalogu public/ po każdym pushu na main
+# (oraz ręcznie: Actions → Deploy → Run workflow).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Sprawdź katalog JSON i wymagane pliki
+        run: |
+          python3 -c "import json; d=json.load(open('public/data/rosliny.json')); assert len(d)==946, len(d); print('rosliny.json:', len(d), 'wariantów')"
+          for f in index.html oferta.html css/base.css css/home.css css/katalog.css js/site.js js/katalog/main.js; do
+            test -f "public/$f" || { echo "Brak public/$f"; exit 1; }
+          done
+          grep -q 'noindex,nofollow' public/index.html
+          grep -q 'noindex,nofollow' public/oferta.html
+
+      - name: Skonfiguruj Pages
+        uses: actions/configure-pages@v5
+
+      - name: Przygotuj artefakt (tylko public/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Publikuj
+        id: deployment
+        uses: actions/deploy-pages@v4

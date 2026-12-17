@@ -1,0 +1,7570 @@
+[
+  {
+    "id": "p77724381bcec57",
+    "dzial": 1,
+    "nazwa": "Acer campestre",
+    "pojemnik": "C45",
+    "wysokosc": "f.wielopień 180-220",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p00d922dc493bac",
+    "dzial": 1,
+    "nazwa": "Acer campestre Green Column NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø8/10 bo",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p6028ba7e820bb9",
+    "dzial": 1,
+    "nazwa": "Acer campestre Nanum",
+    "pojemnik": "C15",
+    "wysokosc": "Pa90-130",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pc394af76974939",
+    "dzial": 1,
+    "nazwa": "Acer capillipes NEW",
+    "pojemnik": "C25",
+    "wysokosc": "200-250",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p18abab83f28cf4",
+    "dzial": 1,
+    "nazwa": "Acer capillipes NEW",
+    "pojemnik": "C25",
+    "wysokosc": "200-250 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p28235e0db3ea67",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Aureum",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p85bbdb392d3dfb",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Aureum",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p43e8a2d1dacb7c",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Aureum",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p9b0cab5bb5cc36",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Aureum",
+    "pojemnik": "C20",
+    "wysokosc": "200-250 Ø14/16",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p890cbf410167c5",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Rubrum",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p5d23e5631a2ce2",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Rubrum",
+    "pojemnik": "C48f",
+    "wysokosc": "250-350 Ø14/16",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p966d00d6b12258",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Rubrum",
+    "pojemnik": "C48f",
+    "wysokosc": "250-350 Ø16/18",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p1affbf6cd4efd3",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Rubrum",
+    "pojemnik": "C48f",
+    "wysokosc": "250-350 Ø18/20",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p93ace0d9f3bf0e",
+    "dzial": 1,
+    "nazwa": "Acer cappadocicum Rubrum",
+    "pojemnik": "C48f",
+    "wysokosc": "250-350 Ø20/22",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p2a9fd9feccec89",
+    "dzial": 1,
+    "nazwa": "Acer carpinifolium",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pa8b7f1aa03fa94",
+    "dzial": 1,
+    "nazwa": "Acer carpinifolium",
+    "pojemnik": "C25",
+    "wysokosc": "175-200",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pddfeeb96986e66",
+    "dzial": 1,
+    "nazwa": "Acer davidii Selection",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p267137e8ade947",
+    "dzial": 1,
+    "nazwa": "Acer davidii VIPER NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pecd75e110817f8",
+    "dzial": 1,
+    "nazwa": "Acer davidii VIPER NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p87fdd347a6bcd8",
+    "dzial": 1,
+    "nazwa": "Acer davidii VIPER NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pc9b5ebdb9257b7",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C20",
+    "wysokosc": "200-250 Ø8/10",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p890cf6ef2f3622",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C20",
+    "wysokosc": "200-250 Ø10/12",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p7d6bb5fc311320",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C20/C38f",
+    "wysokosc": "200-250 Ø12/14",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p1dcf51f192175e",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø14/16",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p748d2194f83b7f",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 180-220",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pf4be5192c4ac5e",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C45",
+    "wysokosc": "f.wielopień 180-220",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pb095258d6e4783",
+    "dzial": 1,
+    "nazwa": "Acer ginnala",
+    "pojemnik": "C60/C80",
+    "wysokosc": "f.wielopień 200-220",
+    "netto_gr": 50000
+  },
+  {
+    "id": "p12449addc310f8",
+    "dzial": 1,
+    "nazwa": "Acer griseum NEW",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p904096ef1ff0eb",
+    "dzial": 1,
+    "nazwa": "Acer Minorient® NEW",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pc2a58ad6415f26",
+    "dzial": 1,
+    "nazwa": "Acer Minorient® NEW",
+    "pojemnik": "C15",
+    "wysokosc": "120-170 Ø6/8",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p81cc5d797092a0",
+    "dzial": 1,
+    "nazwa": "Acer opalus NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pa60a9168b80739",
+    "dzial": 1,
+    "nazwa": "Acer opalus NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p2323cdbca273ab",
+    "dzial": 1,
+    "nazwa": "Acer opalus NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p9c7d8ebd9776c5",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Atropurpureum",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pfad02c33bfa384",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Beni-maiko",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pc37a53b02eccdf",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Bloodgood",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pd203a1bebf7f5f",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Bloodgood",
+    "pojemnik": "C20",
+    "wysokosc": "80-120",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pf2b6477c08217a",
+    "dzial": 1,
+    "nazwa": "Acer palmatum BROWN SUGAR NEW",
+    "pojemnik": "C20",
+    "wysokosc": "100-125",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p3bfdbef63d5353",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Butterfly",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p63f0c5b973ffb6",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Emerald Lace",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pf73e4ed87ea15f",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Enkan",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-50",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p0075bc01ba09f7",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Firecracker PBR",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p70a28b7fc17a93",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Fireglow",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p1710e9b9d3ddc2",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Garnet",
+    "pojemnik": "C20",
+    "wysokosc": "90-110",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p6ee42a42ff5269",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Katsura",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p3792b03d925fb1",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Little Princess",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p180e1cdb61879c",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Orange Dream",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pab5384685bd929",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Orange Dream",
+    "pojemnik": "C20",
+    "wysokosc": "90-120",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pac161dae4ec463",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Phoenix",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pd5806297acf2c3",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Phoenix",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pce3c01b4b72ba2",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Red Emperor",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p7af5e9726be614",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Sangokaku",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p6cb1adba07cf67",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Seiryu",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pce8e1fca698a80",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Shaina",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p699a6562978ecf",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Skeeter’s Broom",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pc20f6e4f47ad2c",
+    "dzial": 1,
+    "nazwa": "Acer palmatum Summer Gold",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pf2a9a170d00b16",
+    "dzial": 1,
+    "nazwa": "Acer platanoides",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø8/10",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pff83615e120a62",
+    "dzial": 1,
+    "nazwa": "Acer platanoides",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p8e207b6aab2a1d",
+    "dzial": 1,
+    "nazwa": "Acer platanoides",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p334dcce947d3c3",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Drummondii (kolumna)",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10/12 bo",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pd3998bc187d377",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Globosum",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p405cf5d641abb2",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Globosum",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pcd41efc6dba62b",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Globosum",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p2bc6da10f6dc26",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Royal Red",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p466e7403412bd9",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Royal Red",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p4309acc71e98d2",
+    "dzial": 1,
+    "nazwa": "Acer platanoides Royal Red",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa220-240 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p55f0ff5bab23c3",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pb99959ef45cf5a",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p730c1354e7ad5b",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p27e6bd4141748b",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 250-300",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pb272c2ef28f6d9",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus ESKIMO SUNSET NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø8/10",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p4ccd435f1ef94a",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus ESKIMO SUNSET NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p05e18ca04c0909",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus ESKIMO SUNSET NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p3f4f240372fa6d",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus ESKIMO SUNSET NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p05faa2ca22db63",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus ESKIMO SUNSET NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø16/18",
+    "netto_gr": 33000
+  },
+  {
+    "id": "pb75cdbeccc9673",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus Prinz Handjery",
+    "pojemnik": "C20",
+    "wysokosc": "Pa180-200",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p5fc888d598f64c",
+    "dzial": 1,
+    "nazwa": "Acer pseudoplatanus Prinz Handjery",
+    "pojemnik": "C38f",
+    "wysokosc": "f. kolumna 200-250",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p8a9a8a44b7ce3c",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø8/10",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p8f938aa541a716",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pb82877c33135e0",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 33000
+  },
+  {
+    "id": "pb51a3faf146fa9",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 37000
+  },
+  {
+    "id": "p53e6b2a17d9150",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø16/18",
+    "netto_gr": 41000
+  },
+  {
+    "id": "pa7c3f4b0801f25",
+    "dzial": 1,
+    "nazwa": "Acer rubrum",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 175-200",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pff522b69989a3d",
+    "dzial": 1,
+    "nazwa": "Acer rubrum Brandywine",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 33000
+  },
+  {
+    "id": "pb8b14f044ec1ef",
+    "dzial": 1,
+    "nazwa": "Acer rubrum Brandywine",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 37000
+  },
+  {
+    "id": "p019623744c995a",
+    "dzial": 1,
+    "nazwa": "Acer rubrum Morgan NEW",
+    "pojemnik": "C48f",
+    "wysokosc": "300-350 Ø8/10",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pcab48533af9efa",
+    "dzial": 1,
+    "nazwa": "Acer rubrum Morgan NEW",
+    "pojemnik": "C48f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p6a6c7fd9999556",
+    "dzial": 1,
+    "nazwa": "Acer rubrum October Glory",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p6c2de6fd2310ad",
+    "dzial": 1,
+    "nazwa": "Acer rubrum October Glory",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p864dbc50a8a6e7",
+    "dzial": 1,
+    "nazwa": "Acer rubrum October Glory",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 37000
+  },
+  {
+    "id": "peb02d470dd5358",
+    "dzial": 1,
+    "nazwa": "Acer rubrum Summer Red",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pdac856cc1ed229",
+    "dzial": 1,
+    "nazwa": "Acer rufinerve NEW",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pf4a232d9e65ea7",
+    "dzial": 1,
+    "nazwa": "Acer saccharinum",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 180-220",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pab184ec5b5ef6a",
+    "dzial": 1,
+    "nazwa": "Acer shirasawanum Jordan PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p9a27396df11149",
+    "dzial": 1,
+    "nazwa": "Acer tataricum HOT WINGS NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 33000
+  },
+  {
+    "id": "pef90c34730f01d",
+    "dzial": 1,
+    "nazwa": "Acer tataricum RUBY STAR NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p226d227d1faf6d",
+    "dzial": 1,
+    "nazwa": "Acer tataricum RUBY STAR NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p9e9e11c281024e",
+    "dzial": 1,
+    "nazwa": "Aesculus × carnea Briotii",
+    "pojemnik": "C25/C38f",
+    "wysokosc": "180-220 Ø8/10 bo",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p301bffd4f52da1",
+    "dzial": 1,
+    "nazwa": "Aesculus × carnea Briotii",
+    "pojemnik": "C25/C38f",
+    "wysokosc": "180-220 Ø10/12",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p93b75bf3e0d9d5",
+    "dzial": 1,
+    "nazwa": "Aesculus × carnea Briotii",
+    "pojemnik": "C25/C38f",
+    "wysokosc": "180-220 Ø12/14",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p70a9ff9835f784",
+    "dzial": 1,
+    "nazwa": "Aesculus glabra October Red NEW",
+    "pojemnik": "C31f",
+    "wysokosc": "175-225 Ø8/10 bo",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p207447bfd76e68",
+    "dzial": 1,
+    "nazwa": "Aesculus parviflora",
+    "pojemnik": "C20",
+    "wysokosc": "100-150",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p3e39a378da1731",
+    "dzial": 1,
+    "nazwa": "Amelanchier alnifolia Honeywood NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p646891b6df2d5a",
+    "dzial": 1,
+    "nazwa": "Amelanchier alnifolia Northline NEW",
+    "pojemnik": "C2",
+    "wysokosc": "80-100",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p169b3f76845971",
+    "dzial": 1,
+    "nazwa": "Amelanchier alnifolia Obelisk PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "80-100",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p743278acfc0f9b",
+    "dzial": 1,
+    "nazwa": "Amelanchier alnifolia Obelisk PBR NEW",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p44f015bf2ff940",
+    "dzial": 1,
+    "nazwa": "Amelanchier alnifolia Smoky NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pde5bf72e49d25b",
+    "dzial": 1,
+    "nazwa": "Amelanchier Ballerina",
+    "pojemnik": "C25",
+    "wysokosc": "f.wielopień 200-220",
+    "netto_gr": 39000
+  },
+  {
+    "id": "p12474863eb43ae",
+    "dzial": 1,
+    "nazwa": "Amelanchier lamarckii",
+    "pojemnik": "C15",
+    "wysokosc": "Pa80-100",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p14616fa73ff2a8",
+    "dzial": 1,
+    "nazwa": "Amelanchier Prince William NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p8704854b778a30",
+    "dzial": 1,
+    "nazwa": "Amelanchier Princess Diana NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p27b8e172868bdc",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Admiration PBR",
+    "pojemnik": "C2",
+    "wysokosc": "15-20",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p90e14d5bbb3f13",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii CORAL",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p3eb8200aa3927e",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Orange Ice PBR",
+    "pojemnik": "C2",
+    "wysokosc": "15-20",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p347c13491c6982",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Orange Rocket PBR",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1700
+  },
+  {
+    "id": "pf81590bdc0d220",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Orange Sunrise PBR",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1500
+  },
+  {
+    "id": "pf2fee0a0a1e776",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Red Rocket",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pce846e1c4f364c",
+    "dzial": 1,
+    "nazwa": "Berberis thunbergii Summer Sunset PBR",
+    "pojemnik": "C2",
+    "wysokosc": "15-20",
+    "netto_gr": 1500
+  },
+  {
+    "id": "pe481e5a56d4db1",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Fascination",
+    "pojemnik": "C38f",
+    "wysokosc": "175-225",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p21804acad32bb6",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Fascination",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pe073c5e64ce79d",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Fascination",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pa08eff8363eb4e",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Fascination",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pad9c42b5114c1c",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Fascination",
+    "pojemnik": "C38f",
+    "wysokosc": "f.wielopień 175-225",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p8147302965c48e",
+    "dzial": 1,
+    "nazwa": "Betula albosinensis Kenneth Ashburner NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p56eb687abe0e82",
+    "dzial": 1,
+    "nazwa": "Betula nigra Shiloh Splash",
+    "pojemnik": "C10",
+    "wysokosc": "Pa120-140",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p823b2605bdfbf3",
+    "dzial": 1,
+    "nazwa": "Betula nigra Summer Cascade PBR NEW",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p8e60c2a88864a4",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pb8060bccf185db",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p1384bfeb087a22",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pb2dccb3a830a4b",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø16/18",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p2c867e8c1689b3",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C72f",
+    "wysokosc": "450-500 Ø18/20",
+    "netto_gr": 33000
+  },
+  {
+    "id": "paabc3f4bf87326",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C72f",
+    "wysokosc": "450-500 Ø20/22",
+    "netto_gr": 37000
+  },
+  {
+    "id": "p37c06f38d97056",
+    "dzial": 1,
+    "nazwa": "Betula pendula",
+    "pojemnik": "C38f",
+    "wysokosc": "f.wielopień 300-350",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p1f0f37c3ccc3c1",
+    "dzial": 1,
+    "nazwa": "Betula pendula FASTIGIATA JOES NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250 Ø8/10/12/14",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p1a8661afec4093",
+    "dzial": 1,
+    "nazwa": "Betula pendula Karaca PBR NEW",
+    "pojemnik": "C5",
+    "wysokosc": "30-50",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pbbc66611551282",
+    "dzial": 1,
+    "nazwa": "Betula pendula MAGICAL GLOBE",
+    "pojemnik": "C32",
+    "wysokosc": "Pa160",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pe50a185d59430a",
+    "dzial": 1,
+    "nazwa": "Betula pendula MAGICAL GLOBE",
+    "pojemnik": "C32",
+    "wysokosc": "Pa220",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p9cf8a011d17936",
+    "dzial": 1,
+    "nazwa": "Betula pendula Spider Alley PBR",
+    "pojemnik": "C20",
+    "wysokosc": "Pa80-120",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p2e97461dd0fd53",
+    "dzial": 1,
+    "nazwa": "Betula pendula Youngii",
+    "pojemnik": "C20",
+    "wysokosc": "Pa200-250 Ø8/10/12",
+    "netto_gr": 21000
+  },
+  {
+    "id": "pd8eba920c13f67",
+    "dzial": 1,
+    "nazwa": "Betula utilis Buddha",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø8/10/12/14",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p1989473fbac21e",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C31f",
+    "wysokosc": "180-260 Y",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pdedbb7251b93b6",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p694d2d801c5b35",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p3f4304bcdcc3f8",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pac0977d431afa8",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pc59496504c7b54",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø14/16",
+    "netto_gr": 33000
+  },
+  {
+    "id": "pe2b35d551f1310",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "f.dwupień Ø4/6/8 250-300",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p1940c660671f4a",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "f.dwupień Ø8/10/12 250-300",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pd2c0f5f0a44706",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "f.wielopień 175-200",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pe8697402cb1b9f",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "f.wielopień 250-300",
+    "netto_gr": 34000
+  },
+  {
+    "id": "p508ee2200c4d67",
+    "dzial": 1,
+    "nazwa": "Betula utilis Doorenbos",
+    "pojemnik": "C38f",
+    "wysokosc": "f.wielopień 280-350",
+    "netto_gr": 45000
+  },
+  {
+    "id": "p6c8d2445035cfa",
+    "dzial": 1,
+    "nazwa": "Buddleja davidii BUZZ MAGENTA",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1600
+  },
+  {
+    "id": "pc6174d62322d9d",
+    "dzial": 1,
+    "nazwa": "Buddleja davidii Nanho Purple",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pe3890316e83b86",
+    "dzial": 1,
+    "nazwa": "Callicarpa bodinieri MAGICAL SNOWSTAR",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p5dce378a516596",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Aphrodite PBR",
+    "pojemnik": "C3",
+    "wysokosc": "30-50",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p9a5c07fff84f77",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Aphrodite PBR",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p1b934768543ef7",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Aphrodite PBR",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p9bd7f5d19cfa3e",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Hartlage Wine",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pd1ffadfc8fcbcc",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Hartlage Wine",
+    "pojemnik": "C3",
+    "wysokosc": "30-50",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p2c368570f14d28",
+    "dzial": 1,
+    "nazwa": "Calycanthus × raulstonii Hartlage Wine",
+    "pojemnik": "C15",
+    "wysokosc": "80-125",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pb128215e7e364c",
+    "dzial": 1,
+    "nazwa": "Calycanthus floridus",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-40",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pe8777c0881efde",
+    "dzial": 1,
+    "nazwa": "Calycanthus Venus",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pd8c627b86c2b78",
+    "dzial": 1,
+    "nazwa": "Calycanthus Venus",
+    "pojemnik": "C3",
+    "wysokosc": "30-50",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pb350dc848a2bdb",
+    "dzial": 1,
+    "nazwa": "Calycanthus Venus",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pd9222f2f361f3d",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Beeckman",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø8/10/12 bo",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p9a95af71fbddc9",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Fastigiata",
+    "pojemnik": "C38f",
+    "wysokosc": "175-200",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p6234319bd10f5e",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Fastigiata",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø6/8/10",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pf6301dc95b92d1",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Lucas",
+    "pojemnik": "C31f",
+    "wysokosc": "150-175 175-200",
+    "netto_gr": 21000
+  },
+  {
+    "id": "padcf627da8a1bb",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Lucas",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø6/8/10",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p2c0524c8375ea5",
+    "dzial": 1,
+    "nazwa": "Carpinus betulus Orange Retz PBR NEW",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250 Ø8/10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pa91ff30815407b",
+    "dzial": 1,
+    "nazwa": "Caryopteris × clandonensis Worcester Gold",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pde257348c34479",
+    "dzial": 1,
+    "nazwa": "Caryopteris incana Sunny Blue®",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pc04d61786a010a",
+    "dzial": 1,
+    "nazwa": "Castanea sativa",
+    "pojemnik": "C31f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pd5a5e125b7d06b",
+    "dzial": 1,
+    "nazwa": "Castanea sativa",
+    "pojemnik": "C31f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pa9c4c0a989c9c2",
+    "dzial": 1,
+    "nazwa": "Castanea sativa",
+    "pojemnik": "C31f",
+    "wysokosc": "300-350 Ø16/18",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p1e8db8e4f2cc80",
+    "dzial": 1,
+    "nazwa": "Cephalanthus occidentalis",
+    "pojemnik": "C12",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p798d0e1b74c646",
+    "dzial": 1,
+    "nazwa": "Cephalanthus occidentalis FIBER OPTICS",
+    "pojemnik": "C7,5",
+    "wysokosc": "80-100",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pa2d32dc9525189",
+    "dzial": 1,
+    "nazwa": "Cercidiphyllum japonicum GLOWBALL NEW",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p190aa2753b0be4",
+    "dzial": 1,
+    "nazwa": "Cercidiphyllum japonicum RA NEW",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pcc9a24664dcd98",
+    "dzial": 1,
+    "nazwa": "Cercis chinensis Avondale",
+    "pojemnik": "C5",
+    "wysokosc": "50-70",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pb045a66a8ce69f",
+    "dzial": 1,
+    "nazwa": "Chaenomeles × superba Jet Trail",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pe3286964fdbeb0",
+    "dzial": 1,
+    "nazwa": "Chionanthus retusus",
+    "pojemnik": "C32",
+    "wysokosc": "250-300 Ø8/10 bo",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pe903cf9ffc8ad4",
+    "dzial": 1,
+    "nazwa": "Chionanthus virginicus",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pe23c79fe0be428",
+    "dzial": 1,
+    "nazwa": "Chitalpa × tashkentensis SUMMER BELLS",
+    "pojemnik": "C15",
+    "wysokosc": "Pa90-125 Pa125-150",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pe4e5ff4950b7e6",
+    "dzial": 1,
+    "nazwa": "Clethra alnifolia Hummingbird",
+    "pojemnik": "C7,5",
+    "wysokosc": "50-70",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pa4fbb15fa99c75",
+    "dzial": 1,
+    "nazwa": "Cornus alba Elegantissima",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p66b3b81ca11bad",
+    "dzial": 1,
+    "nazwa": "Cornus alba Sibirica Variegata",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa59c55f9d0245d",
+    "dzial": 1,
+    "nazwa": "Cornus alternifolia PINKY SPOT",
+    "pojemnik": "C5",
+    "wysokosc": "60-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pcfa38c2210e97a",
+    "dzial": 1,
+    "nazwa": "Cornus controversa",
+    "pojemnik": "C5",
+    "wysokosc": "80-125",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pb0cb3576fe27e4",
+    "dzial": 1,
+    "nazwa": "Cornus kousa Weisse Fontäne NEW",
+    "pojemnik": "C5",
+    "wysokosc": "125-150",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p32ed0411117cff",
+    "dzial": 1,
+    "nazwa": "Cornus kousa Beni-fuji NEW",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p4e3308cd5101a3",
+    "dzial": 1,
+    "nazwa": "Cornus kousa China Girl NEW",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 21000
+  },
+  {
+    "id": "pd282213c16a436",
+    "dzial": 1,
+    "nazwa": "Cornus kousa FLOWER TOWER NEW",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p874370f835d218",
+    "dzial": 1,
+    "nazwa": "Cornus kousa HEART THROB NEW",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p0ecfd277993258",
+    "dzial": 1,
+    "nazwa": "Cornus kousa MANDARIN JEWEL NEW",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p3ff741d1d1ef34",
+    "dzial": 1,
+    "nazwa": "Cornus kousa Milky Way NEW",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p12ea9911a520f7",
+    "dzial": 1,
+    "nazwa": "Cornus kousa Soleil Rouge NEW",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p8c265f84f29370",
+    "dzial": 1,
+    "nazwa": "Cornus kousa var. Chinensis",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p169864d747b463",
+    "dzial": 1,
+    "nazwa": "Cornus mas",
+    "pojemnik": "C32/C45",
+    "wysokosc": "f.wielopień 170-220",
+    "netto_gr": 20000
+  },
+  {
+    "id": "p00ac5137bba778",
+    "dzial": 1,
+    "nazwa": "Cornus mas",
+    "pojemnik": "C45/C60",
+    "wysokosc": "f.wielopień 250-300",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p945fe41b239af6",
+    "dzial": 1,
+    "nazwa": "Cornus mas",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f.wielopień 200-250",
+    "netto_gr": 50000
+  },
+  {
+    "id": "p7a0ac68698ae33",
+    "dzial": 1,
+    "nazwa": "Corylus colurna",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p07c9c186205641",
+    "dzial": 1,
+    "nazwa": "Corylus colurna",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pae703ba28e0c67",
+    "dzial": 1,
+    "nazwa": "Corylus colurna",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p5adb1f062aaad5",
+    "dzial": 1,
+    "nazwa": "Corylus colurna",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø16/18",
+    "netto_gr": 29000
+  },
+  {
+    "id": "ped620070b48076",
+    "dzial": 1,
+    "nazwa": "Corylus colurna",
+    "pojemnik": "C45/C80",
+    "wysokosc": "f.wielopień 150-200",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p04b2ca0e8b3203",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria GOLDEN SPIRIT",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pa91777c41be656",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria Lilla PBR",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p22dc22a7c1540b",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria Old Fashioned PBR",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pfe4db04a39b043",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria Royal Purple",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 2000
+  },
+  {
+    "id": "pcb9a07583065b9",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria SMOKEY JOE",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p3b0cd6e4ab442e",
+    "dzial": 1,
+    "nazwa": "Cotinus coggygria Young Lady PBR",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p5de74a664e6ad0",
+    "dzial": 1,
+    "nazwa": "Cotoneaster dammeri Major",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p662f062e7dc23e",
+    "dzial": 1,
+    "nazwa": "Davidia involucrata",
+    "pojemnik": "C7,5/C10",
+    "wysokosc": "175-200",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p869a5f667807bf",
+    "dzial": 1,
+    "nazwa": "Diervilla rivularis Troja Black",
+    "pojemnik": "C3",
+    "wysokosc": "60-80",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p2554b543bb23f1",
+    "dzial": 1,
+    "nazwa": "Diervilla sessilifolia COOL SPLASH",
+    "pojemnik": "C3",
+    "wysokosc": "40-60",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pf3030d8128afe7",
+    "dzial": 1,
+    "nazwa": "Enkianthus campanulatus",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p90705f9ce9b919",
+    "dzial": 1,
+    "nazwa": "Euonymus europaeus",
+    "pojemnik": "C10",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p3cf3266ca9ea0a",
+    "dzial": 1,
+    "nazwa": "Euonymus europaeus Red Cascade",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p414eee72954d47",
+    "dzial": 1,
+    "nazwa": "Euonymus fortunei Canadale Gold",
+    "pojemnik": "C10",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p3cb75c27933e04",
+    "dzial": 1,
+    "nazwa": "Euonymus fortunei Canadale Gold",
+    "pojemnik": "C10",
+    "wysokosc": "Pa80-100",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p8da0a183678b05",
+    "dzial": 1,
+    "nazwa": "Euonymus fortunei Canadale Gold",
+    "pojemnik": "C10",
+    "wysokosc": "f.dwupień Pa80-100",
+    "netto_gr": 8000
+  },
+  {
+    "id": "p4bc7eef2e72b79",
+    "dzial": 1,
+    "nazwa": "Euonymus fortunei Coloratus",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pbe95f3e281d7af",
+    "dzial": 1,
+    "nazwa": "Euonymus fortunei Silver Queen",
+    "pojemnik": "C10",
+    "wysokosc": "f.dwupień Pa80-100",
+    "netto_gr": 8000
+  },
+  {
+    "id": "pd763001a3d961c",
+    "dzial": 1,
+    "nazwa": "Euonymus nanus var. turkestanicus",
+    "pojemnik": "C10",
+    "wysokosc": "Pa100-125",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p11e3475a83a125",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica",
+    "pojemnik": "C15",
+    "wysokosc": "100-150",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pc1df3a04ba6f9c",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica",
+    "pojemnik": "C15",
+    "wysokosc": "175-200",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p93d9297cb66936",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Atropunicea",
+    "pojemnik": "C20",
+    "wysokosc": "180-220",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pe031c5763fcc39",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Atropunicea",
+    "pojemnik": "C15",
+    "wysokosc": "Pa130-160",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p79ce3fc90bcd30",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Black Swan",
+    "pojemnik": "C20/C31f",
+    "wysokosc": "200-250",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p140d3275a71386",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Black Swan",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p60d7ceca80d6de",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Dawyck Purple",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 10000
+  },
+  {
+    "id": "pbb2ba705defbcb",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Dawyck Purple",
+    "pojemnik": "C20",
+    "wysokosc": "175-225",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pecaca0124d8c19",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Dawyck Purple",
+    "pojemnik": "C38f",
+    "wysokosc": "180-220 Ø6/8/10/12",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p8bcdf650f55509",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purple Fountain",
+    "pojemnik": "C20/C31f",
+    "wysokosc": "40-80",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p57ee25e4064382",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purple Fountain",
+    "pojemnik": "C20/C31f",
+    "wysokosc": "125-175",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p715c86dab4c9c6",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purple Fountain",
+    "pojemnik": "C20/C31f",
+    "wysokosc": "200-300",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p00db01e15217ed",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purple Fountain",
+    "pojemnik": "C20",
+    "wysokosc": "Pa80-125",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p9543fde0bd5384",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purpurea Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "Pa100-140",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p0b060dbf30b64b",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purpurea Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "Pa140-160",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p00543fb71787a1",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purpurea Tricolor",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p93a2f5b21b79fb",
+    "dzial": 1,
+    "nazwa": "Fagus sylvatica Purpurea Tricolor",
+    "pojemnik": "C15",
+    "wysokosc": "150-175",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p68bcaadf4e3e08",
+    "dzial": 1,
+    "nazwa": "Fothergilla × intermedia Blue Shadow",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 2000
+  },
+  {
+    "id": "pd45eada684805f",
+    "dzial": 1,
+    "nazwa": "Frangula alnus FINE LINE",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p6d6e847b148903",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p0449edfc989969",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p0302202b0f24f2",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p4bad8bd4e971d0",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p6c4659be588309",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba FASTIGIATA BLAGON",
+    "pojemnik": "C10",
+    "wysokosc": "80-125",
+    "netto_gr": 9000
+  },
+  {
+    "id": "pc4924c40d4eed4",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba FASTIGIATA BLAGON",
+    "pojemnik": "C15",
+    "wysokosc": "165-225",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pcafc6ba522a38c",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba Mariken",
+    "pojemnik": "C10",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p8b7ab5e0d2a4d6",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba Mariken",
+    "pojemnik": "C15",
+    "wysokosc": "Pa40",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pb528adf83987e9",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba Saratoga",
+    "pojemnik": "C15",
+    "wysokosc": "100-150",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p3c6249f0f49d70",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba Tubifolia",
+    "pojemnik": "C15",
+    "wysokosc": "150-175",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p601d415a7f9471",
+    "dzial": 1,
+    "nazwa": "Ginkgo biloba Tubifolia",
+    "pojemnik": "C15",
+    "wysokosc": "165-225",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p1e0e506966a1a7",
+    "dzial": 1,
+    "nazwa": "Gleditsia triacanthos Emerald Cascade",
+    "pojemnik": "C20",
+    "wysokosc": "150-200 Ø8/10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p6d101cf74640df",
+    "dzial": 1,
+    "nazwa": "Gleditsia triacanthos Sunburst",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø8/10 bo",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p858597271ad599",
+    "dzial": 1,
+    "nazwa": "Hedera helix",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 700
+  },
+  {
+    "id": "pe8ca5ad554769d",
+    "dzial": 1,
+    "nazwa": "Heptacodium miconioides TIANSHAN NEW",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pf3252976dfe8be",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p35efff4dd71dd0",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus FRENCH CABARET PASTEL",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p59dd187a3203fc",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus IGLOO NEW",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p45ed5e08ac70f3",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus LAVENDER CHIFFON",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p7ceacc850ee9f1",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus PINK CHIFFON",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p1ab100a3d940d2",
+    "dzial": 1,
+    "nazwa": "Hibiscus syriacus WHITE CHIFFON",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p34cfcf494d3e78",
+    "dzial": 1,
+    "nazwa": "Hydrangea anomala subsp. petiolaris",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pe9e9735a6ea1dc",
+    "dzial": 1,
+    "nazwa": "Hydrangea arborescens Annabelle",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pe82939424d0dff",
+    "dzial": 1,
+    "nazwa": "Hydrangea arborescens FLOWERWOW Baiful NEW",
+    "pojemnik": "C2/C3",
+    "wysokosc": "30-50",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p553013cf7a20e4",
+    "dzial": 1,
+    "nazwa": "Hydrangea arborescens LIME RICKEY",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pdca51ef04b8e50",
+    "dzial": 1,
+    "nazwa": "Hydrangea arborescens PW® PINK ANNABELLE",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p96bff6faf77d41",
+    "dzial": 1,
+    "nazwa": "Hydrangea arborescens PW® STRONG ANNABELLE",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p8261190f2515ab",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata BOBO",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p860244d1976d7d",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata CANDLELIGHT",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 2800
+  },
+  {
+    "id": "p587cc885e3c265",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata CANDLELIGHT",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p20bde6321087ad",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata CONFETTI",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p153e263c170509",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata FRAISE MELBA",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p3d407f29c7eb81",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata Levana PBR",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pb8cca3df24667f",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata Limelight PBR",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p4438abb6dbe989",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata LITTLE FRESCO",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p1ca18fda0ca740",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata LITTLE SPOOKY",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p7c04294b1af37f",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata LIVING LITTLE ROSY NEW",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1700
+  },
+  {
+    "id": "pfef02ef6a1ce06",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata LIVING RED VELVET NEW",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1700
+  },
+  {
+    "id": "pc77ff917d21337",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata MAGICAL MONT BLANC",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "pc0476a841d5fd0",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata PASTELGREEN",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p35752dbe29a86d",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata PETITE FLORI NEW",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pe72f4bc4553b97",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata PETITE LANTERN NEW",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p406e55860d2757",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata PETITE STAR NEW",
+    "pojemnik": "C5",
+    "wysokosc": "30-50",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p9d65ca024281d8",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata Phantom",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pc678ad1ff3cefc",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata PINKY WINKY",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1700
+  },
+  {
+    "id": "pcff0134b434a6b",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata Polar Bear",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pf5a1c2a2204c02",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata POLESTAR",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p5e7b5341059b88",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata SKYFALL",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p272161afa00a52",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata SUNDAE FRAISE",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p06b667747818b6",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata SUNDAE FRAISE",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p77a073a230e2a7",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata VANILLE-FRAISE",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "pc705f61db62352",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata VANILLE-FRAISE",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 3500
+  },
+  {
+    "id": "pf43b655be25ed2",
+    "dzial": 1,
+    "nazwa": "Hydrangea paniculata Wim’s Red PBR",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p3799e3dc78ff20",
+    "dzial": 1,
+    "nazwa": "Hydrangea quercifolia Alice",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p61f8b5b0e4c0db",
+    "dzial": 1,
+    "nazwa": "Hydrangea quercifolia ICE CRYSTAL",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p485351b653f2df",
+    "dzial": 1,
+    "nazwa": "Hydrangea quercifolia Jetstream®",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p03f9915d36a5da",
+    "dzial": 1,
+    "nazwa": "Koelreuteria paniculata",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p7a4f8247de54ae",
+    "dzial": 1,
+    "nazwa": "Koelreuteria paniculata",
+    "pojemnik": "C20",
+    "wysokosc": "175-200",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pd61efae978ea08",
+    "dzial": 1,
+    "nazwa": "Laburnum × watereri Vossii",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-100",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p99985922b3087a",
+    "dzial": 1,
+    "nazwa": "Laburnum × watereri Vossii",
+    "pojemnik": "C15",
+    "wysokosc": "200-250 Ø8/10/12 bo",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p939d90907c1f08",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p98218e6e9c0689",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p7f7efe2d882093",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pe398d29382d21b",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø12/14",
+    "netto_gr": 29000
+  },
+  {
+    "id": "p27163dbf5a1dab",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø14/16",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p99fd46edd458fc",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Cathedral NEW",
+    "pojemnik": "C32",
+    "wysokosc": "Pa220",
+    "netto_gr": 39000
+  },
+  {
+    "id": "p9e1db6505f177b",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Fame4ever NEW",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p93b43225dcbdee",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Fame4ever NEW",
+    "pojemnik": "C20",
+    "wysokosc": "200-250 Ø8/10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pb92c29475057f8",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Oakville Highlight PBR",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pc9259f57412f0b",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Oakville Highlight PBR",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pc6fa490380dcb2",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Oconee NEW",
+    "pojemnik": "C20",
+    "wysokosc": "Pa190",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pdca45801155d15",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Slender Silhouette",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p90e380ea4dca51",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Slender Silhouette",
+    "pojemnik": "C20",
+    "wysokosc": "200-250",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p94f8d212a4d3b0",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Slender Silhouette",
+    "pojemnik": "C35",
+    "wysokosc": "250-300",
+    "netto_gr": 39000
+  },
+  {
+    "id": "pdb4e8ed15bf09e",
+    "dzial": 1,
+    "nazwa": "Liquidambar styraciflua Worplesdon",
+    "pojemnik": "C5",
+    "wysokosc": "140-160",
+    "netto_gr": 9000
+  },
+  {
+    "id": "pe4ce3d9f09e476",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera",
+    "pojemnik": "C25",
+    "wysokosc": "200-300 Ø8/10 bo",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p08c9c1e68d1f25",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Aureomarginatum",
+    "pojemnik": "C25",
+    "wysokosc": "250-300",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pb1351294aef468",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Aureomarginatum",
+    "pojemnik": "C25",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p2d03aa16accdd2",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Aureomarginatum",
+    "pojemnik": "C25",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pc4ded5c6398627",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Fastigiatum",
+    "pojemnik": "C25",
+    "wysokosc": "200-300",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p46c3ca46a17eab",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Fastigiatum",
+    "pojemnik": "C25",
+    "wysokosc": "200-300 Ø8/10",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p8ba4cd4dd04597",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Fastigiatum",
+    "pojemnik": "C25",
+    "wysokosc": "200-300 Ø10/12",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pfd57f8b6c7774b",
+    "dzial": 1,
+    "nazwa": "Liriodendron tulipifera Snowbird NEW",
+    "pojemnik": "C15",
+    "wysokosc": "150-200",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p7d8fc6a097c1c3",
+    "dzial": 1,
+    "nazwa": "Lonicera pileata Moss Green NEW",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p84eae20d58b760",
+    "dzial": 1,
+    "nazwa": "Magnolia denudata FESTIROSE NEW",
+    "pojemnik": "C2",
+    "wysokosc": "100-125",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pf2660c9f00aec1",
+    "dzial": 1,
+    "nazwa": "Magnolia denudata Golden Dream",
+    "pojemnik": "C2",
+    "wysokosc": "80-125",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pcb1dc74f2a1c33",
+    "dzial": 1,
+    "nazwa": "Magnolia FAIRY BLUSH NEW",
+    "pojemnik": "C10",
+    "wysokosc": "60-80",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p2edef747b4d237",
+    "dzial": 1,
+    "nazwa": "Magnolia FAIRY CREAM NEW",
+    "pojemnik": "C10",
+    "wysokosc": "60-80",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p148522f394aef4",
+    "dzial": 1,
+    "nazwa": "Magnolia FAIRY WHITE NEW",
+    "pojemnik": "C10",
+    "wysokosc": "80-100",
+    "netto_gr": 9000
+  },
+  {
+    "id": "pd8a089be608557",
+    "dzial": 1,
+    "nazwa": "Magnolia kobus Maráczy PBR NEW",
+    "pojemnik": "C15",
+    "wysokosc": "125-175",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p31a64761283984",
+    "dzial": 1,
+    "nazwa": "Magnolia liliiflora Nigra",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p0220e70a0b2789",
+    "dzial": 1,
+    "nazwa": "Magnolia Limelight NEW",
+    "pojemnik": "C5",
+    "wysokosc": "80-100",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pd7eddbb4e0fff1",
+    "dzial": 1,
+    "nazwa": "Magnolia loebneri Merrill",
+    "pojemnik": "C2",
+    "wysokosc": "80-100",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p87cae3289c6a04",
+    "dzial": 1,
+    "nazwa": "Magnolia loebneri Snowdrift",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p24699ace3f1617",
+    "dzial": 1,
+    "nazwa": "Magnolia PINK PYRAMID NEW",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p581c865251eeaa",
+    "dzial": 1,
+    "nazwa": "Magnolia soulangeana Alexandrina",
+    "pojemnik": "C2",
+    "wysokosc": "100-125",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p86dd44b0778c3f",
+    "dzial": 1,
+    "nazwa": "Magnolia Starburst PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "80-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p9643ccb48fa2a1",
+    "dzial": 1,
+    "nazwa": "Magnolia stellata Royal Star",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "pc27afbda1bc3e0",
+    "dzial": 1,
+    "nazwa": "Magnolia Sunburst NEW",
+    "pojemnik": "C2",
+    "wysokosc": "80-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p8168cbdea0be3b",
+    "dzial": 1,
+    "nazwa": "Magnolia Wada’s Memory",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p641b9d22f7ed3c",
+    "dzial": 1,
+    "nazwa": "Magnolia Yellow Lantern",
+    "pojemnik": "C5/C7,5",
+    "wysokosc": "100-125",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p31daa48cdcf79d",
+    "dzial": 1,
+    "nazwa": "Malus APOLLO",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p5df021fef792df",
+    "dzial": 1,
+    "nazwa": "Malus BALLERINA",
+    "pojemnik": "C20",
+    "wysokosc": "175-200",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pa4e7b3f6726ce1",
+    "dzial": 1,
+    "nazwa": "Malus Neville Copeman",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pa4962539b28c13",
+    "dzial": 1,
+    "nazwa": "Malus Red Sentinel",
+    "pojemnik": "C20",
+    "wysokosc": "250-300 Ø8/10",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pea580f0cd39cf6",
+    "dzial": 1,
+    "nazwa": "Morus alba Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "Pa100-150",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p56d485badad490",
+    "dzial": 1,
+    "nazwa": "Morus alba Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "Pa160-220",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p88ea5550324fd7",
+    "dzial": 1,
+    "nazwa": "Parthenocissus tricuspidata Veitchii",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p28f0860bdc9782",
+    "dzial": 1,
+    "nazwa": "Philadelphus coronarius",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p8b6cd77077777a",
+    "dzial": 1,
+    "nazwa": "Philadelphus Lemonei",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p293b2994cf8ada",
+    "dzial": 1,
+    "nazwa": "Philadelphus Pearls of Perfume PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p553b3ef5a16c0f",
+    "dzial": 1,
+    "nazwa": "Philadelphus Snowbelle",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa43186dd8e6439",
+    "dzial": 1,
+    "nazwa": "Physocarpus opulifolius ALL BLACK",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1500
+  },
+  {
+    "id": "pca2fedf969692e",
+    "dzial": 1,
+    "nazwa": "Physocarpus opulifolius Dart’s Gold",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p423dbc9710369d",
+    "dzial": 1,
+    "nazwa": "Physocarpus opulifolius PW® TINY WINE",
+    "pojemnik": "C5",
+    "wysokosc": "60-80",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p530e327f8a04f9",
+    "dzial": 1,
+    "nazwa": "Physocarpus opulifolus Red Baron",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5bde710d4ecd2c",
+    "dzial": 1,
+    "nazwa": "Platanus × hispanica Alphen’s Globe",
+    "pojemnik": "C25",
+    "wysokosc": "Pa160 Ø8/10/12",
+    "netto_gr": 39000
+  },
+  {
+    "id": "p0dee0c36f48890",
+    "dzial": 1,
+    "nazwa": "Platanus × hispanica Alphen’s Globe",
+    "pojemnik": "C25",
+    "wysokosc": "Pa170-200 Ø8/10/12/14",
+    "netto_gr": 39000
+  },
+  {
+    "id": "p72bfbe2695ca7e",
+    "dzial": 1,
+    "nazwa": "Platanus × hispanica Alphen’s Globe",
+    "pojemnik": "C25",
+    "wysokosc": "Pa200-250 Ø10/12/14",
+    "netto_gr": 39000
+  },
+  {
+    "id": "ped5c93450170a8",
+    "dzial": 1,
+    "nazwa": "Platanus × hispanica El Gordo PBR",
+    "pojemnik": "C48f",
+    "wysokosc": "300-400 Ø18/20",
+    "netto_gr": 41000
+  },
+  {
+    "id": "p35f20741dfe459",
+    "dzial": 1,
+    "nazwa": "Populus deltoides Purple Tower PBR",
+    "pojemnik": "C31f",
+    "wysokosc": "350-400 Ø14/16",
+    "netto_gr": 19000
+  },
+  {
+    "id": "pcde544dd48d138",
+    "dzial": 1,
+    "nazwa": "Populus deltoides Purple Tower PBR",
+    "pojemnik": "C31f",
+    "wysokosc": "350-400 Ø16/18",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pd806daca630de0",
+    "dzial": 1,
+    "nazwa": "Populus deltoides Purple Tower PBR",
+    "pojemnik": "C31f",
+    "wysokosc": "350-400 Ø18/20",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p98ebb4c11bf442",
+    "dzial": 1,
+    "nazwa": "Prunus Accolade",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 120-160",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pb5cba82a462b5e",
+    "dzial": 1,
+    "nazwa": "Prunus cerasifera CRIMSON POINTE",
+    "pojemnik": "C15",
+    "wysokosc": "200-250",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p7d6abf646f6dae",
+    "dzial": 1,
+    "nazwa": "Prunus incisa Oshidori",
+    "pojemnik": "C32",
+    "wysokosc": "f.wielopień 140-160",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p13f0749a1d52eb",
+    "dzial": 1,
+    "nazwa": "Prunus incisa Pendula",
+    "pojemnik": "C25",
+    "wysokosc": "120-160",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pf3d8c845dff7a3",
+    "dzial": 1,
+    "nazwa": "Prunus incisa Pendula",
+    "pojemnik": "C25",
+    "wysokosc": "200-250",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p6991ca3eb02e05",
+    "dzial": 1,
+    "nazwa": "Prunus padus Colorata",
+    "pojemnik": "C15",
+    "wysokosc": "200-250",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p9d6f0a8264cdd8",
+    "dzial": 1,
+    "nazwa": "Prunus padus Tiefurt",
+    "pojemnik": "C15",
+    "wysokosc": "200-250",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pbe3f9b5831d544",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Amanogawa",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 4500
+  },
+  {
+    "id": "pe330254ea6d8d8",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Amanogawa",
+    "pojemnik": "C25",
+    "wysokosc": "250-300 Ø6/8/10",
+    "netto_gr": 20000
+  },
+  {
+    "id": "p42495f74f1d024",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Kanzan",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 4500
+  },
+  {
+    "id": "p3982abb05c6829",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Kanzan",
+    "pojemnik": "C32",
+    "wysokosc": "250-300 Ø6/8/10",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p477ecf81890df1",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Pink Perfection",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 4500
+  },
+  {
+    "id": "p5fcbedd42e080f",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Royal Burgundy",
+    "pojemnik": "C25",
+    "wysokosc": "280-320 Ø6/8/10",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pb4288dfe0d8d3d",
+    "dzial": 1,
+    "nazwa": "Prunus serrulata Shirofugen",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 4500
+  },
+  {
+    "id": "p4b978f904e7f00",
+    "dzial": 1,
+    "nazwa": "Pyracantha Red Column",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pb5eae636986bf0",
+    "dzial": 1,
+    "nazwa": "Pyracantha SAPHYR JAUNE",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p442111d7b280aa",
+    "dzial": 1,
+    "nazwa": "Pyracantha SAPHYR ORANGE",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pd8cfba0d357ad8",
+    "dzial": 1,
+    "nazwa": "Pyrus calleryana Chanticleer",
+    "pojemnik": "C20",
+    "wysokosc": "200-250",
+    "netto_gr": 9000
+  },
+  {
+    "id": "padcc4d3cda95b4",
+    "dzial": 1,
+    "nazwa": "Quercus × bimundorum Crimson Spire",
+    "pojemnik": "C31f",
+    "wysokosc": "175-200",
+    "netto_gr": 21000
+  },
+  {
+    "id": "pb30b8cfd72d1e4",
+    "dzial": 1,
+    "nazwa": "Quercus × warei REGAL PRINCE",
+    "pojemnik": "C20",
+    "wysokosc": "175-200",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p761f6c7b79bfcc",
+    "dzial": 1,
+    "nazwa": "Quercus × warei REGAL PRINCE",
+    "pojemnik": "C20",
+    "wysokosc": "200-250 Ø10/12/14",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p4d6f9465c5b837",
+    "dzial": 1,
+    "nazwa": "Quercus Monument PBR",
+    "pojemnik": "C20",
+    "wysokosc": "150-200",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p6178ac7680d6d3",
+    "dzial": 1,
+    "nazwa": "Quercus Monument PBR",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø8/10/12",
+    "netto_gr": 26000
+  },
+  {
+    "id": "p48acb27fb535a1",
+    "dzial": 1,
+    "nazwa": "Quercus Monument PBR",
+    "pojemnik": "C48f",
+    "wysokosc": "250-300 Ø10/12/14",
+    "netto_gr": 28000
+  },
+  {
+    "id": "p62e516af8a86db",
+    "dzial": 1,
+    "nazwa": "Quercus palustris",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø8/10 bo",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p8f14a2bd16382b",
+    "dzial": 1,
+    "nazwa": "Quercus palustris",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p2b4c8a0a8616c2",
+    "dzial": 1,
+    "nazwa": "Quercus palustris",
+    "pojemnik": "C38f",
+    "wysokosc": "350-400 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "pd3cec1167fe5fa",
+    "dzial": 1,
+    "nazwa": "Quercus palustris",
+    "pojemnik": "C38f",
+    "wysokosc": "350-400 Ø14/16",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pd376445f699d52",
+    "dzial": 1,
+    "nazwa": "Quercus palustris",
+    "pojemnik": "C38f",
+    "wysokosc": "350-400 Ø16/18",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pc325010ed0a18d",
+    "dzial": 1,
+    "nazwa": "Quercus palustris Green Dwarf",
+    "pojemnik": "C15",
+    "wysokosc": "Pa70-110 Ø50/70",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p14c0e50e8aef4c",
+    "dzial": 1,
+    "nazwa": "Quercus palustris GREEN PILLAR",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p178b7a2890933f",
+    "dzial": 1,
+    "nazwa": "Quercus petraea",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø8/10 bo",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p57558c0a2cdff1",
+    "dzial": 1,
+    "nazwa": "Quercus robur",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø8/10 bo",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p357ebc41d98624",
+    "dzial": 1,
+    "nazwa": "Quercus robur",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø10/12",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p07ec34a02353c1",
+    "dzial": 1,
+    "nazwa": "Quercus robur",
+    "pojemnik": "C38f",
+    "wysokosc": "200-250 Ø12/14",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p81a18e74576454",
+    "dzial": 1,
+    "nazwa": "Quercus robur Fastigiate Koster",
+    "pojemnik": "C31f",
+    "wysokosc": "200-250 Ø6/8/10",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p9224cce8cf243e",
+    "dzial": 1,
+    "nazwa": "Quercus robur Zeeland",
+    "pojemnik": "C31f",
+    "wysokosc": "250-300 Ø6/8/10",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p935ee9ff5a1b4d",
+    "dzial": 1,
+    "nazwa": "Robinia × margaretta Pink Cascade",
+    "pojemnik": "C38f",
+    "wysokosc": "200-220",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p887c3a3e18f150",
+    "dzial": 1,
+    "nazwa": "Robinia × margaretta Pink Cascade",
+    "pojemnik": "C48f",
+    "wysokosc": "200-250 Ø14/16/18",
+    "netto_gr": 21000
+  },
+  {
+    "id": "p5f0cd9cf8eb2e2",
+    "dzial": 1,
+    "nazwa": "Sambucus nigra LACED UP NEW",
+    "pojemnik": "C2",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p391911d887c505",
+    "dzial": 1,
+    "nazwa": "Sorbaria sorbifolia Sem PBR",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p440f45613e128b",
+    "dzial": 1,
+    "nazwa": "Sorbus aucuparia",
+    "pojemnik": "C3",
+    "wysokosc": "100-120",
+    "netto_gr": 2000
+  },
+  {
+    "id": "pd7ca734b8585b9",
+    "dzial": 1,
+    "nazwa": "Sorbus aucuparia Sheerwater Seedling",
+    "pojemnik": "C5",
+    "wysokosc": "125-150",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p8cc6b95becec3f",
+    "dzial": 1,
+    "nazwa": "Sorbus intermedia",
+    "pojemnik": "C20",
+    "wysokosc": "220-280 Ø8/10 bo",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p2fd6fa50ffdb86",
+    "dzial": 1,
+    "nazwa": "Spiraea betulifolia Tor",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p49be6d070198f1",
+    "dzial": 1,
+    "nazwa": "Spiraea douglasii var. menziesii",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 2000
+  },
+  {
+    "id": "p6142b7b19862de",
+    "dzial": 1,
+    "nazwa": "Spiraea japonica Albiflora",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0cc02c73e926ba",
+    "dzial": 1,
+    "nazwa": "Spiraea japonica Goldflame",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pcd6c703145a455",
+    "dzial": 1,
+    "nazwa": "Spiraea nipponica Snowmound",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p7fdd228c7d77fe",
+    "dzial": 1,
+    "nazwa": "Stewartia pseudocamellia",
+    "pojemnik": "C15",
+    "wysokosc": "90-110",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p1d4c5298e1352f",
+    "dzial": 1,
+    "nazwa": "Symphoricarpos × doorenbosii White Hedge",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pd4453b87283e0c",
+    "dzial": 1,
+    "nazwa": "Symphoricarpos × doorenbosii White Hedge",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p0d555d4f7ee550",
+    "dzial": 1,
+    "nazwa": "Syringa BLOOMERANG DARK PURPLE",
+    "pojemnik": "C32",
+    "wysokosc": "f.bonsai 125-175",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pa6d05307563360",
+    "dzial": 1,
+    "nazwa": "Syringa BLOOMERANG DARK PURPLE",
+    "pojemnik": "C32",
+    "wysokosc": "f.bonsai Pom Pom",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p9ddb3a1de9b2ac",
+    "dzial": 1,
+    "nazwa": "Syringa meyeri Palibin",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p86c9ac39a35b96",
+    "dzial": 1,
+    "nazwa": "Syringa meyeri Palibin",
+    "pojemnik": "C45",
+    "wysokosc": "f.bonsai 110-160",
+    "netto_gr": 30000
+  },
+  {
+    "id": "p5bcfe4869f52a0",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris BEAUTY OF MOSCOW",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p9038817eace8ae",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris BEAUTY OF MOSCOW",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p7e160950c7ca2b",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Hortensja",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p77fd70042a7b84",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Katherine Havemeyer",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p828bddc1cba914",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris LUDWIG SPAETH",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1700
+  },
+  {
+    "id": "pe592558594975e",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Miss Ellen Willmott",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p8682861e52eef5",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Mme Florent Stepman",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p562f56a2af3a43",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Mme Lemoine",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p9dca54ee889175",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Mme Lemoine",
+    "pojemnik": "C7,5",
+    "wysokosc": "60-80",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pdfd869f63159e8",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Pamięć o Wawiłowie",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pd54c3bd7fdfb65",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Primrose",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p6fe2ee9fd9bc61",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Sensation",
+    "pojemnik": "C7,5",
+    "wysokosc": "30-40",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pf11eb7fd22f40d",
+    "dzial": 1,
+    "nazwa": "Syringa vulgaris Znamya Lenina",
+    "pojemnik": "C2",
+    "wysokosc": "50-70",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p15dcd077eda062",
+    "dzial": 1,
+    "nazwa": "Tilia cordata",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø12/14",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pa1a26553b3b28b",
+    "dzial": 1,
+    "nazwa": "Tilia cordata",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø14/16",
+    "netto_gr": 29000
+  },
+  {
+    "id": "pfad4f9c48f2ad5",
+    "dzial": 1,
+    "nazwa": "Tilia cordata",
+    "pojemnik": "C38f",
+    "wysokosc": "300-350 Ø16/18",
+    "netto_gr": 33000
+  },
+  {
+    "id": "p3121d4ec6ec492",
+    "dzial": 1,
+    "nazwa": "Ulmus × hollandica Wredei",
+    "pojemnik": "C31f",
+    "wysokosc": "Pa80 150-220",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pf81cd9cfafedf0",
+    "dzial": 1,
+    "nazwa": "Ulmus Camperdownii",
+    "pojemnik": "C48f",
+    "wysokosc": "Pa160-180 Ø14/16",
+    "netto_gr": 23000
+  },
+  {
+    "id": "p6d041047a221b2",
+    "dzial": 1,
+    "nazwa": "Ulmus Camperdownii",
+    "pojemnik": "C38f",
+    "wysokosc": "Pa160-180 Ø16/18",
+    "netto_gr": 26000
+  },
+  {
+    "id": "pb3a217d1d93029",
+    "dzial": 1,
+    "nazwa": "Ulmus New Horizon NEW",
+    "pojemnik": "C80",
+    "wysokosc": "400-500 Ø18/20/22",
+    "netto_gr": 50000
+  },
+  {
+    "id": "p1aa13c82408579",
+    "dzial": 1,
+    "nazwa": "Ulmus parviflora Geisha",
+    "pojemnik": "C24f",
+    "wysokosc": "Pa80-100 ▲",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p59898a9c57bb7c",
+    "dzial": 1,
+    "nazwa": "Ulmus parviflora Geisha",
+    "pojemnik": "C32",
+    "wysokosc": "Pa80-100 ●",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p895ec204064e8b",
+    "dzial": 1,
+    "nazwa": "Viburnum × carlcephalum",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p5fb61566ac0f81",
+    "dzial": 1,
+    "nazwa": "Viburnum Eskimo",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p3751aa795571ce",
+    "dzial": 1,
+    "nazwa": "Viburnum farreri",
+    "pojemnik": "C15",
+    "wysokosc": "Pa80-100",
+    "netto_gr": 9000
+  },
+  {
+    "id": "padb3697646ba9f",
+    "dzial": 1,
+    "nazwa": "Viburnum lantana Variegatum",
+    "pojemnik": "C15",
+    "wysokosc": "Pa40-60",
+    "netto_gr": 9000
+  },
+  {
+    "id": "pec21b2d8c2bb5c",
+    "dzial": 1,
+    "nazwa": "Viburnum opulus OH CANADA",
+    "pojemnik": "C7,5",
+    "wysokosc": "Pa50-70",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pc1d02cb612733a",
+    "dzial": 1,
+    "nazwa": "Viburnum opulus Roseum",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pa20e2272fcf157",
+    "dzial": 1,
+    "nazwa": "Viburnum opulus Roseum",
+    "pojemnik": "C7,5",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p24b575ed98c7f0",
+    "dzial": 1,
+    "nazwa": "Viburnum opulus Roseum",
+    "pojemnik": "C15",
+    "wysokosc": "Pa100-125",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pe7e93df2c4046b",
+    "dzial": 1,
+    "nazwa": "Viburnum plicatum Grandiflorum",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p8bfb9f8913a4d8",
+    "dzial": 1,
+    "nazwa": "Viburnum plicatum KILIMANDJARO SUNRISE",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1700
+  },
+  {
+    "id": "p985baaf53395b4",
+    "dzial": 1,
+    "nazwa": "Viburnum plicatum Opening Day® NEW",
+    "pojemnik": "C7,5",
+    "wysokosc": "40-60",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pcb7a038cc8fb94",
+    "dzial": 1,
+    "nazwa": "Viburnum plicatum Popcorn NEW",
+    "pojemnik": "C7,5",
+    "wysokosc": "Pa50-70",
+    "netto_gr": 7000
+  },
+  {
+    "id": "pcaa15968d2f3fc",
+    "dzial": 1,
+    "nazwa": "Viburnum rhytidophyllum",
+    "pojemnik": "C10",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p3ae5335db287fc",
+    "dzial": 1,
+    "nazwa": "Viburnum rhytidophyllum",
+    "pojemnik": "C15",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p3e5620f6b7b3bf",
+    "dzial": 1,
+    "nazwa": "Viburnum sargentii Onondaga",
+    "pojemnik": "C2",
+    "wysokosc": "30-50",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p59b78e71a88872",
+    "dzial": 1,
+    "nazwa": "Viburnum SHINY DANCER NEW",
+    "pojemnik": "C7,5",
+    "wysokosc": "Pa50-70",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p4220cd1715172c",
+    "dzial": 1,
+    "nazwa": "Weigela EBONY AND IVORY",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p6d1ad55e4a59dd",
+    "dzial": 1,
+    "nazwa": "Weigela florida Alexandra PBR",
+    "pojemnik": "C2",
+    "wysokosc": "40-60",
+    "netto_gr": 1500
+  },
+  {
+    "id": "p85f65b4a537cb3",
+    "dzial": 2,
+    "nazwa": "Abies alba Pyramidalis",
+    "pojemnik": "C25",
+    "wysokosc": "80-100",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p46027503563dae",
+    "dzial": 2,
+    "nazwa": "Abies alba Pyramidalis",
+    "pojemnik": "C25",
+    "wysokosc": "100-125",
+    "netto_gr": 20000
+  },
+  {
+    "id": "pf6b872222c8683",
+    "dzial": 2,
+    "nazwa": "Abies alba Pyramidalis",
+    "pojemnik": "C25",
+    "wysokosc": "125-150",
+    "netto_gr": 25000
+  },
+  {
+    "id": "pf14e3d3bf27480",
+    "dzial": 2,
+    "nazwa": "Abies concolor 100.99",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "350-400",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p6edcefdfb03576",
+    "dzial": 2,
+    "nazwa": "Abies concolor Argentea 101",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "450-500",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pf336a1aead861a",
+    "dzial": 2,
+    "nazwa": "Abies concolor sel. Czech",
+    "pojemnik": "C25",
+    "wysokosc": "150-175",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pfc57f1034051e9",
+    "dzial": 2,
+    "nazwa": "Abies koreana",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 4000
+  },
+  {
+    "id": "pb6f69b28a55efe",
+    "dzial": 2,
+    "nazwa": "Abies koreana",
+    "pojemnik": "C15/C25",
+    "wysokosc": "60-80",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p73622d4d36b1b9",
+    "dzial": 2,
+    "nazwa": "Abies koreana",
+    "pojemnik": "C15/C25",
+    "wysokosc": "80-100",
+    "netto_gr": 8000
+  },
+  {
+    "id": "pfbb36849b70cae",
+    "dzial": 2,
+    "nazwa": "Abies koreana 102",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "200-250",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pa0f94113ed28f9",
+    "dzial": 2,
+    "nazwa": "Abies koreana Blue Emperor",
+    "pojemnik": "C25",
+    "wysokosc": "40-60",
+    "netto_gr": 12000
+  },
+  {
+    "id": "paf1abf6b0b77ff",
+    "dzial": 2,
+    "nazwa": "Abies koreana Blue Emperor",
+    "pojemnik": "C25",
+    "wysokosc": "60-80",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pfcbf35557bb90b",
+    "dzial": 2,
+    "nazwa": "Abies koreana Dark Hill",
+    "pojemnik": "C20",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p4f214ebf489d18",
+    "dzial": 2,
+    "nazwa": "Abies koreana Green Carpet",
+    "pojemnik": "C25",
+    "wysokosc": "70-90",
+    "netto_gr": 18000
+  },
+  {
+    "id": "paaa114e4724271",
+    "dzial": 2,
+    "nazwa": "Abies koreana Kórnik",
+    "pojemnik": "C15",
+    "wysokosc": "30-40",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pb72e95618b1ca8",
+    "dzial": 2,
+    "nazwa": "Abies koreana Kórnik",
+    "pojemnik": "C10",
+    "wysokosc": "Pa40 Ø10/20",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pdc3e07623c2ddf",
+    "dzial": 2,
+    "nazwa": "Abies koreana Silberlocke",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 13000
+  },
+  {
+    "id": "p718c0a4c5e131c",
+    "dzial": 2,
+    "nazwa": "Abies koreana Silberlocke",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p481906ffbf85a0",
+    "dzial": 2,
+    "nazwa": "Abies koreana Silberlocke",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pf1b3caf50fa8cf",
+    "dzial": 2,
+    "nazwa": "Abies koreana Silberlocke",
+    "pojemnik": "C20",
+    "wysokosc": "100-125",
+    "netto_gr": 22000
+  },
+  {
+    "id": "pec9be9219cde1c",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Compacta",
+    "pojemnik": "C25/C32",
+    "wysokosc": "60-80",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p1cc3295afefca3",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Compacta",
+    "pojemnik": "C32/C45",
+    "wysokosc": "80-100",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pa3f1d11578d4a6",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Compacta PREMIUM",
+    "pojemnik": "C32/C45",
+    "wysokosc": "100-125",
+    "netto_gr": 25000
+  },
+  {
+    "id": "p2387d2a65933aa",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Compacta PREMIUM",
+    "pojemnik": "C32/C45",
+    "wysokosc": "125-150",
+    "netto_gr": 30000
+  },
+  {
+    "id": "pbe8cb92a508f82",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Kenwith Blue NEW",
+    "pojemnik": "C32",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p576bf327152f92",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Kenwith Blue NEW",
+    "pojemnik": "C32",
+    "wysokosc": "125-150",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p0ba2f54baf5097",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Mikolaš NEW",
+    "pojemnik": "C20",
+    "wysokosc": "60-80",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pc878259b098882",
+    "dzial": 2,
+    "nazwa": "Abies lasiocarpa Mikolaš NEW",
+    "pojemnik": "C20",
+    "wysokosc": "80-100",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pecdf57ddb00ef4",
+    "dzial": 2,
+    "nazwa": "Abies pinsapo Glauca",
+    "pojemnik": "C32",
+    "wysokosc": "125-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p752f4e8813b0b8",
+    "dzial": 2,
+    "nazwa": "Chamaecyparis nootkatensis Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pce78369c2cebed",
+    "dzial": 2,
+    "nazwa": "Chamaecyparis nootkatensis Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "150-175",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p2fcc0fc1e97957",
+    "dzial": 2,
+    "nazwa": "Chamaecyparis nootkatensis Pendula",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "550-600",
+    "netto_gr": 300000
+  },
+  {
+    "id": "pd813e890858109",
+    "dzial": 2,
+    "nazwa": "Juniperus chinensis Blue Alps",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 120000
+  },
+  {
+    "id": "p660073c77ded9f",
+    "dzial": 2,
+    "nazwa": "Juniperus horizontalis Golden Carpet",
+    "pojemnik": "C25",
+    "wysokosc": "Pa60-80",
+    "netto_gr": 16000
+  },
+  {
+    "id": "peed51b09f4d7c5",
+    "dzial": 2,
+    "nazwa": "Larix decidua",
+    "pojemnik": "C38f",
+    "wysokosc": "250-300 Ø12/14/16",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p2887f6e04b8398",
+    "dzial": 2,
+    "nazwa": "Larix kaempferi Blue Dwarf",
+    "pojemnik": "C10",
+    "wysokosc": "Pa100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p898129dbef712b",
+    "dzial": 2,
+    "nazwa": "Larix kaempferi Stiff Weeper",
+    "pojemnik": "C15",
+    "wysokosc": "Pa80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p254ed8bae9e745",
+    "dzial": 2,
+    "nazwa": "Larix kaempferi Stiff Weeper",
+    "pojemnik": "C15",
+    "wysokosc": "Pa125-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pb6a61ec807208e",
+    "dzial": 2,
+    "nazwa": "Metasequoia glyptostroboides",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2500
+  },
+  {
+    "id": "pa54c90e923c3d0",
+    "dzial": 2,
+    "nazwa": "Metasequoia glyptostroboides Amber Glow NEW",
+    "pojemnik": "C5",
+    "wysokosc": "80-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pbfb370cf279a01",
+    "dzial": 2,
+    "nazwa": "Metasequoia glyptostroboides Hamlet’s Broom NEW",
+    "pojemnik": "C5",
+    "wysokosc": "40-60",
+    "netto_gr": 5000
+  },
+  {
+    "id": "pdcfd053eae24e0",
+    "dzial": 2,
+    "nazwa": "Picea × lutzii Machala",
+    "pojemnik": "C15",
+    "wysokosc": "Pa80-100 Ø30/40",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pe4c0a59693456c",
+    "dzial": 2,
+    "nazwa": "Picea abies",
+    "pojemnik": "C20",
+    "wysokosc": "80-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p65bb4b229396e6",
+    "dzial": 2,
+    "nazwa": "Picea abies August",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p14d5dc82b5a1ae",
+    "dzial": 2,
+    "nazwa": "Picea abies August",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pe9c0a3fc94d703",
+    "dzial": 2,
+    "nazwa": "Picea abies August",
+    "pojemnik": "C15",
+    "wysokosc": "150-175",
+    "netto_gr": 20000
+  },
+  {
+    "id": "p3db34d5dbd6c0e",
+    "dzial": 2,
+    "nazwa": "Picea abies August",
+    "pojemnik": "C15",
+    "wysokosc": "175-200",
+    "netto_gr": 22000
+  },
+  {
+    "id": "pdf679d6a79f8af",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C25",
+    "wysokosc": "60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p3f0cd664131780",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C25",
+    "wysokosc": "80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pcfa2ae39559374",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C25",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p90dfa6beed5327",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C25",
+    "wysokosc": "125-150",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p9ec0db53904fb7",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C20",
+    "wysokosc": "Pa40-60",
+    "netto_gr": 16000
+  },
+  {
+    "id": "pcf1268379db2d9",
+    "dzial": 2,
+    "nazwa": "Picea abies Inversa",
+    "pojemnik": "C20",
+    "wysokosc": "Pa90-110",
+    "netto_gr": 19000
+  },
+  {
+    "id": "p80bcc97644b994",
+    "dzial": 2,
+    "nazwa": "Picea abies Kórnik 107",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "400-450",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pf2924ca512d499",
+    "dzial": 2,
+    "nazwa": "Picea abies Kórnik 108,111,121",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "350-400",
+    "netto_gr": 150000
+  },
+  {
+    "id": "peadd9b25770933",
+    "dzial": 2,
+    "nazwa": "Picea abies Kórnik 2000 112",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "300-350",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pd5166b4165792f",
+    "dzial": 2,
+    "nazwa": "Picea abies Kórnik 2000 113",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "350-400",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p0a7151436863de",
+    "dzial": 2,
+    "nazwa": "Picea abies Pygmaea",
+    "pojemnik": "C80",
+    "wysokosc": "80-100",
+    "netto_gr": 50000
+  },
+  {
+    "id": "pb4fa2b2627e322",
+    "dzial": 2,
+    "nazwa": "Picea abies Will’s Zwerg",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 8000
+  },
+  {
+    "id": "pd5c9aeac5e2707",
+    "dzial": 2,
+    "nazwa": "Picea abies Will’s Zwerg",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p9e3f042d181098",
+    "dzial": 2,
+    "nazwa": "Picea engelmannii Blue Magoo NEW",
+    "pojemnik": "C15",
+    "wysokosc": "90-110",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p4beda59dbdda1f",
+    "dzial": 2,
+    "nazwa": "Picea engelmannii Glauca",
+    "pojemnik": "C20",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p5e86c36e0192d1",
+    "dzial": 2,
+    "nazwa": "Picea engelmannii Glauca",
+    "pojemnik": "C20",
+    "wysokosc": "125-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pe0bc51e2a3d087",
+    "dzial": 2,
+    "nazwa": "Picea engelmannii Glauca",
+    "pojemnik": "C20",
+    "wysokosc": "150-175",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pa10e750a64035b",
+    "dzial": 2,
+    "nazwa": "Picea engelmannii Glauca",
+    "pojemnik": "C20",
+    "wysokosc": "175-200",
+    "netto_gr": 20000
+  },
+  {
+    "id": "peb45e8ea492898",
+    "dzial": 2,
+    "nazwa": "Picea glauca Ketch Harbor NEW",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "pd21737d9f43e66",
+    "dzial": 2,
+    "nazwa": "Picea glauca Ketch Harbor NEW",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pe1f312745e6ab7",
+    "dzial": 2,
+    "nazwa": "Picea glauca Ketch Harbor NEW",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pff6cf5e2532eec",
+    "dzial": 2,
+    "nazwa": "Picea omorika Aurea",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pabe60651ae9b42",
+    "dzial": 2,
+    "nazwa": "Picea omorika Aurea",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p80f33d392ad7bb",
+    "dzial": 2,
+    "nazwa": "Picea omorika Karel",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pb53a99d251a9c4",
+    "dzial": 2,
+    "nazwa": "Picea omorika Marosz 12",
+    "pojemnik": "C250",
+    "wysokosc": "125-150",
+    "netto_gr": 80000
+  },
+  {
+    "id": "p7cb93fc5fbb809",
+    "dzial": 2,
+    "nazwa": "Picea omorika Nana",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pd6a6e9f6096fe2",
+    "dzial": 2,
+    "nazwa": "Picea omorika Nana",
+    "pojemnik": "C20",
+    "wysokosc": "Pa50-70 Ø30/40",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pca39bb0b0ce850",
+    "dzial": 2,
+    "nazwa": "Picea omorika Nana",
+    "pojemnik": "C20",
+    "wysokosc": "Pa70-100 Ø40/60",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p991d2ef1c6519a",
+    "dzial": 2,
+    "nazwa": "Picea omorika Pendula Bruns",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p8f803c6c118389",
+    "dzial": 2,
+    "nazwa": "Picea omorika Pendula Bruns",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 20000
+  },
+  {
+    "id": "pb46b2ee7d846ef",
+    "dzial": 2,
+    "nazwa": "Picea orientalis 122",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "450-500",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pcf1881068436ea",
+    "dzial": 2,
+    "nazwa": "Picea pungens",
+    "pojemnik": "C20",
+    "wysokosc": "60-80",
+    "netto_gr": 4000
+  },
+  {
+    "id": "p10c1d44e14c070",
+    "dzial": 2,
+    "nazwa": "Picea pungens",
+    "pojemnik": "C20",
+    "wysokosc": "80-100",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p07c8bbcd21d91c",
+    "dzial": 2,
+    "nazwa": "Picea pungens",
+    "pojemnik": "C20",
+    "wysokosc": "100-125",
+    "netto_gr": 6000
+  },
+  {
+    "id": "pe446398c798a75",
+    "dzial": 2,
+    "nazwa": "Picea pungens 128",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "250-300",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p40240a6406ce72",
+    "dzial": 2,
+    "nazwa": "Picea pungens Białobok",
+    "pojemnik": "C25",
+    "wysokosc": "60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p643816b980c5c0",
+    "dzial": 2,
+    "nazwa": "Picea pungens Białobok",
+    "pojemnik": "C25",
+    "wysokosc": "80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pdddd364582e301",
+    "dzial": 2,
+    "nazwa": "Picea pungens Białobok",
+    "pojemnik": "C32",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p1a40bb2314f5cf",
+    "dzial": 2,
+    "nazwa": "Picea pungens Białobok",
+    "pojemnik": "C32",
+    "wysokosc": "125-150",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pd47174cdcb2858",
+    "dzial": 2,
+    "nazwa": "Picea pungens Edith",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pe725679d8d8d4d",
+    "dzial": 2,
+    "nazwa": "Picea pungens Edith",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p9b00bda5d4f0c8",
+    "dzial": 2,
+    "nazwa": "Picea pungens Edith",
+    "pojemnik": "C15",
+    "wysokosc": "125-150",
+    "netto_gr": 18000
+  },
+  {
+    "id": "pffb78ef1c741e4",
+    "dzial": 2,
+    "nazwa": "Picea pungens Glauca Globosa",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p8594126cd60bce",
+    "dzial": 2,
+    "nazwa": "Picea pungens Glauca Globosa",
+    "pojemnik": "C15",
+    "wysokosc": "50-70",
+    "netto_gr": 13000
+  },
+  {
+    "id": "pf43b8617df3cd7",
+    "dzial": 2,
+    "nazwa": "Picea pungens Glauca Globosa",
+    "pojemnik": "C15",
+    "wysokosc": "Pa60-80 Ø30/40",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p72ed1ddf981bf1",
+    "dzial": 2,
+    "nazwa": "Picea pungens Glauca Globosa",
+    "pojemnik": "C15",
+    "wysokosc": "Pa80-100 Ø30/50",
+    "netto_gr": 13000
+  },
+  {
+    "id": "pf53e32c0b6d92d",
+    "dzial": 2,
+    "nazwa": "Picea pungens Hoopsii",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 10000
+  },
+  {
+    "id": "paa892f704db5c1",
+    "dzial": 2,
+    "nazwa": "Picea pungens Hoopsii",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 12000
+  },
+  {
+    "id": "paa64b9e57812e8",
+    "dzial": 2,
+    "nazwa": "Picea pungens Hoopsii",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 14000
+  },
+  {
+    "id": "pb9da7bc407cc8a",
+    "dzial": 2,
+    "nazwa": "Picea pungens Hoopsii 115",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "400-450",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p57d0afe4d9a923",
+    "dzial": 2,
+    "nazwa": "Picea pungens Iseli Fastigiate",
+    "pojemnik": "C15",
+    "wysokosc": "60-100",
+    "netto_gr": 10000
+  },
+  {
+    "id": "pf64ca7c2e64f32",
+    "dzial": 2,
+    "nazwa": "Picea pungens Iseli Fastigiate",
+    "pojemnik": "C15",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p6fb46f9571f4a5",
+    "dzial": 2,
+    "nazwa": "Picea pungens Iseli Foxtail 119",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "400-450",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p4f23fa0e03d750",
+    "dzial": 2,
+    "nazwa": "Picea pungens Poznań 117",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "400-500",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p3eafe946685d8a",
+    "dzial": 2,
+    "nazwa": "Picea pungens Profesor Rivoli 130.129",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "350-400",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pee95293cfa5e36",
+    "dzial": 2,
+    "nazwa": "Picea pungens Retroflexa",
+    "pojemnik": "C25/C32",
+    "wysokosc": "80-100",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p1d4a7ae220435b",
+    "dzial": 2,
+    "nazwa": "Picea pungens Retroflexa",
+    "pojemnik": "C25/C32",
+    "wysokosc": "100-125",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p4994d021073764",
+    "dzial": 2,
+    "nazwa": "Picea pungens Retroflexa 125",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "250-300",
+    "netto_gr": 150000
+  },
+  {
+    "id": "peb9055b7e064ba",
+    "dzial": 2,
+    "nazwa": "Pinus armandii",
+    "pojemnik": "C60",
+    "wysokosc": "250-300",
+    "netto_gr": 50000
+  },
+  {
+    "id": "p494a629ae463a2",
+    "dzial": 2,
+    "nazwa": "Pinus densiflora Oculus – Draconis",
+    "pojemnik": "C10",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pb4430cfd8a13ee",
+    "dzial": 2,
+    "nazwa": "Pinus densiflora Oculus – Draconis",
+    "pojemnik": "C15",
+    "wysokosc": "50-70",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pfcdd96ac54987b",
+    "dzial": 2,
+    "nazwa": "Pinus densiflora Pendula",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p7bb0edfa9e99da",
+    "dzial": 2,
+    "nazwa": "Pinus flexilis Firmament",
+    "pojemnik": "C10",
+    "wysokosc": "50-70",
+    "netto_gr": 13000
+  },
+  {
+    "id": "pbb6dce3aa459da",
+    "dzial": 2,
+    "nazwa": "Pinus heldreichii Green Bun",
+    "pojemnik": "C15",
+    "wysokosc": "50-70",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p6e8d0ab05a4bc4",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Carsten",
+    "pojemnik": "C10",
+    "wysokosc": "30-40",
+    "netto_gr": 10000
+  },
+  {
+    "id": "pe099559ebb21cf",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Carsten 87",
+    "pojemnik": "C285",
+    "wysokosc": "125-150",
+    "netto_gr": 90000
+  },
+  {
+    "id": "pba2689ddf3c12d",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Carsten 54",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 210000
+  },
+  {
+    "id": "pfcd418cc235f76",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 29",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "pc07ed76b79210f",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 35",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "p047f1c0a70f324",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 36",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "p734ba35b7c5e5b",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 41",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 300000
+  },
+  {
+    "id": "pef94fe54d5ee30",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 66",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 120000
+  },
+  {
+    "id": "p3aac10810b9bc7",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Humpy 72",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "peb0d5da12e953b",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Krauskopf",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p4cf8a0adf739d5",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Krauskopf 84",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "p4b315e2bb6351f",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Mops",
+    "pojemnik": "C15",
+    "wysokosc": "Pa60-80 Ø20/30",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p805a02c058f8da",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Mops 47",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "p7ff0b392784b36",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Mops 53",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p118774483c027e",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Mops 169",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pea5106ba85e11c",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Mops 172",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 90000
+  },
+  {
+    "id": "p181076771195f9",
+    "dzial": 2,
+    "nazwa": "Pinus mugo mughus",
+    "pojemnik": "C10",
+    "wysokosc": "20-40",
+    "netto_gr": 3500
+  },
+  {
+    "id": "p899d1ad5185562",
+    "dzial": 2,
+    "nazwa": "Pinus mugo mughus",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p6954c6112f5ee6",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Orange Glow",
+    "pojemnik": "C10",
+    "wysokosc": "20-30",
+    "netto_gr": 8000
+  },
+  {
+    "id": "p3064eacacfd8dd",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Orange Glow",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p531be7dc73e301",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Orange Glow",
+    "pojemnik": "C15",
+    "wysokosc": "Pa60-80 Ø30/40",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p6def8c600803af",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Orange Glow 37",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 330000
+  },
+  {
+    "id": "p87c48ed8ab9fac",
+    "dzial": 2,
+    "nazwa": "Pinus mugo var. pumilio",
+    "pojemnik": "C2",
+    "wysokosc": "15-20",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p3450c39e6d4ed5",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella",
+    "pojemnik": "C10",
+    "wysokosc": "20-30",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p96bdb73945c12a",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella",
+    "pojemnik": "C15",
+    "wysokosc": "30-40",
+    "netto_gr": 13000
+  },
+  {
+    "id": "pdef88d6282ac9e",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella",
+    "pojemnik": "C15",
+    "wysokosc": "Pa60-80 Ø30/40",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p1b3cc7acb0de93",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella 56",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 210000
+  },
+  {
+    "id": "p593ca58056568d",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella 67",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p7b2d8f58b86045",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella 138",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p9ca3fa37989ab2",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella 154",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 330000
+  },
+  {
+    "id": "p88808c49398245",
+    "dzial": 2,
+    "nazwa": "Pinus mugo Varella 183",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p2b42533179a0ed",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "C20",
+    "wysokosc": "60-80",
+    "netto_gr": 8000
+  },
+  {
+    "id": "p5d298cc3a69650",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "C20",
+    "wysokosc": "80-100",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p736da69bd0b05d",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "C20",
+    "wysokosc": "100-120",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p8876d79e870f47",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "C20",
+    "wysokosc": "120-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p8a969363b73d68",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "SKRZYNIA",
+    "wysokosc": "175-250",
+    "netto_gr": 90000
+  },
+  {
+    "id": "p7206a1abf2ac6e",
+    "dzial": 2,
+    "nazwa": "Pinus nigra",
+    "pojemnik": "SKRZYNIA",
+    "wysokosc": "200-300",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pcf0c4c36df2bd4",
+    "dzial": 2,
+    "nazwa": "Pinus nigra BAMBINO Gaelle Brégeon PBR",
+    "pojemnik": "C10",
+    "wysokosc": "30-40",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p9e86aca82cd7c9",
+    "dzial": 2,
+    "nazwa": "Pinus nigra BAMBINO Gaelle Brégeon PBR",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p6171f166933ed6",
+    "dzial": 2,
+    "nazwa": "Pinus nigra BAMBINO Gaelle Brégeon PBR",
+    "pojemnik": "C20",
+    "wysokosc": "Pa50-70 Ø30/40",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p144b232aef3ddd",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa",
+    "pojemnik": "C20",
+    "wysokosc": "Pa60-80 Ø40/60",
+    "netto_gr": 16000
+  },
+  {
+    "id": "p66ea4795ae5caa",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa 7",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 210000
+  },
+  {
+    "id": "paedb6d4cf06b86",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa 161",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 90000
+  },
+  {
+    "id": "p481cef14a2b633",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa 164",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 90000
+  },
+  {
+    "id": "p7427c6e5d1f9e7",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa 167",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 90000
+  },
+  {
+    "id": "p35bd4e1ad605b1",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa 177",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 90000
+  },
+  {
+    "id": "peb57954e4e8326",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Globosa/sylvestris Hillside Creeper 23",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "pc4c2a82a0c9bb4",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Green Tower",
+    "pojemnik": "C15",
+    "wysokosc": "40-70",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p3280a0fc19ba2b",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Green Tower",
+    "pojemnik": "C15",
+    "wysokosc": "70-90",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pcb53f6fccacc3f",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Oregon Green",
+    "pojemnik": "C15",
+    "wysokosc": "30-60",
+    "netto_gr": 15000
+  },
+  {
+    "id": "pb87d1542e8d4e6",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Oregon Green",
+    "pojemnik": "C15",
+    "wysokosc": "60-80",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p5e541d51e13dcd",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Oregon Green",
+    "pojemnik": "C15",
+    "wysokosc": "80-100",
+    "netto_gr": 22000
+  },
+  {
+    "id": "p8aeb50e99b2b08",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Ślizów 84,85,88",
+    "pojemnik": "C285",
+    "wysokosc": "125-150",
+    "netto_gr": 150000
+  },
+  {
+    "id": "p18e7d01e7cc321",
+    "dzial": 2,
+    "nazwa": "Pinus nigra Spielberg/sylvestris Hillside Creeper 42",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 210000
+  },
+  {
+    "id": "pdfe693631828a4",
+    "dzial": 2,
+    "nazwa": "Pinus parviflora Glauca",
+    "pojemnik": "C15",
+    "wysokosc": "70-90",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p73f72c96b9e503",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris",
+    "pojemnik": "C20",
+    "wysokosc": "60-80",
+    "netto_gr": 8000
+  },
+  {
+    "id": "p7bc230bb402246",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris",
+    "pojemnik": "C20",
+    "wysokosc": "80-100",
+    "netto_gr": 10000
+  },
+  {
+    "id": "p48d4440871c669",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris",
+    "pojemnik": "C20",
+    "wysokosc": "100-120",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p00d94df3b890d7",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris",
+    "pojemnik": "C20",
+    "wysokosc": "120-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p4ecd4d5c1f209b",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Fastigiata",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pfe7fd7aaf8792c",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p1defd4c85b90e0",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 46",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 300000
+  },
+  {
+    "id": "p6a5426f874c0ae",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 62",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 330000
+  },
+  {
+    "id": "pdbc32dee279850",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 64",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 300000
+  },
+  {
+    "id": "p754c2c5b773bb2",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 68",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 210000
+  },
+  {
+    "id": "p9bdc5864485fc8",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 75",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 390000
+  },
+  {
+    "id": "ped896e5493a7ee",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 77",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 180000
+  },
+  {
+    "id": "p1259c99e8d1632",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 170",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 240000
+  },
+  {
+    "id": "pec2df7d529a4ad",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Hillside Creeper 171",
+    "pojemnik": "Skrzynia ‘XL’",
+    "wysokosc": "f. bonsai",
+    "netto_gr": 270000
+  },
+  {
+    "id": "p32c6c9dff10b38",
+    "dzial": 2,
+    "nazwa": "Pinus sylvestris Nana Compacta",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 12000
+  },
+  {
+    "id": "p754510a0cea6fd",
+    "dzial": 2,
+    "nazwa": "Pseudotsuga menziesii 114",
+    "pojemnik": "SKRZYNIOPALETA",
+    "wysokosc": "350-400",
+    "netto_gr": 150000
+  },
+  {
+    "id": "pf375fd3c69107d",
+    "dzial": 2,
+    "nazwa": "Taxodium distichum",
+    "pojemnik": "C2",
+    "wysokosc": "60-80",
+    "netto_gr": 2500
+  },
+  {
+    "id": "p539d0c32b471af",
+    "dzial": 2,
+    "nazwa": "Taxodium distichum",
+    "pojemnik": "C5",
+    "wysokosc": "100-125",
+    "netto_gr": 5000
+  },
+  {
+    "id": "p30b21ddda6343b",
+    "dzial": 2,
+    "nazwa": "Taxus × media Hicksii",
+    "pojemnik": "C20",
+    "wysokosc": "90-110",
+    "netto_gr": 7000
+  },
+  {
+    "id": "p2e566e6d82d97b",
+    "dzial": 2,
+    "nazwa": "Taxus × media Hillii",
+    "pojemnik": "C2",
+    "wysokosc": "20-25",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pe84cd6bb4290c4",
+    "dzial": 2,
+    "nazwa": "Taxus × media RISING STAR",
+    "pojemnik": "C2",
+    "wysokosc": "20-30",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p2bd53be1bdc28d",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Amber Glow",
+    "pojemnik": "C25",
+    "wysokosc": "60-80",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p1ce28c9e6785e0",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Aureospicata",
+    "pojemnik": "B+C15",
+    "wysokosc": "60-90",
+    "netto_gr": 3000
+  },
+  {
+    "id": "p2b04522c9d8862",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Aureospicata",
+    "pojemnik": "B+C15",
+    "wysokosc": "90-110",
+    "netto_gr": 4000
+  },
+  {
+    "id": "pddd9ef82f1c06f",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Danica",
+    "pojemnik": "C15",
+    "wysokosc": "40-60",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pe12fd5cfb647fe",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Filiformis",
+    "pojemnik": "C20",
+    "wysokosc": "70-90",
+    "netto_gr": 4000
+  },
+  {
+    "id": "pc1b789c23dab10",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Globosa",
+    "pojemnik": "C25",
+    "wysokosc": "60-80",
+    "netto_gr": 4000
+  },
+  {
+    "id": "p9661e2d93a2c29",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Golden Globe",
+    "pojemnik": "B+C20",
+    "wysokosc": "60-80",
+    "netto_gr": 4000
+  },
+  {
+    "id": "pde5264cbe95d62",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Golden Globe",
+    "pojemnik": "B+C45",
+    "wysokosc": "100-125",
+    "netto_gr": 18000
+  },
+  {
+    "id": "p935497cf81bf35",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Hoseri",
+    "pojemnik": "C15",
+    "wysokosc": "30-50",
+    "netto_gr": 3000
+  },
+  {
+    "id": "pfe51599af9dc09",
+    "dzial": 2,
+    "nazwa": "Thuja occidentalis Smaragd",
+    "pojemnik": "B+C45",
+    "wysokosc": "f.bonsai",
+    "netto_gr": 35000
+  },
+  {
+    "id": "p5ba61d154a6731",
+    "dzial": 2,
+    "nazwa": "Tsuga canadensis",
+    "pojemnik": "C20",
+    "wysokosc": "30-50",
+    "netto_gr": 4000
+  },
+  {
+    "id": "p66338d10c71221",
+    "dzial": 2,
+    "nazwa": "Tsuga canadensis",
+    "pojemnik": "C20",
+    "wysokosc": "50-70",
+    "netto_gr": 6000
+  },
+  {
+    "id": "p232ffdcee35b42",
+    "dzial": 2,
+    "nazwa": "Tsuga canadensis",
+    "pojemnik": "C20",
+    "wysokosc": "70-90",
+    "netto_gr": 9000
+  },
+  {
+    "id": "p0dd69dc4599bd5",
+    "dzial": 2,
+    "nazwa": "Tsuga canadensis",
+    "pojemnik": "C20",
+    "wysokosc": "90-120",
+    "netto_gr": 12000
+  },
+  {
+    "id": "pe983d22a06dbd4",
+    "dzial": 2,
+    "nazwa": "Tsuga canadensis",
+    "pojemnik": "C45",
+    "wysokosc": "125-150",
+    "netto_gr": 15000
+  },
+  {
+    "id": "p35326daf15d192",
+    "dzial": 3,
+    "nazwa": "Achillea × lewisii King Edward",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "paac28aa5c73d7e",
+    "dzial": 3,
+    "nazwa": "Achillea millefolium Lachsschönheit",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0c3d45d90e8c61",
+    "dzial": 3,
+    "nazwa": "Achillea millefolium Sassy Summer Lemon NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p99a280fffc323b",
+    "dzial": 3,
+    "nazwa": "Achillea millefolium Skysail Bright Pink NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p03385107bab952",
+    "dzial": 3,
+    "nazwa": "Achillea millefolium Terracotta",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p68ff0668972950",
+    "dzial": 3,
+    "nazwa": "Actaea Queen of Sheba® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pbfbd3ad716e6bb",
+    "dzial": 3,
+    "nazwa": "Actaea simplex Black Negligee",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pf7e04c4610eaa1",
+    "dzial": 3,
+    "nazwa": "Actaea simplex Pink Spike",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p14eab14f70da5f",
+    "dzial": 3,
+    "nazwa": "Ajuga reptans Blueberry Muffin",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pfffc00d4c128fe",
+    "dzial": 3,
+    "nazwa": "Anaphalis Silver Wave",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p6ebdb2eef0ee74",
+    "dzial": 3,
+    "nazwa": "Anemone × hybrida Andrea Atkinson",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p374b35caf688a7",
+    "dzial": 3,
+    "nazwa": "Anemone × hybrida Bressingham Glow",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pc70d1d90245694",
+    "dzial": 3,
+    "nazwa": "Anemone × hybrida Serenade",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p082d73df5799fe",
+    "dzial": 3,
+    "nazwa": "Anemone × hybrida Whirlwind",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p2812fd19adeb0c",
+    "dzial": 3,
+    "nazwa": "Anemone hupehensis Prinz Heinrich",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p21f823beffed5d",
+    "dzial": 3,
+    "nazwa": "Anemone leveillei",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p76fa478f952739",
+    "dzial": 3,
+    "nazwa": "Aruncus Horatio",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p6fde7106814b2f",
+    "dzial": 3,
+    "nazwa": "Asarum splendens",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p11dc9d5680a22c",
+    "dzial": 3,
+    "nazwa": "Asclepias tuberosa",
+    "pojemnik": "P9",
+    "wysokosc": "",
+    "netto_gr": 400
+  },
+  {
+    "id": "p0090fb07d638a4",
+    "dzial": 3,
+    "nazwa": "Astilbe BLACK PEARLS",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p8973ef7f1d6236",
+    "dzial": 3,
+    "nazwa": "Astilbe chinensis Pumila",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p05f5ab43613a6c",
+    "dzial": 3,
+    "nazwa": "Astilbe COLOR FLASH",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p163023b0e3c4c3",
+    "dzial": 3,
+    "nazwa": "Astilbe Deutschland",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pce74484a7f3da4",
+    "dzial": 3,
+    "nazwa": "Astilbe Flamingo PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pbe7b5c3d0cea9d",
+    "dzial": 3,
+    "nazwa": "Astilbe Sprite",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0863ab504961f3",
+    "dzial": 3,
+    "nazwa": "Astrantia major Buckland NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p08d998e2ef535e",
+    "dzial": 3,
+    "nazwa": "Astrantia major Gracilis NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p7ba6dfe72a9014",
+    "dzial": 3,
+    "nazwa": "Astrantia major Roma PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pf35d6404c25c68",
+    "dzial": 3,
+    "nazwa": "Astrantia Purple Happiness®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p8702aeb02e0b11",
+    "dzial": 3,
+    "nazwa": "Athyrium filix-femina Lady in Red",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p35be39ff97c647",
+    "dzial": 3,
+    "nazwa": "Athyrium niponicum Apple Court",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pe2082685733beb",
+    "dzial": 3,
+    "nazwa": "Athyrium niponicum Crested Surf",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p55bb642648de3a",
+    "dzial": 3,
+    "nazwa": "Athyrium niponicum Metallicum",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "peaf2bfc14d8b14",
+    "dzial": 3,
+    "nazwa": "Athyrium niponicum Pictum",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa9f85bd872df41",
+    "dzial": 3,
+    "nazwa": "Athyrium nipponicum Pewter Lace PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p5cc77cc3fa2922",
+    "dzial": 3,
+    "nazwa": "Bergenia DRAGONFLY SAKURA NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p4581a73e1731cf",
+    "dzial": 3,
+    "nazwa": "Bergenia Ice Queen NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p5ef45794688971",
+    "dzial": 3,
+    "nazwa": "Bouteloua gracilis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p2f623b27ec2fd4",
+    "dzial": 3,
+    "nazwa": "Briza media",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pd817128f6dbeaf",
+    "dzial": 3,
+    "nazwa": "Brunnera macrophylla Alexander’s Great PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p785cbf5907dede",
+    "dzial": 3,
+    "nazwa": "Brunnera macrophylla Blue Ocean® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p6e858b96ebdd53",
+    "dzial": 3,
+    "nazwa": "Brunnera macrophylla Diane’s Gold PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p3c88b09c33ba00",
+    "dzial": 3,
+    "nazwa": "Brunnera macrophylla Jack Frost PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pec2311e7a5cc9f",
+    "dzial": 3,
+    "nazwa": "Brunnera macrophylla White Zebra NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p22a78299d77e03",
+    "dzial": 3,
+    "nazwa": "Calamagrostis × acutiflora Karl Foerster",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p05302e602ec809",
+    "dzial": 3,
+    "nazwa": "Calamagrostis × acutiflora Overdam",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p562acc0e65e231",
+    "dzial": 3,
+    "nazwa": "Calamagrostis brachytricha",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p794df8292a8707",
+    "dzial": 3,
+    "nazwa": "Calamintha nepeta Blue Cloud",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pf4c581a40bdf4c",
+    "dzial": 3,
+    "nazwa": "Campanula cochleariifolia Elizabeth Oliver",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pd1207a52e88aa0",
+    "dzial": 3,
+    "nazwa": "Campanula portenschlagiana Clockwise Deep Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pd4bbb4640dee6f",
+    "dzial": 3,
+    "nazwa": "Carex caryophyllea The Beatles NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pb7892aab41dc45",
+    "dzial": 3,
+    "nazwa": "Carex laxiculmis Bunny Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pbf32754c431762",
+    "dzial": 3,
+    "nazwa": "Carex laxiculmis Bunny Blue",
+    "pojemnik": "C5",
+    "wysokosc": "",
+    "netto_gr": 1800
+  },
+  {
+    "id": "pefb32bad4c145b",
+    "dzial": 3,
+    "nazwa": "Carex morrowii Ice Dance",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pb1b32c69eb700b",
+    "dzial": 3,
+    "nazwa": "Carex morrowii VANILLA ICE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p6c0cf60b46ef77",
+    "dzial": 3,
+    "nazwa": "Carex muskingumensis Little Midge NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pfc6943929c5b29",
+    "dzial": 3,
+    "nazwa": "Carex oshimensis EVERCOLOR EVERGOLD NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pf86781c075de56",
+    "dzial": 3,
+    "nazwa": "Carex oshimensis EVERCOLOR EVERLIME NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p050903cc8d93c1",
+    "dzial": 3,
+    "nazwa": "Carex oshimensis Evergreen NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p93cec41e8bbb89",
+    "dzial": 3,
+    "nazwa": "Carex siderosticha Variegata",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pef7b1046cea664",
+    "dzial": 3,
+    "nazwa": "Chelone obliqua",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p977f0431616b2a",
+    "dzial": 3,
+    "nazwa": "Delphinium elatum",
+    "pojemnik": "P9",
+    "wysokosc": "",
+    "netto_gr": 400
+  },
+  {
+    "id": "pe22df836e3a6f1",
+    "dzial": 3,
+    "nazwa": "Deschampsia cespitosa Goldtau",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p95bb14ca6f9602",
+    "dzial": 3,
+    "nazwa": "Deschampsia cespitosa Schottland",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p47b662030bfaac",
+    "dzial": 3,
+    "nazwa": "Deschampsia cespitosa Tauträger",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p8ceb6e6e1c797b",
+    "dzial": 3,
+    "nazwa": "Dryopteris erythrosora Autumn Fern NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0d538d197c584f",
+    "dzial": 3,
+    "nazwa": "Dryopteris erythrosora Compact Autumn Fern NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p7f9642be5239ad",
+    "dzial": 3,
+    "nazwa": "Echinacea DELICIOUS CANDY",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pebae350a550ad1",
+    "dzial": 3,
+    "nazwa": "Echinacea Meditation Cerise PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p310fbc583bd202",
+    "dzial": 3,
+    "nazwa": "Echinacea Meditation White PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p7c61e63f849ca3",
+    "dzial": 3,
+    "nazwa": "Echinacea purpurea",
+    "pojemnik": "P9",
+    "wysokosc": "",
+    "netto_gr": 400
+  },
+  {
+    "id": "pa040c510686cf2",
+    "dzial": 3,
+    "nazwa": "Echinacea purpurea Green Jewel PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pe13900a09c41ba",
+    "dzial": 3,
+    "nazwa": "Echinacea purpurea Virgin PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pf181b51c1a2eb6",
+    "dzial": 3,
+    "nazwa": "Echinacea Sensation Wild Romance NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p2a0bf29b7ee50f",
+    "dzial": 3,
+    "nazwa": "Echinacea Southern Belle PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p49bb14845ae86c",
+    "dzial": 3,
+    "nazwa": "Eragrostis spectabilis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pcd5f121bf589ec",
+    "dzial": 3,
+    "nazwa": "Eryngium Pen Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p98ac8d5dfb952b",
+    "dzial": 3,
+    "nazwa": "Erysimum Constant Cheer",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p871696fcb9c01a",
+    "dzial": 3,
+    "nazwa": "Eupatorium maculatum Atropurpureum",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p8e7674e6082a3e",
+    "dzial": 3,
+    "nazwa": "Eupatorium maculatum Baby Joe PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p30e34c177e3f35",
+    "dzial": 3,
+    "nazwa": "Eupatorium maculatum Phantom PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5725d115c5deca",
+    "dzial": 3,
+    "nazwa": "Eupatorium rugosum Chocolate",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p3669d1b4ed8fe0",
+    "dzial": 3,
+    "nazwa": "Festuca gautieri",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p12a5b49e5584b1",
+    "dzial": 3,
+    "nazwa": "Festuca gautieri Pic Carlit",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pce2dc354fac55f",
+    "dzial": 3,
+    "nazwa": "Festuca glauca Elijah Blue",
+    "pojemnik": "P9",
+    "wysokosc": "",
+    "netto_gr": 400
+  },
+  {
+    "id": "p3b2bcee62f04ca",
+    "dzial": 3,
+    "nazwa": "Festuca glauca Elijah Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p834b6704688929",
+    "dzial": 3,
+    "nazwa": "Gaura Baby Butterfly® Dark Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p12adfdbb5526be",
+    "dzial": 3,
+    "nazwa": "Gaura Graceful Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pdad61927e3e2d7",
+    "dzial": 3,
+    "nazwa": "Gaura lindheimeri Snowbird",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0e2a5451962e01",
+    "dzial": 3,
+    "nazwa": "Geranium × cantabrigiense Cambridge",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p427873e587759a",
+    "dzial": 3,
+    "nazwa": "Geranium endressii Wargrave Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p388e4cb882a949",
+    "dzial": 3,
+    "nazwa": "Geranium JS Matu Vu PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p135b80e15afe71",
+    "dzial": 3,
+    "nazwa": "Geranium macrorrhizum",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0feac2ae131649",
+    "dzial": 3,
+    "nazwa": "Geranium phaeum Album",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p87d17456381580",
+    "dzial": 3,
+    "nazwa": "Geranium ROZANNE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p7981c565deb799",
+    "dzial": 3,
+    "nazwa": "Geranium Salomé NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p0a8624eeb0576d",
+    "dzial": 3,
+    "nazwa": "Geum Bohema Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p74f16b0bb1b781",
+    "dzial": 3,
+    "nazwa": "Geum chiloense Grande Rosso",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pb327c66f35f24c",
+    "dzial": 3,
+    "nazwa": "Geum Mai Tai PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p64d07e4f629c9e",
+    "dzial": 3,
+    "nazwa": "Geum Nonna PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p62d52170c2b8e6",
+    "dzial": 3,
+    "nazwa": "Geum Pretticoats™ Peach®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pd5134a38abd862",
+    "dzial": 3,
+    "nazwa": "Geum Sunkissed Lime® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pf83ae8aa6aae10",
+    "dzial": 3,
+    "nazwa": "Geum Tales of Hex",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p4abc6378405304",
+    "dzial": 3,
+    "nazwa": "Geum Tempo™ Yellow",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pf2dc31673d4687",
+    "dzial": 3,
+    "nazwa": "Gypsophila paniculata Festival White Flare PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pc21e7987f1a613",
+    "dzial": 3,
+    "nazwa": "Gypsophila Rosenschleier",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pa5cfe11e20cf3c",
+    "dzial": 3,
+    "nazwa": "Hakonechloa macra All Gold",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pd5afa5bc41d969",
+    "dzial": 3,
+    "nazwa": "Hakonechloa macra Aureola",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p08384a9ad306a4",
+    "dzial": 3,
+    "nazwa": "Hakonechloa macra Beni Kaze",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pdc398ffae2fc53",
+    "dzial": 3,
+    "nazwa": "Hakonechloa macra Mulled Wine NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p0eef9f1c04f846",
+    "dzial": 3,
+    "nazwa": "Helenium Carmen",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa00be1a2a4ac68",
+    "dzial": 3,
+    "nazwa": "Helenium Ruby Tuesday",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pf3384aba2d0412",
+    "dzial": 3,
+    "nazwa": "Hemerocallis hybrida",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p1f3f3a6a41ad81",
+    "dzial": 3,
+    "nazwa": "Hemerocallis Sammy Russell",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p073bbc25cf8ed4",
+    "dzial": 3,
+    "nazwa": "Hemerocallis Stella de Oro",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pa05d5770285e3a",
+    "dzial": 3,
+    "nazwa": "Heuchera Black Taffeta PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p52810641950401",
+    "dzial": 3,
+    "nazwa": "Heuchera Fire Alarm PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p2d578def18bbb4",
+    "dzial": 3,
+    "nazwa": "Heuchera Marmalade PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pb1f6b4324e5207",
+    "dzial": 3,
+    "nazwa": "Heuchera Rex Lime",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p583e32fdd6f859",
+    "dzial": 3,
+    "nazwa": "Heuchera Wild Rose PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p3aac0bc1ea58ca",
+    "dzial": 3,
+    "nazwa": "Heucherella Art Katana® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pf81d518e52d72d",
+    "dzial": 3,
+    "nazwa": "Hibiscus SUMMERIFIC Holy Grail",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pd73c19b37889e0",
+    "dzial": 3,
+    "nazwa": "Hibiscus White Angel",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pace5ce8a3db084",
+    "dzial": 3,
+    "nazwa": "Hosta American Halo",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "peba04bb83ec448",
+    "dzial": 3,
+    "nazwa": "Hosta Appletini",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p220e3cff842a4c",
+    "dzial": 3,
+    "nazwa": "Hosta Canadian Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p03fd72129ed462",
+    "dzial": 3,
+    "nazwa": "Hosta Devon Green",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p7845ec4e76cd4e",
+    "dzial": 3,
+    "nazwa": "Hosta Francee",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p39156e84e899c6",
+    "dzial": 3,
+    "nazwa": "Hosta Goosberry Sundae NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p6115089998c0bf",
+    "dzial": 3,
+    "nazwa": "Hosta Halcyon",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p5a3fc31113fcb5",
+    "dzial": 3,
+    "nazwa": "Hosta Hands Up",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p358b95ebfd659e",
+    "dzial": 3,
+    "nazwa": "Hosta Hans PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pbc96bc9db45183",
+    "dzial": 3,
+    "nazwa": "Hosta June PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pccdea21912e316",
+    "dzial": 3,
+    "nazwa": "Hosta Lemon",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p11405b567cc08a",
+    "dzial": 3,
+    "nazwa": "Hosta Minuteman",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pe62802c4462203",
+    "dzial": 3,
+    "nazwa": "Hosta Miracle Lemony",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pd6a781762a0e56",
+    "dzial": 3,
+    "nazwa": "Hosta Patriot",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pb79d6ed9beda50",
+    "dzial": 3,
+    "nazwa": "Hosta Pilgrim",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p3dcfa6e3c62034",
+    "dzial": 3,
+    "nazwa": "Hosta Pocketful of Sunshine",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p51ad46ab18f169",
+    "dzial": 3,
+    "nazwa": "Hosta Praying Hands",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0da6bcee3043d1",
+    "dzial": 3,
+    "nazwa": "Hosta School Mouse",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p4de25abab5f084",
+    "dzial": 3,
+    "nazwa": "Hosta Shadowland® Wheee!",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p3903ae3b1fc179",
+    "dzial": 3,
+    "nazwa": "Hosta Shadowland® Wu La La PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p1b415dc4ae45aa",
+    "dzial": 3,
+    "nazwa": "Hosta SORBET NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pce40b48e828d62",
+    "dzial": 3,
+    "nazwa": "Hosta Stiletto",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p9b566c2c497ca5",
+    "dzial": 3,
+    "nazwa": "Hosta Sum and Substance",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p2d96cf58139064",
+    "dzial": 3,
+    "nazwa": "Iberis ABSOLUTELY AMETHYST",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p48aeb4a741302e",
+    "dzial": 3,
+    "nazwa": "Iberis sempervirens Appen Etz",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p53b16155cb796c",
+    "dzial": 3,
+    "nazwa": "Iberis sempervirens Pink Ice",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pdd22557e37bedc",
+    "dzial": 3,
+    "nazwa": "Imperata cylindrica Red Baron",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pbfc3be2c9e8fbf",
+    "dzial": 3,
+    "nazwa": "Isotoma fluviatilis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p3f26c9c111286f",
+    "dzial": 3,
+    "nazwa": "Isotoma fluviatilis Dark Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p85506417a5de12",
+    "dzial": 3,
+    "nazwa": "Lavandula angustifolia Munstead",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p50b64570cd3a3e",
+    "dzial": 3,
+    "nazwa": "Lavandula angustifolia Thumbelina Leigh PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5d86b957808e37",
+    "dzial": 3,
+    "nazwa": "Leucanthemum Luna PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p76f5500d6f6acd",
+    "dzial": 3,
+    "nazwa": "Leucanthemum Macaroon PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p15ad15cf1a3a6d",
+    "dzial": 3,
+    "nazwa": "Libertia grandiflora",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p9054333f6a23ae",
+    "dzial": 3,
+    "nazwa": "Liriope muscari Monroe White NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p40c2e19d295638",
+    "dzial": 3,
+    "nazwa": "Lychnis Cherry Bubbles® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p0e8088a2be5f98",
+    "dzial": 3,
+    "nazwa": "Lychnis flos-cuculi JENNY NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p6aecdcee6199dd",
+    "dzial": 3,
+    "nazwa": "Lychnis Hill Grounds",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pebdb1ea3f830c4",
+    "dzial": 3,
+    "nazwa": "Lysimachia nummularia",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p482d026cc960cc",
+    "dzial": 3,
+    "nazwa": "Lysimachia nummularia Goldilocks",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p31a7a1ea8532c0",
+    "dzial": 3,
+    "nazwa": "Lythrum hybrida Luminara Hot Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p4d954f3024fa87",
+    "dzial": 3,
+    "nazwa": "Lythrum ROBIN",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "peac71e176c305e",
+    "dzial": 3,
+    "nazwa": "Lythrum salicaria Blush",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p85c7363f978da6",
+    "dzial": 3,
+    "nazwa": "Lythrum virgatum Dropmore Purple",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p8da2b9f1107b78",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Adagio",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p56f14ae227fe26",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Cute One",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p4dac6066cc5f69",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Flamingo",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pae10e19a8849c4",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Graciella",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pff7620ac03752a",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Gracillimus",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5d6f74523c3748",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Morning Light",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p29f3ef2eb6ccad",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Polonus PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pf26479430580b2",
+    "dzial": 3,
+    "nazwa": "Miscanthus sinensis Rosi",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p60bd569af53216",
+    "dzial": 3,
+    "nazwa": "Molinia arundinacea Karl Foerster",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pc9d95951b49af2",
+    "dzial": 3,
+    "nazwa": "Molinia caerulea Heidebraut",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pd2d1ff3c41bbf5",
+    "dzial": 3,
+    "nazwa": "Molinia caerulea Moorflamme",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pc415369ac0a47c",
+    "dzial": 3,
+    "nazwa": "Molinia caerulea Moorhexe",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p07be3d08fbcbb5",
+    "dzial": 3,
+    "nazwa": "Monarda Beauty of Cobham",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pf54b4479ba6ce2",
+    "dzial": 3,
+    "nazwa": "Monarda Bee Bright®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p51bcf4250dbb8e",
+    "dzial": 3,
+    "nazwa": "Monarda dydima Fireball PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p354e795c4430c3",
+    "dzial": 3,
+    "nazwa": "Monarda SUGAR BUZZ® Bubblegum Blast NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa92b66af4fa9ba",
+    "dzial": 3,
+    "nazwa": "Monarda SUGAR BUZZ® Grape Gumball NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pb900947344e28d",
+    "dzial": 3,
+    "nazwa": "Nepeta NEPTUNE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "ped88782b5584c2",
+    "dzial": 3,
+    "nazwa": "Nepeta Walker’s Low",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p578b6931e8bb8e",
+    "dzial": 3,
+    "nazwa": "Omphalodes verna Alba",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p6c3877fb345b57",
+    "dzial": 3,
+    "nazwa": "Ophiopogon japonicus Minor NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p05194a6e2b3bd4",
+    "dzial": 3,
+    "nazwa": "Ophiopogon planiscapus Niger NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p4d4ea77a68aac7",
+    "dzial": 3,
+    "nazwa": "Origanum hybrida Bristol Cross",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p9c3ecbded56b5f",
+    "dzial": 3,
+    "nazwa": "Pachysandra Green Carpet",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p10383ba25dfcb0",
+    "dzial": 3,
+    "nazwa": "Pachysandra Green Sheen",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pd0e93308330460",
+    "dzial": 3,
+    "nazwa": "Panicum virgatum Northwind",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p8923eae890cb3a",
+    "dzial": 3,
+    "nazwa": "Panicum virgatum Warrior",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p478035a4ef7f52",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Black Beauty",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pb795e9a1e465c7",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Burgundy Bunny NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0a081ebee9021d",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Gelbstiel",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pfb3a81575bca41",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Hameln",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p43d9ff9708ea0e",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Hameln Gold",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p861a9d41885a4a",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Lady U PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p9497addab3ed32",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Little Bunny",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa55860fdd797de",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Moudry",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p2d08e6eeca8ac7",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Reborn",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pfef9df7a9868fc",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Red Head",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa4ac55aa3d7f09",
+    "dzial": 3,
+    "nazwa": "Pennisetum alopecuroides Viridescens",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pbe85f149f17271",
+    "dzial": 3,
+    "nazwa": "Penstemon DAKOTA BURGUNDY",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5651f649705ef5",
+    "dzial": 3,
+    "nazwa": "Penstemon DAKOTA VERDE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pc9fd67b30cb3c0",
+    "dzial": 3,
+    "nazwa": "Penstemon digitalis Husker Red",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "p797afe482a83a8",
+    "dzial": 3,
+    "nazwa": "Perovskia atriplicifolia Jelena",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa6bb7dd7499999",
+    "dzial": 3,
+    "nazwa": "Perovskia atriplicifolia LACEY BLUE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p23a268d9cc8f84",
+    "dzial": 3,
+    "nazwa": "Perovskia atriplicifolia Little Spire PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p5e087fad5cce6c",
+    "dzial": 3,
+    "nazwa": "Perovskia atriplicifolia Russian Sage",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pd5502eaab94836",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis Amethyst Summer® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p1b8b8f211beb0c",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis Golden Arrow",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pc382dc7bd41a89",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis JS Caliente PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p6fc0bcc203e69f",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis JS Delgado Macho PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p6e1f9635556c12",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis JS KEEP SMILING",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa02b63cd2b12ba",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis JS Misty Morning PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p6e74d85ea6b5a3",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis JS SEVEN OAKS VILLAGE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pecd88ecde1d3da",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis Orange Field®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pd86f9dfb95069a",
+    "dzial": 3,
+    "nazwa": "Persicaria amplexicaulis White Eastfield",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p13b01e8f1ceb51",
+    "dzial": 3,
+    "nazwa": "Persicaria Vesuvius®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p023953a0e74e5a",
+    "dzial": 3,
+    "nazwa": "Phlox paniculata Early® Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pd67b5db4975152",
+    "dzial": 3,
+    "nazwa": "Phlox paniculata Early® Blush Pop",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pbc175c98fe344c",
+    "dzial": 3,
+    "nazwa": "Phlox paniculata Early® White",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p1d457737421593",
+    "dzial": 3,
+    "nazwa": "Phlox subulata Bavaria",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "paa31b35c0df8a0",
+    "dzial": 3,
+    "nazwa": "Polypodium Whitley Giant",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pe75e6ac54ed25c",
+    "dzial": 3,
+    "nazwa": "Polystichum Korean Rock Fern NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p400a878ef86376",
+    "dzial": 3,
+    "nazwa": "Polystichum Shiny Holly Fern NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pbf1b021fe96ed5",
+    "dzial": 3,
+    "nazwa": "Pulmonaria Blue Ensign",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p60475cf98231f7",
+    "dzial": 3,
+    "nazwa": "Pulmonaria officinalis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p6f8d6c73396421",
+    "dzial": 3,
+    "nazwa": "Salvia nemorosa Caradonna",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pc3e37ac2751689",
+    "dzial": 3,
+    "nazwa": "Salvia nemorosa Ostfriesland",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p6b7338ebb3faae",
+    "dzial": 3,
+    "nazwa": "Salvia nemorosa Salute Ice Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p9017e2c717eef8",
+    "dzial": 3,
+    "nazwa": "Saxifraga ALPINO EARLY CARNIVAL",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0af3c61b91f2d7",
+    "dzial": 3,
+    "nazwa": "Saxifraga ALPINO EARLY LIME",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p968274c0a79b68",
+    "dzial": 3,
+    "nazwa": "Saxifraga ALPINO EARLY MAGIC SALMON",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p09b08f3f988252",
+    "dzial": 3,
+    "nazwa": "Saxifraga ALPINO EARLY ROSE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pc970e145cbb98d",
+    "dzial": 3,
+    "nazwa": "Saxifraga Sibyll Trelawney NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pdb73b788ba1b35",
+    "dzial": 3,
+    "nazwa": "Scabiosa Barocca",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p64fa1c66bc5586",
+    "dzial": 3,
+    "nazwa": "Scabiosa columbaria Butterfly Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0b169e9db46f98",
+    "dzial": 3,
+    "nazwa": "Scabiosa columbaria Pink Mist",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p0cc8b063dc70b0",
+    "dzial": 3,
+    "nazwa": "Schizachyrium scoparium Chameleon PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pea1ed46cc452a6",
+    "dzial": 3,
+    "nazwa": "Schizachyrium scoparium Ha Ha Tonka PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pacae76bd2576ce",
+    "dzial": 3,
+    "nazwa": "Schizachyrium scoparium Standing Ovation PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p41ec87127d6649",
+    "dzial": 3,
+    "nazwa": "Sedum Carl",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pe4097dd0e42d03",
+    "dzial": 3,
+    "nazwa": "Sedum Globe Pink PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pee687b33bc06e3",
+    "dzial": 3,
+    "nazwa": "Sedum Globe Purple PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p8221a5c9ab1e92",
+    "dzial": 3,
+    "nazwa": "Sedum Globe Yellow PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p37e1dc405d52da",
+    "dzial": 3,
+    "nazwa": "Sedum Herbstfreude",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p2be10a08b5648f",
+    "dzial": 3,
+    "nazwa": "Sedum Matrona",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pa784b109b1b8c2",
+    "dzial": 3,
+    "nazwa": "Sedum Mr. Goodbud PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p843fffeca18b56",
+    "dzial": 3,
+    "nazwa": "Sedum spectabile Brillant",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pabbf3c83f0ee66",
+    "dzial": 3,
+    "nazwa": "Sedum Thunderhead PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p9287d775877430",
+    "dzial": 3,
+    "nazwa": "Sesleria autumnalis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p8bbbf76239faa5",
+    "dzial": 3,
+    "nazwa": "Sesleria heufleriana",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pba39d9cb72529f",
+    "dzial": 3,
+    "nazwa": "Stipa tenuissima Pony Tails",
+    "pojemnik": "P9",
+    "wysokosc": "",
+    "netto_gr": 350
+  },
+  {
+    "id": "p8ebeddd6efc4b9",
+    "dzial": 3,
+    "nazwa": "Stipa tenuissima Pony Tails",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p67bb7fe196922e",
+    "dzial": 3,
+    "nazwa": "Stokesia laevis MEL’S BLUE NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p67ca9141c8bcd3",
+    "dzial": 3,
+    "nazwa": "Thalictrum Ankum",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pa6c8d77f8fadad",
+    "dzial": 3,
+    "nazwa": "Thalictrum aquilegifolium The Cloud",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pdbcc25993eb654",
+    "dzial": 3,
+    "nazwa": "Thalictrum aquilegifolium Thundercloud",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p15bf3c54685b83",
+    "dzial": 3,
+    "nazwa": "Thalictrum Black Stockings®",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p51835922b35736",
+    "dzial": 3,
+    "nazwa": "Thalictrum delavayi Hewitt’s Double",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "pc3e6b492df1bc1",
+    "dzial": 3,
+    "nazwa": "Thalictrum NIMBUS PINK",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p3c2478347ce9c6",
+    "dzial": 3,
+    "nazwa": "Thalictrum NIMBUS WHITE",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1200
+  },
+  {
+    "id": "p2c1b95235edeb4",
+    "dzial": 3,
+    "nazwa": "Tiarella Iron Butterfly PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "p662bc014915225",
+    "dzial": 3,
+    "nazwa": "Tiarella Jeepers Creepers PBR NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pac413e04fac51c",
+    "dzial": 3,
+    "nazwa": "Tiarella Raspberry Sundae® NEW",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1400
+  },
+  {
+    "id": "pa03c0154d52107",
+    "dzial": 3,
+    "nazwa": "Tricyrtis hirta",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p218c4305812776",
+    "dzial": 3,
+    "nazwa": "Verbascum Dark Eyes PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pb48301ccc3c121",
+    "dzial": 3,
+    "nazwa": "Verbascum Plum Smokey",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p07835c29ee1439",
+    "dzial": 3,
+    "nazwa": "Verbascum Rosie",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p9507b5a96029bf",
+    "dzial": 3,
+    "nazwa": "Verbascum Sugar Plum PBR",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "pb1e0284a6a8604",
+    "dzial": 3,
+    "nazwa": "Verbena bonariensis",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 600
+  },
+  {
+    "id": "pb24b66a10588ae",
+    "dzial": 3,
+    "nazwa": "Veronica Lancita Blue",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p17da3947cb21e9",
+    "dzial": 3,
+    "nazwa": "Veronica Lancita Pink",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "p0300df1f1b3bd0",
+    "dzial": 3,
+    "nazwa": "Veronica Lancita Purple",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pc2101a91d66784",
+    "dzial": 3,
+    "nazwa": "Veronica longifolia Melanie White",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 800
+  },
+  {
+    "id": "p016bca4749b05a",
+    "dzial": 3,
+    "nazwa": "Veronica spicata BUBBLEGUM CANDLES",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  },
+  {
+    "id": "pa5d4326b0158be",
+    "dzial": 3,
+    "nazwa": "Veronica spicata SNOW CANDLES",
+    "pojemnik": "C2",
+    "wysokosc": "",
+    "netto_gr": 1000
+  }
+]

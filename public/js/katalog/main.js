@@ -1,0 +1,563 @@
+// Katalog roślin — wyszukiwanie, filtry, grupowanie wariantów, lista wybranych.
+import { DZIALY, POJ, WYS, FORMA, normalize, prepare, splitBotanical } from './data.js';
+import * as store from './store.js';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const fmt = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = g => fmt.format(g / 100);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const plural = (n, one, few, many) => {
+  const d = n % 10, t = n % 100;
+  if (n === 1) return one;
+  return d >= 2 && d <= 4 && !(t >= 12 && t <= 14) ? few : many;
+};
+const CHUNK = 60;
+
+// ---------- Stan widoku ------------------------------------------------------
+const state = {
+  dzial: '6', q: '', sort: 'nazwa',
+  poj: new Set(), wys: new Set(), forma: new Set(),
+  cmin: null, cmax: null, nowe: false, only: false,
+};
+let plants = [], byId = new Map(), limit = CHUNK, lastGroups = [];
+
+const el = {
+  q: $('#q'), clearQ: $('[data-clear-q]'), sort: $('#sort'),
+  cmin: $('#cmin'), cmax: $('#cmax'), nowe: $('#nowe'), only: $('#only'),
+  table: $('[data-table]'), caption: $('[data-caption]'), empty: $('[data-empty]'),
+  count: $('#count'), chips: $('[data-chips]'), next: $('#next'),
+  filtersPanel: $('[data-filters]'), filtersHome: $('[data-filters-home]'),
+  listPanel: $('[data-list]'), listHome: $('[data-list-home]'),
+  listItems: $('[data-list-items]'), listEmpty: $('[data-list-empty]'), listFoot: $('[data-list-foot]'),
+  listMeta: $('[data-list-meta]'), total: $('[data-total]'), suma: $('#suma'), listMsg: $('[data-list-msg]'),
+  summary: $('[data-summary]'), dockCount: $('[data-dock-count]'), dockTotal: $('[data-dock-total]'),
+  filterCount: $('[data-filter-count]'), newCount: $('[data-new-count]'), announce: $('[data-announce]'),
+  sheetFilters: $('#sheet-filters'), sheetList: $('#sheet-list'),
+};
+
+const parsePLN = v => {
+  const s = String(v || '').replace(/\s|zł|pln/gi, '').replace(',', '.');
+  if (!s) return null;
+  const n = Number(s);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : null;
+};
+
+function readURL() {
+  const u = new URLSearchParams(location.search);
+  state.dzial = /^[1-6]$/.test(u.get('dzial') || '') ? u.get('dzial') : '6';
+  state.q = u.get('s') || '';
+  state.sort = [...el.sort.options].some(o => o.value === u.get('sort')) ? u.get('sort') : 'nazwa';
+  const set = (k, allowed) => new Set((u.get(k) || '').split(',').filter(v => allowed.some(a => a.id === v)));
+  state.poj = set('poj', POJ); state.wys = set('wys', WYS); state.forma = set('forma', FORMA);
+  state.cmin = parsePLN(u.get('cmin')); state.cmax = parsePLN(u.get('cmax'));
+  state.nowe = u.get('nowe') === '1';
+}
+
+function writeURL(push = false) {
+  const u = new URLSearchParams();
+  if (state.dzial !== '6') u.set('dzial', state.dzial);
+  if (state.q.trim()) u.set('s', state.q.trim());
+  if (state.sort !== 'nazwa') u.set('sort', state.sort);
+  for (const k of ['poj', 'wys', 'forma']) if (state[k].size) u.set(k, [...state[k]].join(','));
+  if (state.cmin != null) u.set('cmin', String(state.cmin / 100));
+  if (state.cmax != null) u.set('cmax', String(state.cmax / 100));
+  if (state.nowe) u.set('nowe', '1');
+  const qs = u.toString();
+  const url = location.pathname + (qs ? '?' + qs : '') + location.hash;
+  if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState'](null, '', url);
+}
+
+function syncControls() {
+  el.q.value = state.q;
+  el.clearQ.hidden = !state.q;
+  el.sort.value = state.sort;
+  el.cmin.value = state.cmin != null ? String(state.cmin / 100).replace('.', ',') : '';
+  el.cmax.value = state.cmax != null ? String(state.cmax / 100).replace('.', ',') : '';
+  el.nowe.checked = state.nowe;
+  el.only.checked = state.only;
+  $$('.c-dept').forEach(a => {
+    const on = a.dataset.dzial === state.dzial;
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
+// ---------- Filtrowanie ------------------------------------------------------
+function passes(p, skip) {
+  if (state.only) return store.getQty(p.id) > 0;
+  if (state.dzial !== '6' && String(p.dzial) !== state.dzial) return false;
+  if (state.q) {
+    const words = normalize(state.q).split(/\s+/).filter(Boolean);
+    if (!words.every(w => p.text.includes(w))) return false;
+  }
+  if (skip !== 'poj' && state.poj.size && !state.poj.has(p.pojCls)) return false;
+  if (skip !== 'wys' && state.wys.size) {
+    if (!p.h) return false;
+    const ok = [...state.wys].some(id => { const b = WYS.find(w => w.id === id); return p.h[0] < b.max && p.h[1] > b.min; });
+    if (!ok) return false;
+  }
+  if (skip !== 'forma' && state.forma.size && ![...state.forma].some(f => p.forma.has(f))) return false;
+  if (skip !== 'cena') {
+    if (state.cmin != null && p.netto_gr < state.cmin) return false;
+    if (state.cmax != null && p.netto_gr > state.cmax) return false;
+  }
+  if (skip !== 'nowe' && state.nowe && !p.isNew) return false;
+  return true;
+}
+
+const activeFilterCount = () => state.poj.size + state.wys.size + state.forma.size + (state.cmin != null) + (state.cmax != null) + state.nowe;
+
+function sortGroups(items) {
+  const groups = new Map();
+  for (const p of items) {
+    let g = groups.get(p.nazwa);
+    if (!g) groups.set(p.nazwa, g = { name: p.nazwa, key: p.nameKey, items: [] });
+    g.items.push(p);
+  }
+  const arr = [...groups.values()];
+  const coll = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
+  const byName = (a, b) => coll.compare(a.name, b.name);
+  const s = state.sort;
+  const v = {
+    'nazwa': [(a, b) => a.i - b.i, byName],
+    'nazwa-desc': [(a, b) => a.i - b.i, (a, b) => byName(b, a)],
+    'cena': [(a, b) => a.netto_gr - b.netto_gr || a.i - b.i, (a, b) => a.items[0].netto_gr - b.items[0].netto_gr || byName(a, b)],
+    'cena-desc': [(a, b) => b.netto_gr - a.netto_gr || a.i - b.i, (a, b) => b.items[0].netto_gr - a.items[0].netto_gr || byName(a, b)],
+    'pojemnik': [(a, b) => a.litres - b.litres || (a.sortH ?? 1e4) - (b.sortH ?? 1e4) || a.i - b.i, (a, b) => a.items[0].litres - b.items[0].litres || byName(a, b)],
+    'wysokosc': [(a, b) => (a.sortH ?? 1e4) - (b.sortH ?? 1e4) || a.i - b.i, (a, b) => (a.items[0].sortH ?? 1e4) - (b.items[0].sortH ?? 1e4) || byName(a, b)],
+  }[s];
+  arr.forEach(g => g.items.sort(v[0]));
+  arr.sort(v[1]);
+  return arr;
+}
+
+// ---------- Renderowanie wierszy -------------------------------------------
+function nameHTML(name) {
+  const { latin, rest } = splitBotanical(name);
+  const restHTML = esc(rest).replace(/\bNEW\b/g, '<span class="c-new">NEW</span>');
+  return (latin ? `<i class="c-latin">${esc(latin)}</i>` : '') + (latin && rest ? ' ' : '') + restHTML;
+}
+const nw = s => esc(s).split(' ').map(t => `<span class="nw">${t}</span>`).join(' ');
+const label = p => `${p.nazwa}, ${p.pojemnik}${p.wysokosc ? ', ' + p.wysokosc : ''}`;
+
+function qtyHTML(p) {
+  const q = store.getQty(p.id);
+  const l = esc(label(p));
+  return `<div class="c-qty"><button type="button" class="c-step" data-step="-1" aria-label="Zmniejsz ilość: ${l}"${q ? '' : ' disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>`
+    + `<input class="c-in" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="5" value="${q || ''}" placeholder="0" aria-label="Ilość: ${l}">`
+    + `<button type="button" class="c-step" data-step="1" aria-label="Zwiększ ilość: ${l}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button></div>`;
+}
+
+function groupHTML(g) {
+  const n = g.items.length;
+  return `<tbody class="c-g${n > 1 ? ' c-g--multi' : ''}">` + g.items.map((p, j) => {
+    const q = store.getQty(p.id);
+    const head = j === 0
+      ? `<th scope="rowgroup" rowspan="${n}" class="c-name"><span class="c-name__t">${nameHTML(g.name)}</span>${n > 1 ? `<span class="c-name__n">${n} ${plural(n, 'wariant', 'warianty', 'wariantów')}</span>` : ''}</th>`
+      : '';
+    return `<tr class="c-r${q ? ' is-sel' : ''}${j === 0 ? ' c-r--first' : ''}" data-id="${p.id}">${head}`
+      + `<td class="c-poj" data-l="Pojemnik [L]">${esc(p.pojemnik)}</td>`
+      + `<td class="c-wys${p.wysokosc ? '' : ' is-blank'}" data-l="Wysokość [CM]">${p.wysokosc ? nw(p.wysokosc) : '<span aria-hidden="true">–</span><span class="p-sr">nie podano</span>'}</td>`
+      + `<td class="c-cena c-num" data-l="Cena"><span class="p-num">${money(p.netto_gr)}</span> <span class="c-cur">PLN</span></td>`
+      + `<td class="c-qty-td">${qtyHTML(p)}</td>`
+      + `<td class="c-val c-num" data-l="Wartość">${q ? `<span class="p-num">${money(q * p.netto_gr)}</span> <span class="c-cur">PLN</span>` : ''}</td></tr>`;
+  }).join('') + '</tbody>';
+}
+
+function render({ keepLimit = false } = {}) {
+  if (!keepLimit) limit = CHUNK;
+  const items = plants.filter(p => passes(p));
+  lastGroups = sortGroups(items);
+  const shownGroups = lastGroups.slice(0, limit);
+
+  // Wiersze
+  $$('tbody', el.table).forEach(t => t.remove());
+  el.table.insertAdjacentHTML('beforeend', shownGroups.map(groupHTML).join(''));
+  const shownItems = shownGroups.reduce((s, g) => s + g.items.length, 0);
+  el.next.hidden = shownGroups.length >= lastGroups.length;
+  if (!el.next.hidden) el.next.textContent = `Pokaż więcej (${items.length - shownItems} ${plural(items.length - shownItems, 'pozycja', 'pozycje', 'pozycji')})`;
+  el.table.hidden = items.length === 0;
+  el.caption.textContent = `${state.only ? 'Wybrane pozycje' : DZIALY[state.dzial]}: ${items.length} ${plural(items.length, 'pozycja', 'pozycje', 'pozycji')}`;
+
+  // Licznik i komunikaty
+  el.count.textContent = items.length
+    ? `Liczba pozycji: ${items.length}` + (lastGroups.length !== items.length ? ` · ${lastGroups.length} ${plural(lastGroups.length, 'roślina', 'rośliny', 'roślin')}` : '')
+    : '';
+  renderEmpty(items.length);
+  renderFacets();
+  renderChips();
+  syncControls();
+  document.title = (state.dzial !== '6' ? DZIALY[state.dzial] + ' – ' : '') + 'Oferta – Piech';
+}
+
+function renderEmpty(n) {
+  el.empty.hidden = n > 0;
+  if (n) { el.empty.replaceChildren(); return; }
+  let html;
+  if (state.only) {
+    html = `<p class="c-empty__t">Lista jest pusta.</p><p>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p><p><button type="button" class="p-btn" data-act="show-all">Pokaż wszystkie produkty</button></p>`;
+  } else if ((state.dzial === '4' || state.dzial === '5') && !state.q && !activeFilterCount()) {
+    html = `<p class="c-empty__t">Brak pozycji w tym dziale.</p>`
+      + `<p>Cennik na stronie nie zawiera obecnie pozycji z działu „${esc(DZIALY[state.dzial])}”. O rośliny z tego działu zapytaj: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:48572011275">+48 572 011 275</a>.</p>`
+      + `<p><a class="p-btn" href="oferta.html?dzial=6" data-act="all">Formularz zamówienia - Wszystkie produkty</a></p>`;
+  } else {
+    const elsewhere = state.dzial !== '6' ? plants.filter(p => { const d = state.dzial; state.dzial = '6'; const ok = passes(p); state.dzial = d; return ok; }).length : 0;
+    html = `<p class="c-empty__t">Brak wyników.</p>`
+      + `<p>${state.q ? `Nie znaleziono pozycji dla „${esc(state.q)}”${state.dzial !== '6' ? ` w dziale „${esc(DZIALY[state.dzial])}”` : ''}${activeFilterCount() ? ' przy wybranych filtrach' : ''}.` : 'Żadna pozycja nie spełnia wybranych filtrów.'} Sprawdź pisownię, użyj krótszej nazwy (np. samego rodzaju) albo usuń filtry.</p><p class="c-empty__acts">`
+      + (elsewhere ? `<button type="button" class="p-btn" data-act="all">Pokaż wyniki ze wszystkich działów (${elsewhere})</button>` : '')
+      + (state.q ? `<button type="button" class="p-btn p-btn--line" data-act="clear-q">Wyczyść wyszukiwanie</button>` : '')
+      + (activeFilterCount() ? `<button type="button" class="p-btn p-btn--line" data-act="reset">Wyczyść filtry</button>` : '')
+      + `</p>`;
+  }
+  el.empty.innerHTML = html;
+}
+
+function renderFacets() {
+  const facet = (name, defs, test) => {
+    const box = $(`[data-facet="${name}"]`);
+    const base = plants.filter(p => passes(p, name));
+    box.innerHTML = defs.map(d => {
+      const n = base.filter(p => test(p, d)).length;
+      const on = state[name].has(d.id);
+      return `<label class="c-check${!n && !on ? ' is-zero' : ''}"><input type="checkbox" value="${d.id}"${on ? ' checked' : ''}${state.only ? ' disabled' : ''}><span>${esc(d.label)}</span><span class="c-check__n p-num">${n}</span></label>`;
+    }).join('');
+  };
+  facet('poj', POJ, (p, d) => p.pojCls === d.id);
+  facet('wys', WYS, (p, d) => p.h && p.h[0] < d.max && p.h[1] > d.min);
+  facet('forma', FORMA, (p, d) => p.forma.has(d.id));
+  el.newCount.textContent = plants.filter(p => passes(p, 'nowe') && p.isNew).length;
+  [el.cmin, el.cmax, el.nowe].forEach(i => { i.disabled = state.only; });
+  const c = activeFilterCount();
+  el.filterCount.hidden = !c;
+  el.filterCount.textContent = c;
+}
+
+function renderChips() {
+  const chips = [];
+  const add = (txt, act) => chips.push(`<li><button type="button" class="c-chip" data-chip="${act}" aria-label="Usuń filtr: ${esc(txt)}">${esc(txt)}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></li>`);
+  if (state.only) add('Tylko wybrane pozycje', 'only');
+  for (const id of state.poj) add('Pojemnik: ' + POJ.find(d => d.id === id).label, 'poj:' + id);
+  for (const id of state.wys) add('Wysokość: ' + WYS.find(d => d.id === id).label, 'wys:' + id);
+  for (const id of state.forma) add(FORMA.find(d => d.id === id).label, 'forma:' + id);
+  if (state.cmin != null) add(`Cena od ${money(state.cmin)} PLN`, 'cmin');
+  if (state.cmax != null) add(`Cena do ${money(state.cmax)} PLN`, 'cmax');
+  if (state.nowe) add('Nowości (NEW)', 'nowe');
+  el.chips.innerHTML = chips.join('');
+  el.chips.hidden = !chips.length;
+}
+
+// ---------- Aktualizacja po zmianie ilości ---------------------------------
+function updateRow(id, source) {
+  const tr = el.table.querySelector(`tr[data-id="${id}"]`);
+  if (!tr) return;
+  const p = byId.get(id), q = store.getQty(id);
+  tr.classList.toggle('is-sel', q > 0);
+  const input = $('.c-in', tr);
+  if (input !== source) input.value = q || '';
+  $('[data-step="-1"]', tr).disabled = !q;
+  $('.c-val', tr).innerHTML = q ? `<span class="p-num">${money(q * p.netto_gr)}</span> <span class="c-cur">PLN</span>` : '';
+}
+
+function renderList(source) {
+  const ids = store.entries().map(([id]) => id).filter(id => byId.has(id));
+  const existing = new Map($$('li[data-id]', el.listItems).map(li => [li.dataset.id, li]));
+  for (const [id, li] of existing) if (!ids.includes(id)) li.remove();
+  ids.forEach((id, idx) => {
+    const p = byId.get(id), q = store.getQty(id);
+    let li = existing.get(id);
+    if (!li) {
+      li = document.createElement('li');
+      li.className = 'c-item';
+      li.dataset.id = id;
+      li.innerHTML = `<div class="c-item__name">${nameHTML(p.nazwa)}</div>`
+        + `<div class="c-item__meta"><span><span class="p-sr">Pojemnik [L]: </span>${esc(p.pojemnik)}</span>${p.wysokosc ? `<span><span class="p-sr">Wysokość [CM]: </span>${esc(p.wysokosc)}</span>` : ''}<span class="p-num">${money(p.netto_gr)} PLN</span></div>`
+        + `<div class="c-item__row">${qtyHTML(p)}<span class="c-item__val p-num"></span>`
+        + `<button type="button" class="c-remove" data-remove aria-label="Usuń z listy: ${esc(label(p))}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>`;
+    }
+    const input = $('.c-in', li);
+    if (input !== source) input.value = q;
+    $('[data-step="-1"]', li).disabled = q <= 1;
+    $('.c-item__val', li).textContent = money(q * p.netto_gr) + ' PLN';
+    if (el.listItems.children[idx] !== li) el.listItems.insertBefore(li, el.listItems.children[idx] || null);
+  });
+
+  const t = store.totals(byId);
+  const sum = money(t.grosze);
+  el.total.textContent = sum;
+  el.suma.textContent = sum;
+  el.listEmpty.hidden = t.lines > 0;
+  el.listFoot.classList.toggle('is-empty', !t.lines);
+  el.listMeta.textContent = t.lines ? `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.` : '';
+  el.dockCount.textContent = `${t.pieces} szt.`;
+  el.dockTotal.textContent = sum;
+  document.body.classList.toggle('has-list', t.lines > 0);
+  renderSummary(ids, t);
+}
+
+function renderSummary(ids, t) {
+  if (!ids.length) {
+    el.summary.innerHTML = `<p class="c-summary__empty">Lista jest pusta. <a href="#produkty">Wybierz produkty</a></p>`;
+    return;
+  }
+  el.summary.innerHTML = `<table class="c-sum"><caption class="p-sr">Wybrane pozycje</caption><thead><tr><th scope="col">Gatunek, odmiana</th><th scope="col">Pojemnik [L]</th><th scope="col">Wysokość [CM]</th><th scope="col" class="c-num">Ilość</th><th scope="col" class="c-num">Cena</th><th scope="col" class="c-num">Wartość</th></tr></thead><tbody>`
+    + ids.map(id => { const p = byId.get(id), q = store.getQty(id); return `<tr><th scope="row">${nameHTML(p.nazwa)}</th><td data-l="Pojemnik [L]">${esc(p.pojemnik)}</td><td data-l="Wysokość [CM]">${esc(p.wysokosc)}</td><td class="c-num p-num" data-l="Ilość">${q} szt.</td><td class="c-num p-num" data-l="Cena">${money(p.netto_gr)}</td><td class="c-num p-num" data-l="Wartość">${money(q * p.netto_gr)}</td></tr>`; }).join('')
+    + `</tbody><tfoot><tr><th scope="row" colspan="5">Wartość zamówienia:</th><td class="c-num p-num">${money(t.grosze)} PLN</td></tr></tfoot></table>`
+    + `<p class="c-summary__edit"><button type="button" class="p-btn p-btn--line" data-open-list data-edit-list>Zmień ilości</button></p>`;
+}
+
+let announceT;
+store.subscribe(e => {
+  if (e.cleared) { $$('tr.is-sel', el.table).forEach(tr => updateRow(tr.dataset.id)); }
+  else updateRow(e.id, e.source);
+  renderList(e.source);
+  clearTimeout(announceT);
+  announceT = setTimeout(() => {
+    const t = store.totals(byId);
+    el.announce.textContent = `Moja lista: ${t.pieces} szt., ${money(t.grosze)} PLN`;
+  }, 700);
+});
+
+// ---------- Obsługa ilości (tabela i lista) --------------------------------
+function bindQty(root, onAfter) {
+  root.addEventListener('click', e => {
+    const btn = e.target.closest('[data-step]');
+    if (btn) {
+      const id = btn.closest('[data-id]').dataset.id;
+      store.setQty(id, store.getQty(id) + Number(btn.dataset.step), null);
+      onAfter?.(id);
+      return;
+    }
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      const li = rm.closest('[data-id]');
+      const next = li.nextElementSibling || li.previousElementSibling;
+      const p = byId.get(li.dataset.id);
+      store.setQty(li.dataset.id, 0);
+      setMsg(`Usunięto: ${p.nazwa}`);
+      (next?.querySelector('.c-in') || el.listPanel.querySelector('.c-panel__t'))?.focus();
+    }
+  });
+  root.addEventListener('input', e => {
+    const input = e.target.closest('.c-in');
+    if (!input) return;
+    const clean = input.value.replace(/\D/g, '').slice(0, 5);
+    if (clean !== input.value) input.value = clean;
+    const id = input.closest('[data-id]').dataset.id;
+    if (root === el.listItems && clean === '') return; // pusty w trakcie edycji na liście
+    store.setQty(id, clean, input);
+  });
+  root.addEventListener('keydown', e => {
+    const input = e.target.closest('.c-in');
+    if (!input || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+    e.preventDefault();
+    const id = input.closest('[data-id]').dataset.id;
+    store.setQty(id, store.getQty(id) + (e.key === 'ArrowUp' ? 1 : -1), null);
+  });
+  root.addEventListener('focusout', e => {
+    const input = e.target.closest?.('.c-in');
+    if (!input) return;
+    const id = input.closest('[data-id]').dataset.id;
+    if (root === el.listItems && input.value === '') store.setQty(id, 0);
+    const q = store.getQty(id);
+    input.value = root === el.listItems ? q : (q || '');
+  });
+}
+bindQty(el.table);
+bindQty(el.listItems);
+
+// ---------- Panele: filtry i lista (sidebar lub arkusz) ---------------------
+const mqFilters = matchMedia('(min-width: 1024px)');
+const mqList = matchMedia('(min-width: 1280px)');
+
+function openSheet(sheet, panel, home, focusSel) {
+  if (sheet.open) return;
+  sheet.append(panel);
+  sheet.showModal();
+  document.documentElement.classList.add('is-locked');
+  (focusSel ? panel.querySelector(focusSel) : null)?.focus();
+}
+function closeSheet(sheet, panel, home) {
+  if (sheet.open) sheet.close();
+}
+function wireSheet(sheet, panel, home) {
+  sheet.addEventListener('close', () => {
+    home.append(panel);
+    document.documentElement.classList.remove('is-locked');
+    const opener = sheet._opener;
+    if (opener && document.contains(opener)) opener.focus();
+  });
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+}
+wireSheet(el.sheetFilters, el.filtersPanel, el.filtersHome);
+wireSheet(el.sheetList, el.listPanel, el.listHome);
+
+document.addEventListener('click', e => {
+  const of = e.target.closest('[data-open-filters]');
+  if (of) { el.sheetFilters._opener = of; openSheet(el.sheetFilters, el.filtersPanel, el.filtersHome, 'input'); return; }
+  const ol = e.target.closest('[data-open-list]');
+  if (ol) {
+    if (mqList.matches) { el.listPanel.querySelector('.c-panel__t').focus(); el.listHome.scrollIntoView({ block: 'nearest' }); return; }
+    el.sheetList._opener = ol; openSheet(el.sheetList, el.listPanel, el.listHome, '.c-panel__t'); return;
+  }
+  if (e.target.closest('[data-close-filters]')) { el.sheetFilters.close(); return; }
+  if (e.target.closest('[data-close-list]')) { el.sheetList.close(); return; }
+  const go = e.target.closest('[data-goto-form]');
+  if (go && el.sheetList.open) { el.sheetList._opener = null; el.sheetList.close(); }
+});
+el.listPanel.querySelector('.c-panel__t').tabIndex = -1;
+mqFilters.addEventListener('change', () => { if (mqFilters.matches && el.sheetFilters.open) el.sheetFilters.close(); });
+mqList.addEventListener('change', () => { if (mqList.matches && el.sheetList.open) el.sheetList.close(); });
+
+// ---------- Kontrolki ---------------------------------------------------------
+let qT;
+el.q.addEventListener('input', () => {
+  clearTimeout(qT);
+  el.clearQ.hidden = !el.q.value;
+  qT = setTimeout(() => { state.q = el.q.value; state.only = false; render(); writeURL(); }, 140);
+});
+el.q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(qT); state.q = el.q.value; render(); writeURL(); } });
+el.clearQ.addEventListener('click', () => { state.q = ''; render(); writeURL(); el.q.focus(); });
+el.sort.addEventListener('change', () => { state.sort = el.sort.value; render(); writeURL(); });
+
+el.filtersPanel.addEventListener('change', e => {
+  const cb = e.target.closest('[data-facet] input');
+  if (cb) {
+    const name = cb.closest('[data-facet]').dataset.facet;
+    cb.checked ? state[name].add(cb.value) : state[name].delete(cb.value);
+  } else if (e.target === el.nowe) state.nowe = el.nowe.checked;
+  else if (e.target === el.only) state.only = el.only.checked;
+  else return;
+  const keep = document.activeElement?.value;
+  const name = cb?.closest('[data-facet]')?.dataset.facet;
+  render(); writeURL();
+  if (cb) $(`[data-facet="${name}"] input[value="${keep}"]`)?.focus();
+});
+let pT;
+[el.cmin, el.cmax].forEach(i => i.addEventListener('input', () => {
+  clearTimeout(pT);
+  pT = setTimeout(() => {
+    state.cmin = parsePLN(el.cmin.value); state.cmax = parsePLN(el.cmax.value);
+    const a = document.activeElement;
+    render(); writeURL();
+    a?.focus();
+  }, 350);
+}));
+$('[data-reset-filters]').addEventListener('click', () => { resetFilters(); render(); writeURL(); });
+function resetFilters() {
+  state.poj.clear(); state.wys.clear(); state.forma.clear();
+  state.cmin = state.cmax = null; state.nowe = false; state.only = false;
+}
+
+el.chips.addEventListener('click', e => {
+  const b = e.target.closest('[data-chip]');
+  if (!b) return;
+  const [k, v] = b.dataset.chip.split(':');
+  if (v) state[k].delete(v); else if (k === 'cmin' || k === 'cmax') state[k] = null; else state[k] = false;
+  render(); writeURL();
+  (el.chips.querySelector('button') || el.q).focus();
+});
+
+el.empty.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.act;
+  if (act === 'all') { state.dzial = '6'; state.only = false; render(); writeURL(true); }
+  if (act === 'clear-q') { state.q = ''; render(); writeURL(); el.q.focus(); }
+  if (act === 'reset') { resetFilters(); render(); writeURL(); }
+  if (act === 'show-all') { state.only = false; render(); writeURL(); }
+});
+
+// Działy bez przeładowania strony
+$('.c-depts').addEventListener('click', e => {
+  const a = e.target.closest('.c-dept');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  clearTimeout(qT); state.q = el.q.value;
+  state.dzial = a.dataset.dzial; state.only = false;
+  render(); writeURL(true);
+  const top = $('#produkty').getBoundingClientRect().top;
+  if (top < 0) $('#produkty').scrollIntoView({ block: 'start' });
+});
+addEventListener('popstate', () => { readURL(); render(); });
+
+// Pokaż więcej + automatyczne doładowanie przy przewijaniu
+el.next.addEventListener('click', () => loadMore(true));
+function loadMore(fromButton) {
+  const before = $$('tbody', el.table).length;
+  limit += CHUNK;
+  const add = lastGroups.slice(before, limit);
+  el.table.insertAdjacentHTML('beforeend', add.map(groupHTML).join(''));
+  const shown = $$('tbody', el.table).length;
+  el.next.hidden = shown >= lastGroups.length;
+  const left = lastGroups.slice(shown).reduce((s, g) => s + g.items.length, 0);
+  if (!el.next.hidden) el.next.textContent = `Pokaż więcej (${left} ${plural(left, 'pozycja', 'pozycje', 'pozycji')})`;
+  if (fromButton) $$('tbody', el.table)[before]?.querySelector('.c-in')?.focus({ preventScroll: true });
+}
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !el.next.hidden) loadMore(false); }, { rootMargin: '600px 0px' }).observe(el.next);
+
+// ---------- Akcje listy -----------------------------------------------------
+function setMsg(t) { el.listMsg.textContent = t; clearTimeout(setMsg.t); setMsg.t = setTimeout(() => { el.listMsg.textContent = ''; }, 4000); }
+function listText() {
+  const lines = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => {
+    const p = byId.get(id);
+    return `${p.nazwa} | ${p.pojemnik}${p.wysokosc ? ' | ' + p.wysokosc : ''} | ${q} szt. × ${money(p.netto_gr)} PLN = ${money(q * p.netto_gr)} PLN`;
+  });
+  const t = store.totals(byId);
+  return `Moja lista\n\n${lines.join('\n')}\n\nWartość zamówienia: ${money(t.grosze)} PLN`;
+}
+$('[data-copy]').addEventListener('click', async () => {
+  const text = listText();
+  try { await navigator.clipboard.writeText(text); setMsg('Skopiowano listę do schowka.'); }
+  catch {
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta); ta.select();
+    const ok = document.execCommand('copy'); ta.remove();
+    setMsg(ok ? 'Skopiowano listę do schowka.' : 'Nie udało się skopiować. Zaznacz listę ręcznie.');
+  }
+});
+$('[data-print]').addEventListener('click', () => { if (el.sheetList.open) el.sheetList.close(); setTimeout(() => print(), 50); });
+const clearBtn = $('[data-clear-list]');
+let clearArm;
+clearBtn.addEventListener('click', () => {
+  if (!clearArm) {
+    clearBtn.textContent = 'Kliknij ponownie, aby wyczyścić';
+    clearArm = setTimeout(() => { clearArm = null; clearBtn.textContent = 'Wyczyść listę'; }, 4000);
+    return;
+  }
+  clearTimeout(clearArm); clearArm = null;
+  clearBtn.textContent = 'Wyczyść listę';
+  store.clear();
+  if (state.only) render();
+  setMsg('Lista została wyczyszczona.');
+  el.listPanel.querySelector('.c-panel__t').focus();
+});
+
+// Odśwież widok „tylko wybrane”, gdy pozycja zniknie z listy
+store.subscribe(e => { if (state.only && !e.qty && document.activeElement?.closest?.('[data-table]') == null) render({ keepLimit: true }); });
+
+// Pasek narzędzi: linia po przyklejeniu
+const bar = $('[data-bar]');
+new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1), { threshold: [1], rootMargin: `-${parseInt(getComputedStyle(document.documentElement).getPropertyValue('--p-header-h')) + 1}px 0px 0px 0px` }).observe(bar);
+
+// ---------- Start --------------------------------------------------------------
+readURL();
+syncControls();
+el.count.textContent = 'Wczytywanie katalogu…';
+fetch('data/rosliny.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    plants = prepare(data);
+    byId = new Map(plants.map(p => [p.id, p]));
+    render();
+    renderList();
+    const cur = $('.c-dept[aria-current]'), ul = $('.c-depts ul');
+    if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.parentElement.offsetLeft - 20;
+    if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();
+  })
+  .catch(() => {
+    el.count.textContent = '';
+    el.empty.hidden = false;
+    el.empty.innerHTML = '<p class="c-empty__t">Nie udało się wczytać katalogu.</p><p>Otwórz stronę przez serwer HTTP i odśwież widok.</p>';
+  });
