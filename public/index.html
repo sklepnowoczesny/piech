@@ -76,6 +76,16 @@
         <li><a href="index.html#kontakt"><span>kontakt</span></a></li>
       </ul>
     </nav>
+    <nav class="p-nav p-secnav" aria-label="Sekcje strony" data-secnav>
+      <ul>
+        <li><a href="#oferta"><span>Oferta</span></a></li>
+        <li><a href="#wspolpraca"><span>Warunki</span></a></li>
+        <li><a href="#onas"><span>O nas</span></a></li>
+        <li><a href="#historia"><span>Historia</span></a></li>
+        <li><a href="#galeria"><span>Galeria</span></a></li>
+        <li><a href="#kontakt"><span>Kontakt</span></a></li>
+      </ul>
+    </nav>
     <div class="p-head__cta">
       <a class="p-head__offer" href="oferta.html"><span>Oferta</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
@@ -147,20 +157,8 @@
     </div>
   </section>
 
-  <!-- Pasek sekcji: przyklejony pod nagłówkiem, podświetla bieżącą sekcję -->
-  <nav class="h-secnav" aria-label="Sekcje strony" data-secnav>
-    <div class="p-wrap"><ul role="list">
-      <li><a href="#oferta">Oferta</a></li>
-      <li><a href="#wspolpraca">Warunki</a></li>
-      <li><a href="#onas">O nas</a></li>
-      <li><a href="#historia">Historia</a></li>
-      <li><a href="#galeria">Galeria</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ul></div>
-  </nav>
-
   <!-- 2. Działy oferty -->
-  <section class="h-offer p-dark" id="oferta" aria-labelledby="oferta-t">
+  <section class="h-offer" id="oferta" aria-labelledby="oferta-t">
     <div class="h-offer__in">
       <div class="h-offer__lead">
         <h2 id="oferta-t" class="h-offer__t">Wybierz dział oferty</h2>
@@ -184,23 +182,23 @@
   </section>
 
   <!-- 3. Warunki współpracy -->
-  <section class="h-terms" id="wspolpraca" aria-labelledby="wspolpraca-t">
+  <section class="h-terms p-dark" id="wspolpraca" aria-labelledby="wspolpraca-t">
     <div class="p-wrap h-terms__grid">
       <h2 id="wspolpraca-t" class="p-h2 h-terms__t">Warunki współpracy</h2>
-      <div class="h-terms__items" data-terms>
-        <details class="h-term" open>
-          <summary><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h14v22H9z"/><path d="M13 3h6v4h-6zM13 13h6M13 18h6M13 23h4"/></svg></span><h3 class="p-h3">Zamówienia</h3><svg class="h-term__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="h-terms__items">
+        <div class="h-term">
+          <div class="h-term__head"><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h14v22H9z"/><path d="M13 3h6v4h-6zM13 13h6M13 18h6M13 23h4"/></svg></span><h3 class="p-h3">Zamówienia</h3></div>
           <div class="h-terms__col">
         <p>Zamówienia prosimy składać pisemnie za pośrednictwem formularza na stronie <a href="oferta.html">WWW.PIECH.PL</a> lub poprzez e-mail ( <a href="mailto:piech@piech.pl">piech@piech.pl</a> ). W przypadku odbioru większych ilości materiału prosimy o wcześniejszy kontakt.</p>
         <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
           </div>
-        </details>
-        <details class="h-term">
-          <summary><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4h11v11L15 27z"/><circle cx="22" cy="10" r="2"/></svg></span><h3 class="p-h3">Ceny</h3><svg class="h-term__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        </div>
+        <div class="h-term">
+          <div class="h-term__head"><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4h11v11L15 27z"/><circle cx="22" cy="10" r="2"/></svg></span><h3 class="p-h3">Ceny</h3></div>
           <div class="h-terms__col">
         <p>Ceny hurtowe przysługują hurtowniom zieleni, centrom ogrodniczym oraz firmom urządzającym zieleń, bez względu na wielkość zakupu. Ceny podane w ofercie są cenami hurtowymi netto. Szkółka Piech zastrzega sobie możliwość zmiany cen w trakcie sezonu.</p>
           </div>
-        </details>
+        </div>
       </div>
     </div>
   </section>

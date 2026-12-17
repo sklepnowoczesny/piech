@@ -127,7 +127,7 @@
           <button type="button" class="c-search__clear" data-clear-q aria-label="Wyczyść wyszukiwanie" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="c-sort">
-          <label for="sort"><span>Sortuj</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label>
+          <label for="sort"><svg class="c-sort__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg><span>Sortuj</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label>
           <select id="sort">
             <option value="nazwa">Nazwa A–Z</option>
             <option value="nazwa-desc">Nazwa Z–A</option>
@@ -138,7 +138,7 @@
           </select>
         </div>
         <button type="button" class="c-bar__list" data-open-list data-bar-list aria-haspopup="dialog" aria-controls="sheet-list">Moja lista <span class="p-num" data-bar-list-n>(0 szt.)</span></button>
-        <button type="button" class="c-bar__btn c-bar__filters" data-open-filters aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtry<span class="c-badge" data-filter-count hidden></span></button>
+        <button type="button" class="c-bar__btn c-bar__filters" data-open-filters aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="c-bar__btn-t">Filtry</span><span class="c-badge" data-filter-count hidden></span></button>
         <button type="button" class="p-menu-btn c-bar__menu" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span><span class="c-bar__menu-t">Menu</span></button>
       </div>
     </div>
@@ -343,17 +343,23 @@
     </div>
   </section>
 
-  <section class="h-terms" id="wspolpraca" aria-labelledby="wspolpraca-t">
+  <section class="h-terms p-dark" id="wspolpraca" aria-labelledby="wspolpraca-t">
     <div class="p-wrap h-terms__grid">
       <h2 id="wspolpraca-t" class="p-h2 h-terms__t">Warunki współpracy</h2>
-      <div class="h-terms__col">
-        <h3 class="p-h3">Zamówienia</h3>
+      <div class="h-terms__items">
+        <div class="h-term">
+          <div class="h-term__head"><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h14v22H9z"/><path d="M13 3h6v4h-6zM13 13h6M13 18h6M13 23h4"/></svg></span><h3 class="p-h3">Zamówienia</h3></div>
+          <div class="h-terms__col">
         <p>Zamówienia prosimy składać pisemnie za pośrednictwem formularza na stronie <a href="index.html">WWW.PIECH.PL</a> lub poprzez e-mail ( <a href="mailto:piech@piech.pl">piech@piech.pl</a> ). W przypadku odbioru większych ilości materiału prosimy o wcześniejszy kontakt.</p>
         <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
-      </div>
-      <div class="h-terms__col">
-        <h3 class="p-h3">Ceny</h3>
+          </div>
+        </div>
+        <div class="h-term">
+          <div class="h-term__head"><span class="h-term__ico"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 16 16 4h11v11L15 27z"/><circle cx="22" cy="10" r="2"/></svg></span><h3 class="p-h3">Ceny</h3></div>
+          <div class="h-terms__col">
         <p>Ceny hurtowe przysługują hurtowniom zieleni, centrom ogrodniczym oraz firmom urządzającym zieleń, bez względu na wielkość zakupu. Ceny podane w ofercie są cenami hurtowymi netto. Szkółka Piech zastrzega sobie możliwość zmiany cen w trakcie sezonu.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -372,7 +378,7 @@
 <dialog class="c-sheet c-sheet--list" id="sheet-list" aria-labelledby="lista-t"></dialog>
 <p class="p-sr" aria-live="polite" data-announce></p>
 <div class="c-toast" data-toast aria-hidden="true"></div>
-<a class="c-up" href="#produkty" data-up hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Do góry</span></a>
+<a class="c-up" href="#produkty" data-up hidden title="Do góry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Do góry</span></a>
 
 <!-- Tryb „Na placu”: lista do zbierania roślin, duże litery -->
 <dialog class="c-yard" id="plac" aria-labelledby="plac-t">

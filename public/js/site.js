@@ -179,20 +179,6 @@ if (secnav) {
   secs.forEach(s => io.observe(s));
 }
 
-// Warunki współpracy: na komputerze kafle (zawsze otwarte), na telefonie akordeon
-const terms = $$('[data-terms] > details');
-if (terms.length) {
-  const wide = matchMedia('(min-width: 900px)');
-  const set = () => terms.forEach((d, i) => {
-    const s = $('summary', d);
-    if (wide.matches) { d.open = true; s.tabIndex = -1; }
-    else { s.removeAttribute('tabindex'); d.open = i === 0; }
-  });
-  terms.forEach(d => $('summary', d).addEventListener('click', e => { if (wide.matches) e.preventDefault(); }));
-  wide.addEventListener('change', set);
-  set();
-}
-
 // Historia: pasek lat nad osią przenosi do karty wybranego roku
 const yearnav = $('[data-yearnav]');
 if (yearnav && years) {
@@ -233,4 +219,12 @@ if (yearnav && years) {
   }, { rootMargin: '-40% 0px -55% 0px' });
   cards.forEach(c => io.observe(c));
   syncH();
+}
+
+// Główna: po zejściu z otwarcia niższy nagłówek, a w nim linki do sekcji zamiast menu
+const heroEl = $('.p-home .h-split');
+if (heroEl) {
+  new IntersectionObserver(([e]) => {
+    document.documentElement.classList.toggle('p-compact', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }, { rootMargin: '-90px 0px 0px 0px' }).observe(heroEl);
 }

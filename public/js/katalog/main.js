@@ -246,6 +246,10 @@ function jumpTo(L) {
   const genH = head.querySelector('th').offsetHeight;
   const top = head.nextElementSibling.getBoundingClientRect().top + scrollY - barH - theadH - genH;
   scrollTo({ top, behavior: 'instant' });
+  // grupy z content-visibility zmieniają wysokość dopiero po wyrenderowaniu, więc korygujemy kilka klatek
+  let n = 0;
+  const fix = () => { const d = head.nextElementSibling.getBoundingClientRect().top - barH - theadH - genH; if (Math.abs(d) > 2) scrollBy({ top: d, behavior: 'instant' }); if (++n < 6) requestAnimationFrame(fix); };
+  requestAnimationFrame(fix);
   head.querySelector('th').focus({ preventScroll: true });
 }
 $('[data-az]')?.addEventListener('click', e => { const b = e.target.closest('[data-az-l]'); if (b) jumpTo(b.dataset.azL); });

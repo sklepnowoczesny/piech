@@ -117,3 +117,19 @@ Testy uruchomione lokalnie (Playwright, Chromium):
 - axe-core 4 (WCAG 2.1 AA i dobre praktyki) przy 360, 768 i 1440 dla głównej, oferty z wynikami i pustego działu oraz przy 390 i 1440 dla pełnego katalogu z alfabetem i otwartego trybu „Na placu”: 0 naruszeń po poprawce kontrastu przycisku „Zamknij”.
 
 Nie testowano: systemowego „Udostępnij” na prawdziwym telefonie (w Chromium bez dotyku działa kopiowanie linku), podglądu linku w Messengerze, WhatsAppie i Facebooku (wymaga opublikowanej wersji), skanowania wydrukowanego QR telefonem, czytnika ekranu, Safari i Firefoxa.
+
+## Runda 9 (17.12.2026)
+
+Zmiany:
+- główna: po przewinięciu poza hero nagłówek zmniejsza się z 76 do 58 px; na komputerze linki sekcji (Oferta, Warunki, O nas, Historia, Galeria, Kontakt) zastępują w nim menu główne, osobny pasek sekcji usunięty; na telefonie zostaje sam niski nagłówek;
+- „Wybierz dział oferty”: jasna sekcja, wyszukiwarka obok nagłówka, działy w siatce 3 × 2 (na telefonie lista), „Wszystkie produkty” wyróżnione;
+- „Warunki współpracy”: ciemny pas, nagłówek z lewej, dwie kolumny tekstu z ikoną (zamiast kafli i akordeonu), ten sam układ na głównej i w ofercie; teksty bez zmian;
+- oferta na telefonie: pasek w jednym rzędzie (wyszukiwarka + ikony sortowania i filtrów 48 px), z 130 do 68 px; „Do góry” jako sama ikona 44 × 44 px;
+- poprawka: skok do litery na telefonie lądował ok. 160 px za nisko (grupy z `content-visibility` zmieniały wysokość po przewinięciu); teraz korekta w kolejnych klatkach.
+
+Testy uruchomione lokalnie (Playwright, Chromium):
+- akceptacja (`acc.js`) przy 360×740, 390×844 i 1440×900: Acer z głównej (97), 2 + 1 → 760,00 PLN, odświeżenie, usunięcie Nanum → 600,00, 125 szt., pusty dział, brak wyników, brak przewijania w bok, brak błędów konsoli;
+- nowe funkcje (`r10.js`, wersja `r9.js` z linkami w nagłówku) przy 390, 768 i 1440: linki sekcji w nagłówku przewijają pod nagłówek i podświetlają pozycję; rok 2018; skróty; skok do „Pachysandra” pod paskiem (także na telefonie po poprawce); przyklejone rodzaje; „Do góry”; pojemniki; „Na placu”; QR w wydruku;
+- axe-core 4 jak w rundzie 8: 0 naruszeń.
+
+Nie testowano: jak w rundzie 8.
