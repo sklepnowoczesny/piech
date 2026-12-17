@@ -47,6 +47,7 @@
 }
 </script>
 <script type="module" src="js/site.js"></script>
+<script type="module" src="js/mapa.js"></script>
 </head>
 <body class="p-home">
 <a class="p-skip" href="#tresc">Przejdź do treści</a>
@@ -330,7 +331,7 @@
         <div class="h-contact__cols">
           <div class="h-contact__where">
             <p class="h-addr">24-170 Kurów<br> ul. Puławska 40<br> droga nr 874 23km/800,<br> hala www.piech.pl</p>
-            <p><a class="p-btn p-btn--leaf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pu%C5%82awska+40%2C+24-170+Kur%C3%B3w" title="Jak dojechać?">Jak dojechać?</a></p>
+            <p><a class="p-btn p-btn--leaf" href="#dojazd" title="Jak dojechać?">Jak dojechać?</a></p>
             <p class="h-tel">tel. <strong><a href="tel:+48572011275">+48 572 011 275</a></strong></p>
           </div>
           <div class="h-hours p-num">
@@ -353,6 +354,36 @@
         <p class="h-tel p-num"><a href="tel:+48780031730">+ 48 780 03 17 30</a><br> <a href="tel:+48602553543">+ 48 602 55 35 43</a></p>
         <p class="h-hours p-num">pon-pt. 7.30 – 15.30<br> sobota 7.30 – 13.30</p>
         <p class="h-hours p-num"><span class="il">GPS</span>: N 51°23’28.7″<br> E22°09’27.0″</p>
+      </div>
+      <div class="h-map" id="dojazd" data-map>
+        <div class="h-map__info">
+          <h3 class="h-map__t">Dojazd</h3>
+          <ol class="h-map__steps">
+            <li>Jedź drogą nr 874 (ul. Puławska) do km 23,8.</li>
+            <li>Skręć w drogę dojazdową na północ, przy zielonym znaczniku 874 na mapie.</li>
+            <li>Po ok. 440 m jesteś przy szkółce.</li>
+          </ol>
+          <p class="h-map__warn">Nawigacja może proponować inny dojazd przez pola. Trzymaj się trasy z mapy.</p>
+          <p class="h-map__go"><a class="p-btn p-btn--leaf" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.38940%2C22.15683&amp;travelmode=driving">Prowadź do zjazdu w Google Maps</a></p>
+          <p class="h-map__alt"><a href="https://www.google.com/maps/search/?api=1&amp;query=51.39474%2C22.15631">Pokaż szkółkę w Google Maps</a></p>
+        </div>
+        <div class="h-map__frame">
+          <div class="h-map__canvas" data-map-canvas tabindex="0" role="region" aria-label="Mapa dojazdu: droga nr 874, zjazd na północ i teren szkółki"></div>
+          <div class="h-map__ui">
+            <div class="h-map__seg" role="group" aria-label="Podkład mapy">
+              <button type="button" data-layer="sat" aria-pressed="true">Zdjęcie</button>
+              <button type="button" data-layer="map" aria-pressed="false">Mapa</button>
+            </div>
+            <div class="h-map__zoom">
+              <button type="button" data-map-in aria-label="Przybliż">+</button>
+              <button type="button" data-map-out aria-label="Oddal">−</button>
+              <button type="button" data-map-fit aria-label="Pokaż całą trasę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+          <button type="button" class="h-map__hint" data-map-hint>Kliknij, aby przesuwać i przybliżać mapę</button>
+          <p class="h-map__msg">Wczytywanie mapy…</p>
+          <noscript><p class="h-map__msg"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.38940%2C22.15683&amp;travelmode=driving">Otwórz trasę w Google Maps</a></p></noscript>
+        </div>
       </div>
       <div class="h-contact__mail">
         <h3>Adres email: <a href="mailto:piech@piech.pl"><strong>piech@piech.pl</strong></a></h3>
