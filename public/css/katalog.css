@@ -174,7 +174,7 @@ dialog .c-only-dialog { display: inline-flex !important; }
 .c-check { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .6rem; min-height: 40px; cursor: pointer; font-size: .9688rem; }
 .c-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--p-forest); }
 .c-check__n { color: var(--p-ink-2); font-size: .8125rem; }
-.c-check.is-zero { color: #8b8e84; }
+.c-check.is-zero { color: #676a61; }
 .c-check:has(input:disabled) { cursor: not-allowed; opacity: .6; }
 .c-price { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .c-price label { display: grid; gap: .25rem; font-size: .8125rem; color: var(--p-ink-2); }
@@ -318,10 +318,6 @@ dialog .c-only-dialog { display: inline-flex !important; }
 .c-list__actions .p-btn:first-child { grid-column: 1 / -1; }
 .c-list__go { justify-content: space-between; }
 .c-list__go svg { width: 20px; height: 20px; flex: none; }
-@media (min-width: 1024px) {
-  .c-sheet .c-list__actions { grid-template-columns: 1.6fr 1fr 1fr; }
-  .c-sheet .c-list__actions .p-btn:first-child { grid-column: auto; }
-}
 .c-textbtn { flex: none; min-height: 44px; padding: 0 .25rem; background: none; border: 0; color: var(--p-ink-2); text-decoration: underline; text-underline-offset: .25em; font-size: .8125rem; }
 .c-textbtn:hover { color: #8a2a12; }
 .c-list__msg { margin: .5rem 0 0; font-size: .875rem; color: var(--p-moss); min-height: 1.3em; }
@@ -561,3 +557,37 @@ html.is-locked { overflow: hidden; }
 .c-list__foot .p-noship svg { width: 22px; height: 22px; }
 .c-list__foot.is-empty .p-noship { display: none; }
 .c-print__field b { display: block; font-size: 10pt; color: #111; font-weight: 500; margin-top: 1mm; }
+
+/* --- Potwierdzenie dodania pozycji -------------------------------------- */
+.c-toast {
+  position: fixed; left: 50%; bottom: 1rem; z-index: 60; display: flex; align-items: center; gap: .75rem;
+  width: max-content; max-width: min(92vw, 34rem); padding: .8rem 1.1rem .8rem .9rem;
+  background: var(--p-forest); color: var(--p-white); border-left: 4px solid var(--p-leaf);
+  box-shadow: 0 10px 30px rgba(20, 35, 27, .28);
+  opacity: 0; transform: translate(-50%, 12px); pointer-events: none; visibility: hidden;
+  transition: opacity .2s var(--p-ease), transform .25s var(--p-ease), visibility 0s .25s;
+}
+.c-toast.is-on { opacity: 1; transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+.c-toast svg { flex: none; width: 22px; height: 22px; color: var(--p-leaf); }
+.c-toast > span { display: grid; min-width: 0; }
+.c-toast__l { font-size: .8125rem; color: var(--p-on-dark-2); }
+.c-toast__n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.p-catalog.has-list:not(.at-order) .c-toast { bottom: calc(66px + 1rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1500px) { body.p-catalog.has-list .c-toast { bottom: 1.5rem; } }
+@media (prefers-reduced-motion: reduce) { .c-toast { transition: none; transform: translate(-50%, 0); } }
+
+/* --- Lista otwarta z linku ---------------------------------------------- */
+.c-shared { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; padding: .9rem 0 calc(.9rem + env(safe-area-inset-bottom)); background: var(--p-forest); color: var(--p-white); border-top: 4px solid var(--p-leaf); }
+.c-shared__in { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.c-shared__txt { flex: 1 1 14rem; }
+.c-shared__txt p { margin: 0; }
+.c-shared__t { font-family: var(--p-serif); font-size: 1.25rem; font-weight: 600; }
+.c-shared__txt .p-num { color: var(--p-on-dark-2); }
+.c-shared__act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.c-shared .p-btn { min-height: 48px; }
+.c-shared .p-btn--line { color: var(--p-white); border-color: var(--p-on-dark-2); }
+.c-shared .c-textbtn { color: var(--p-on-dark); }
+body.has-shared .c-dock { display: none !important; }
+body.has-shared { padding-bottom: 140px; }
+.c-shared .p-btn:not(.p-btn--line) { background: var(--p-leaf); color: #182812; border-color: var(--p-leaf); }
+.c-shared .p-btn:not(.p-btn--line):hover { background: #9bb733; }

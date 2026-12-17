@@ -4,7 +4,13 @@ const box = document.querySelector('[data-map]');
 if (box) {
   const ZJAZD = [51.38940, 22.15683];            // skrzyżowanie drogi 874 z drogą dojazdową (OSM)
   const WJAZD = [51.39324, 22.15816];            // koniec drogi dojazdowej przy szkółce (OSM)
-  const SZKOLKA = [51.39474, 22.15631];           // środek terenu „Szkółka Piech” (OSM)
+  const PLAC = [51.39372, 22.15620];             // zabudowania i plac na terenie szkółki (budynki w OSM)
+  // Trasa: droga dojazdowa na północ, potem w lewo polną drogą wzdłuż szkółki (OSM, droga 185309848) do placu
+  const TRASA = [ZJAZD, WJAZD, [51.39327, 22.15791], [51.39331, 22.15741], [51.39346, 22.15625], PLAC];
+  // Drogi z OSM (uproszczone): ekspresowa S12/S17 Puławy – Lublin oraz droga wojewódzka 874
+  const S17 = [[51.39100,22.24114],[51.39276,22.23295],[51.39426,22.22731],[51.39617,22.22154],[51.39850,22.21586],[51.40042,22.21194],[51.42265,22.17058],[51.42428,22.16729],[51.42601,22.16328],[51.42813,22.15742],[51.42982,22.15154],[51.43084,22.14711],[51.43347,22.13390]];
+  const D874 = [[51.41022,22.03952],[51.40959,22.04715],[51.40882,22.05407],[51.40849,22.06022],[51.39698,22.10354],[51.39549,22.10974],[51.38714,22.17417],[51.38711,22.17496],[51.38731,22.17620],[51.38951,22.18460],[51.38954,22.18503],[51.38910,22.18700],[51.38931,22.19143],[51.38447,22.21566]];
+  const WEZLY = [{ at: [51.43347, 22.13390], t: 'Węzeł Kurów Zachód' }, { at: [51.40569, 22.20214], t: 'Węzeł Kurów Wschód' }];
   const TEREN = [[51.39580, 22.15801], [51.39335, 22.15725], [51.39368, 22.15460], [51.39612, 22.15535]];
 
   const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -46,32 +52,60 @@ if (box) {
     let current = 'sat';
     layers.sat.addTo(map);
 
+    // Drogi pod trasą: S12/S17 (czerwona) i 874 (biała), z obwódką dla czytelności na zdjęciu
+    L.polyline(S17, { color: '#fff', weight: 10, opacity: .9, interactive: false }).addTo(map);
+    L.polyline(S17, { color: '#c4432b', weight: 6, interactive: false }).addTo(map);
+    L.polyline(D874, { color: '#1e3328', weight: 8, opacity: .75, interactive: false }).addTo(map);
+    L.polyline(D874, { color: '#fff', weight: 4, interactive: false }).addTo(map);
+    const label = (at, html, cls, dir = 'top', off = [0, -6]) => L.marker(at, { icon: L.divIcon({ className: 'h-dot ' + cls, iconSize: [12, 12] }), keyboard: false, interactive: false })
+      .addTo(map).bindTooltip(html, { permanent: true, direction: dir, offset: off, className: 'h-tip h-tip--road ' + cls });
+    WEZLY.forEach((w, i) => label(w.at, w.t, 'h-dot--node', i ? 'left' : 'right', i ? [-8, 0] : [8, 0]));
+    L.marker([51.4262, 22.1640], { icon: L.divIcon({ className: 'h-shield', html: '<span>S12</span><span>S17</span>', iconSize: [62, 26] }), keyboard: false, interactive: false }).addTo(map)
+      .bindTooltip('Puławy – Lublin', { permanent: true, direction: 'right', offset: [34, 0], className: 'h-tip h-tip--road' });
     L.polygon(TEREN, { color: '#8ba723', weight: 3, fillColor: '#8ba723', fillOpacity: .18, interactive: false }).addTo(map);
-    const route = [ZJAZD, WJAZD];
+    const route = TRASA;
     L.polyline(route, { color: '#1e3328', weight: 11, opacity: .9, interactive: false }).addTo(map);
     L.polyline(route, { color: '#b9d84a', weight: 6, interactive: false }).addTo(map);
 
-    // Strzałki kierunku jazdy (obrót liczony na ekranie, po każdej zmianie widoku)
-    const arrows = [0.3, 0.62].map(t => L.marker(lerp(ZJAZD, WJAZD, t), {
-      icon: L.divIcon({ className: 'h-arrow', html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 10l5-5 5 5"/></svg>', iconSize: [22, 22] }),
-      interactive: false, keyboard: false,
-    }).addTo(map));
-    const turnArrows = () => {
-      const a = map.latLngToContainerPoint(ZJAZD), b = map.latLngToContainerPoint(WJAZD);
-      const deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
-      arrows.forEach(m => { const e = m.getElement()?.querySelector('svg'); if (e) e.style.transform = `rotate(${deg}deg)`; });
+    // Położenie na trasie wg przebytej długości (0–1)
+    const segs = route.slice(1).map((b, i) => {
+      const a = route[i];
+      const dy = b[0] - a[0], dx = (b[1] - a[1]) * Math.cos(a[0] * Math.PI / 180);
+      return { a, b, len: Math.hypot(dx, dy) };
+    });
+    const total = segs.reduce((n, g) => n + g.len, 0);
+    const at = t => {
+      let d = t * total;
+      for (const g of segs) { if (d <= g.len) return { pos: lerp(g.a, g.b, g.len ? d / g.len : 0), g }; d -= g.len; }
+      const g = segs[segs.length - 1]; return { pos: g.b, g };
     };
+
+    // Strzałki kierunku jazdy: dwie na drodze dojazdowej, jedna po skręcie w lewo
+    const arrows = [0.28, 0.6, 0.9].map(t => {
+      const { pos, g } = at(t);
+      const m = L.marker(pos, {
+        icon: L.divIcon({ className: 'h-arrow', html: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 10l5-5 5 5"/></svg>', iconSize: [22, 22] }),
+        interactive: false, keyboard: false,
+      }).addTo(map);
+      m._seg = g;
+      return m;
+    });
+    const turnArrows = () => arrows.forEach(m => {
+      const a = map.latLngToContainerPoint(m._seg.a), b = map.latLngToContainerPoint(m._seg.b);
+      const deg = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI + 90;
+      const e = m.getElement()?.querySelector('svg'); if (e) e.style.transform = `rotate(${deg}deg)`;
+    });
     map.on('zoomend moveend', turnArrows);
 
-    // Punkt przejeżdżający trasę: od zjazdu do szkółki, z krótką pauzą (bez ruchu przy ograniczonej animacji)
+    // Punkt przejeżdżający trasę: od zjazdu, w lewo, do placu; krótka pauza (bez ruchu przy ograniczonej animacji)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const car = L.marker(ZJAZD, { icon: L.divIcon({ className: 'h-car', html: '<i></i>', iconSize: [26, 26] }), interactive: false, keyboard: false, zIndexOffset: 500 }).addTo(map);
-      const DUR = 3200, PAUSE = 900;
+      const DUR = 4200, PAUSE = 1000;
       let t0 = performance.now(), visible = true, raf = 0;
       const ease = x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2;
       const tick = now => {
         const k = ((now - t0) % (DUR + PAUSE)) / DUR;
-        car.setLatLng(lerp(ZJAZD, WJAZD, ease(Math.min(k, 1))));
+        car.setLatLng(at(ease(Math.min(k, 1))).pos);
         raf = visible ? requestAnimationFrame(tick) : 0;
       };
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(tick); }).observe(box);
@@ -80,11 +114,23 @@ if (box) {
     const icon = (cls, html, size) => L.divIcon({ className: 'h-pin ' + cls, html, iconSize: size, iconAnchor: [size[0] / 2, size[1] / 2] });
     L.marker(ZJAZD, { icon: icon('h-pin--road', '<span>874</span>', [44, 32]), keyboard: false, title: 'Zjazd z drogi nr 874' }).addTo(map)
       .bindTooltip('Zjazd z drogi 874', { permanent: true, direction: 'right', offset: [26, 0], className: 'h-tip' });
-    L.marker(SZKOLKA, { icon: icon('h-pin--home', '<img src="media/logo-small.png" alt="">', [52, 52]), keyboard: false, title: 'Szkółka Piech' }).addTo(map)
-      .bindTooltip('Szkółka Piech', { permanent: true, direction: 'right', offset: [30, 0], className: 'h-tip h-tip--home' });
+    // Logo stoi nad końcem trasy (plac), dolną krawędzią przy punkcie docelowym
+    L.marker(PLAC, { icon: L.divIcon({ className: 'h-pin h-pin--home', html: '<img src="media/logo-small.png" alt="">', iconSize: [52, 52], iconAnchor: [26, 64] }), keyboard: false, title: 'Szkółka Piech', zIndexOffset: 600 }).addTo(map)
+      .bindTooltip('Szkółka Piech', { permanent: true, direction: 'right', offset: [30, -38], className: 'h-tip h-tip--home' });
 
-    const fit = () => map.fitBounds(L.latLngBounds([...TEREN, ZJAZD, WJAZD]), { paddingTopLeft: [40, 70], paddingBottomRight: [40, 80], maxZoom: 17.5 });
-    fit();
+    // Dwa widoki: okolica (S12/S17, węzły, Kurów, 874) i dojazd (zbliżenie trasy od zjazdu)
+    const views = {
+      okolica: () => map.fitBounds(L.latLngBounds([...TEREN, ...WEZLY.map(w => w.at), [51.3870, 22.1350]]), { paddingTopLeft: [20, 70], paddingBottomRight: [20, 90] }),
+      dojazd: () => map.fitBounds(L.latLngBounds([...TEREN, ...TRASA]), { paddingTopLeft: [40, 70], paddingBottomRight: [40, 80], maxZoom: 17.5 }),
+    };
+    let view = 'okolica';
+    const setView = k => {
+      view = k; views[k]();
+      box.querySelectorAll('[data-view]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.view === k)));
+    };
+    const fit = () => setView(view);
+    box.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    setView('okolica');
     turnArrows?.();
 
     // Własne przyciski: podkład i wyśrodkowanie

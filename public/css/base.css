@@ -386,3 +386,47 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 .p-noship strong { font-weight: 700; letter-spacing: .01em; }
 .p-dark .p-noship { border-color: var(--p-forest-3); background: var(--p-forest-2); color: var(--p-white); }
 .p-dark .p-noship svg { color: #f08a6b; }
+
+/* --- Podpowiedzi wyszukiwania (główna i oferta) -------------------------- */
+.p-sug {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 70; margin: 4px 0 0; padding: .3rem 0; list-style: none;
+  max-height: min(60vh, 26rem); overflow: auto; background: var(--p-white); color: var(--p-ink);
+  border: 1px solid var(--p-line-strong); box-shadow: 0 14px 34px rgba(20, 35, 27, .18); text-align: left;
+}
+.p-sug li { display: flex; align-items: baseline; gap: 1rem; min-height: 44px; padding: .65rem 1rem; cursor: pointer; font-size: 1rem; line-height: 1.3; }
+.p-sug li[aria-selected="true"], .p-sug li:hover { background: var(--p-leaf-soft); }
+.p-sug li[aria-selected="true"] { box-shadow: inset 4px 0 0 var(--p-moss); }
+.p-sug__n { flex: 1; min-width: 0; }
+.p-sug__n i { font-style: italic; }
+.p-sug__c { flex: none; font-size: .8125rem; color: var(--p-ink-2); }
+
+/* --- Szybki kontakt na telefonie (główna) -------------------------------- */
+.p-quick { display: none; }
+@media (max-width: 767px) {
+  .p-quick {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: 1fr 1fr 1.2fr;
+    padding-bottom: env(safe-area-inset-bottom); background: var(--p-forest); border-top: 1px solid var(--p-forest-3);
+    transform: translateY(110%); transition: transform .25s var(--p-ease);
+  }
+  body.has-quick .p-quick { transform: none; }
+  .p-quick a {
+    display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 56px;
+    color: var(--p-white); text-decoration: none; font-weight: 600; font-size: .9375rem;
+  }
+  .p-quick a + a { border-left: 1px solid var(--p-forest-3); }
+  .p-quick svg { width: 20px; height: 20px; flex: none; color: var(--p-leaf); }
+  .p-quick__go { background: var(--p-leaf); color: #182812 !important; }
+  .p-quick__go svg { color: #182812; }
+  .p-quick a:focus-visible { outline: 3px solid var(--p-leaf); outline-offset: -3px; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .p-quick { transition: none; } }
+
+/* --- Płynne przejście między stronami (przeglądarki z View Transitions) --- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .p-head .p-logo { view-transition-name: p-logo; }
+  ::view-transition-old(root) { animation: p-vt-out .18s ease both; }
+  ::view-transition-new(root) { animation: p-vt-in .28s var(--p-ease) both; }
+}
+@keyframes p-vt-out { to { opacity: 0; } }
+@keyframes p-vt-in { from { opacity: 0; transform: translateY(8px); } }

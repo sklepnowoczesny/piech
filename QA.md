@@ -68,3 +68,25 @@ Testy uruchomione lokalnie (Playwright, Chromium) przy 1440×900 i 390×844:
 - główna: liczniki działów 463/202/281, puste działy bez liczby.
 
 Nie testowano: 360 i 768 px w tej rundzie, czytniki ekranu, Safari/Firefox, wydruk na fizycznej drukarce.
+
+## Runda 6 (17.12.2026)
+
+Zmiany:
+- mapa: skręt w lewo do szkółki, widoki „Okolica / Dojazd”, S12/S17 z węzłami i droga 874;
+- stopka 2009-2026;
+- liczby w otwarciu nie wchodzą pod zdjęcie (1280–1920 px);
+- link do listy, eksport CSV, podpowiedzi wyszukiwania (główna i oferta), potwierdzenie dodania;
+- kod QR z trasą, „Teraz otwarte / zamknięte”, pasek szybkiego kontaktu na telefonie;
+- przejścia między stronami (View Transitions).
+
+Testy uruchomione lokalnie (Playwright, Chromium):
+- akceptacja (`acc.js`) przy 360×740, 390×844, 768×1024 i 1440×900: Acer z głównej, 2 + 1 szt., Abies i zmiana działu → 3 szt., 760,00 PLN; odświeżenie, usunięcie pozycji, pusty dział, brak wyników, brak przewijania w bok, brak błędów konsoli;
+- formularz w trzech krokach przy 1440 i 390: suma 760,00 w kroku 3, komunikat podglądu po „Wyślij”;
+- link do listy: skopiowany link otwarty w nowej karcie pokazuje 2 pozycje, 3 szt., 760,00 PLN; „Wczytaj” daje 760,00; w karcie z listą „Dodaj do mojej listy” daje 1520,00;
+- CSV: nagłówki, 2 wiersze, suma 3 szt. i 760,00, przecinek dziesiętny, UTF-8 z BOM;
+- podpowiedzi: „acer camp” na głównej → wybór strzałką i Enter otwiera ofertę z 3 pozycjami; „klon” w ofercie podpowiada Acer; Esc zamyka listę;
+- kod QR odczytany biblioteką zxing-cpp: adres trasy Google Maps do zjazdu;
+- axe-core 4 (WCAG 2.1 AA i dobre praktyki) przy 360, 768 i 1440 dla głównej, oferty z wynikami i pustego działu: 0 naruszeń po poprawkach (kontrast wyszarzonych filtrów, górny pasek jako `aside`);
+- przejście klawiaturą (Tab) przez pierwsze 45 elementów głównej: kolejność zgodna z układem, fokus widoczny.
+
+Nie testowano: prawdziwego czytnika ekranu (NVDA, VoiceOver), Safari i Firefoxa (View Transitions działają tylko w przeglądarkach na silniku Chromium, inne przechodzą zwykle), skanowania QR telefonem.

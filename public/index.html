@@ -53,13 +53,13 @@
 <a class="p-skip" href="#tresc">Przejdź do treści</a>
 
 
-<div class="p-top">
+<aside class="p-top" aria-label="Kontakt i języki">
   <div class="p-wrap p-top__in">
     <a class="p-top__link" href="mailto:piech@piech.pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg><span>piech@piech.pl</span></a>
     <a class="p-top__link p-top__tel" href="tel:+48572011275"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>+48 572 011 275</span></a>
     <div class="p-lang p-top__lang" aria-label="Język"><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a></div>
   </div>
-</div>
+</aside>
 <header class="p-head" data-head>
   <div class="p-wrap">
     <a class="p-logo" href="index.html" title="Piech"><img src="media/logo.png" width="106" height="143" alt="Piech"></a>
@@ -343,12 +343,13 @@
           </div>
           <div class="h-hours p-num">
             <h3 class="h-hours__t">Jesteśmy otwarci</h3>
-            <div class="h-period">
+            <p class="h-now" data-open-now hidden></p>
+            <div class="h-period" data-months="4,5,6,9" data-hours="7.30-17.30,7.30-13.30">
               <p class="h-period__when"><strong>W miesiącach IV, V, VI, IX</strong></p>
               <p class="h-period__short"><span>pn.-pt. 7:30-17:30</span> <span>sb. 7:30-13:30</span></p>
               <p class="h-period__full">pon-pt. 7.30 – 17.30<br> sobota 7.30 – 13.30</p>
             </div>
-            <div class="h-period">
+            <div class="h-period" data-months="1,2,3,7,8,10,11,12" data-hours="7.30-15.30,7.30-13.30">
               <p class="h-period__when"><strong>W pozostałych miesiącach</strong></p>
               <p class="h-period__full">pon – pt. 7.30 – 15.30<br> sobota 7.30 – 13.30</p>
             </div>
@@ -368,23 +369,31 @@
           <ol class="h-map__steps">
             <li>Jedź drogą nr 874 (ul. Puławska) do km 23,8.</li>
             <li>Skręć w drogę dojazdową na północ, przy zielonym znaczniku 874 na mapie.</li>
-            <li>Po ok. 440 m jesteś przy szkółce.</li>
+            <li>Po ok. 440 m skręć w lewo i jedź ok. 130 m wzdłuż szkółki do placu przy logo na mapie.</li>
           </ol>
           <p class="h-map__warn">Nawigacja może proponować inny dojazd przez pola. Trzymaj się trasy z mapy.</p>
           <p class="h-map__go"><a class="p-btn p-btn--leaf" href="https://www.google.com/maps/dir/?api=1&amp;destination=51.38940%2C22.15683&amp;travelmode=driving">Prowadź do zjazdu w Google Maps</a></p>
           <p class="h-map__alt"><a href="https://www.google.com/maps/search/?api=1&amp;query=51.39474%2C22.15631">Pokaż szkółkę w Google Maps</a></p>
+          <figure class="h-qr">
+            <img src="media/qr-trasa.svg" width="112" height="112" alt="Kod QR: trasa do zjazdu z drogi 874 w Google Maps">
+            <figcaption><b>Trasa na telefon</b>Zeskanuj kod aparatem telefonu. Google Maps poprowadzi do zjazdu z drogi 874.</figcaption>
+          </figure>
         </div>
         <div class="h-map__frame">
-          <div class="h-map__canvas" data-map-canvas tabindex="0" role="region" aria-label="Mapa dojazdu: droga nr 874, zjazd na północ i teren szkółki"></div>
+          <div class="h-map__canvas" data-map-canvas tabindex="0" role="region" aria-label="Mapa dojazdu: droga ekspresowa S12/S17 Puławy – Lublin z węzłami Kurów Zachód i Kurów Wschód, droga nr 874, zjazd na północ, skręt w lewo wzdłuż szkółki do placu"></div>
           <div class="h-map__ui">
             <div class="h-map__seg" role="group" aria-label="Podkład mapy">
               <button type="button" data-layer="sat" aria-pressed="true">Zdjęcie</button>
               <button type="button" data-layer="map" aria-pressed="false">Mapa</button>
             </div>
+            <div class="h-map__seg h-map__seg--view" role="group" aria-label="Widok mapy">
+              <button type="button" data-view="okolica" aria-pressed="true">Okolica</button>
+              <button type="button" data-view="dojazd" aria-pressed="false">Dojazd</button>
+            </div>
             <div class="h-map__zoom">
               <button type="button" data-map-in aria-label="Przybliż">+</button>
               <button type="button" data-map-out aria-label="Oddal">−</button>
-              <button type="button" data-map-fit aria-label="Pokaż całą trasę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+              <button type="button" data-map-fit aria-label="Wyśrodkuj widok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
             </div>
           </div>
           <button type="button" class="h-map__hint" data-map-hint>Kliknij, aby przesuwać i przybliżać mapę</button>
@@ -398,6 +407,13 @@
     </div>
   </section>
 </main>
+
+<!-- Szybki kontakt na telefonie (po przewinięciu otwarcia) -->
+<nav class="p-quick" aria-label="Szybki kontakt" data-quick>
+  <a href="tel:+48572011275"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>Zadzwoń</a>
+  <a href="#dojazd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Dojazd</a>
+  <a href="oferta.html" class="p-quick__go" data-from-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg>Oferta</a>
+</nav>
 
 <footer class="p-foot p-dark">
   <div class="p-wrap">
@@ -430,7 +446,7 @@
         <div class="p-lang"><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a></div>
       </div>
     </div>
-    <p class="p-foot__note"><span>Copyright © 2009-2021 Piech.pl</span><a href="https://piech.pl/polityka-prywatnosci/">polityka prywatności</a><span>Podgląd projektu</span></p>
+    <p class="p-foot__note"><span>Copyright © 2009-2026 Piech.pl</span><a href="https://piech.pl/polityka-prywatnosci/">polityka prywatności</a><span>Podgląd projektu</span></p>
   </div>
 </footer>
 

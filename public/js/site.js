@@ -93,3 +93,65 @@ const markFromHome = () => { try { sessionStorage.setItem('piech.fromHome', '1')
 $('[data-home-search]')?.addEventListener('submit', markFromHome);
 $$('[data-from-home]').forEach(a => a.addEventListener('click', markFromHome));
 
+
+// Podpowiedzi w wyszukiwarce na głównej: nazwy z tego samego cennika, wybór otwiera wyniki w ofercie
+const homeQ = $('#home-q');
+if (homeQ) {
+  let index = null;
+  const load = () => {
+    if (load.p) return load.p;
+    load.p = Promise.all([import('./podpowiedzi.js'), fetch('data/rosliny.json').then(r => r.json())])
+      .then(([m, rows]) => { index = m.buildIndex(rows, { klon: 'acer' }); return m; });
+    return load.p;
+  };
+  homeQ.addEventListener('focus', () => load().then(m => {
+    if (homeQ._sug) return;
+    homeQ._sug = m.attachSuggest(homeQ, () => index, name => {
+      markFromHome();
+      location.href = `oferta.html?s=${encodeURIComponent(name)}`;
+    }, { dark: true });
+    homeQ._sug.update();
+  }).catch(() => {}), { once: true });
+}
+
+// Godziny: „Teraz otwarte / zamknięte” liczone z godzin na stronie (czas w Polsce, bez świąt)
+const now = $('[data-open-now]');
+if (now) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Warsaw', weekday: 'short', month: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(p => [p.type, p.value]));
+  const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
+  const mins = Number(parts.hour) * 60 + Number(parts.minute);
+  const month = Number(parts.month);
+  const toMin = t => { const [h, m] = t.split('.').map(Number); return h * 60 + m; };
+  const periods = $$('[data-months]').map(el => ({ el, months: el.dataset.months.split(',').map(Number), hours: el.dataset.hours.split(',').map(r => r.split('-').map(toMin)) }));
+  const forMonth = m => periods.find(p => p.months.includes(m));
+  const cur = forMonth(month);
+  if (cur) {
+    cur.el.classList.add('is-now');
+    const day = d => (d === 0 ? null : d === 6 ? cur.hours[1] : cur.hours[0]);
+    const fmtT = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    const names = ['w niedzielę', 'w poniedziałek', 'we wtorek', 'w środę', 'w czwartek', 'w piątek', 'w sobotę'];
+    const today = day(dow);
+    let txt, open = false;
+    if (today && mins >= today[0] && mins < today[1]) { open = true; txt = `Teraz otwarte, do ${fmtT(today[1])}`; }
+    else {
+      let d = dow, when = '';
+      if (today && mins < today[0]) when = 'dziś';
+      else { do { d = (d + 1) % 7; } while (!day(d)); when = d === (dow + 1) % 7 ? 'jutro' : names[d]; }
+      txt = `Teraz zamknięte. Otwieramy ${when} o ${fmtT(day(d)[0])}`;
+    }
+    now.innerHTML = `<span class="h-now__dot" aria-hidden="true"></span>${txt}<small>Wg godzin podanych poniżej, bez świąt.</small>`;
+    now.classList.toggle('is-open', open);
+    now.hidden = false;
+  }
+}
+
+// Szybki kontakt na telefonie: widoczny po przewinięciu otwarcia, schowany przy stopce
+const quick = $('[data-quick]');
+if (quick) {
+  let pastHero = false, atFoot = false;
+  const sync = () => document.body.classList.toggle('has-quick', pastHero && !atFoot);
+  const hero = $('.h-split'), foot = $('.p-foot');
+  if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(hero);
+  if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; sync(); }).observe(foot);
+}

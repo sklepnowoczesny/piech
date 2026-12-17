@@ -1,6 +1,7 @@
 // Katalog roślin — wyszukiwanie, filtry, grupowanie wariantów, lista wybranych.
 import { DZIALY, POJ, WYS, FORMA, ALIASES, normalize, prepare, splitBotanical } from './data.js';
 import * as store from './store.js';
+import { attachSuggest, buildIndex } from '../podpowiedzi.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -390,7 +391,18 @@ store.subscribe(e => {
     const t = store.totals(byId);
     el.announce.textContent = `Moja lista: ${t.pieces} szt., ${money(t.grosze)} PLN`;
   }, 700);
+  if (!e.cleared && !e.prev && e.qty && !importing) toast(byId.get(e.id));
 });
+
+// Krótkie potwierdzenie dodania nowej pozycji (czytniki ekranu dostają komunikat z data-announce)
+const toastEl = $('[data-toast]');
+let toastT, importing = false;
+function toast(p) {
+  if (!p || !toastEl) return;
+  toastEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="c-toast__l">Dodano do listy</span><span class="c-toast__n">${nameHTML(p.nazwa)} · ${esc(p.pojemnik)}</span></span>`;
+  toastEl.classList.remove('is-on'); void toastEl.offsetWidth; toastEl.classList.add('is-on');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 2600);
+}
 
 // ---------- Obsługa ilości (tabela i lista) --------------------------------
 function bindQty(root, onAfter) {
@@ -527,7 +539,12 @@ function setAcc() {
 mqList.addEventListener('change', () => { if (mqList.matches && el.sheetList.open) el.sheetList.close(); });
 
 // ---------- Kontrolki ---------------------------------------------------------
-let qT;
+let qT, sugIndex = null;
+// Podpowiedzi rejestrowane przed obsługą Enter pola: wybór podpowiedzi ma pierwszeństwo
+attachSuggest(el.q, () => sugIndex, name => {
+  clearTimeout(qT); el.clearQ.hidden = false;
+  state.q = name; state.only = false; render(); writeURL();
+});
 el.q.addEventListener('input', () => {
   clearTimeout(qT);
   el.clearQ.hidden = !el.q.value;
@@ -637,17 +654,82 @@ function listText() {
   const t = store.totals(byId);
   return `Moja lista\n\n${lines.join('\n')}\n\nWartość zamówienia: ${money(t.grosze)} PLN`;
 }
-$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  const text = listText();
-  try { await navigator.clipboard.writeText(text); setMsg('Skopiowano listę do schowka.'); }
+async function copyText(text, okMsg, failMsg) {
+  try { await navigator.clipboard.writeText(text); setMsg(okMsg); }
   catch {
     const ta = Object.assign(document.createElement('textarea'), { value: text });
     ta.style.cssText = 'position:fixed;opacity:0';
     document.body.append(ta); ta.select();
     const ok = document.execCommand('copy'); ta.remove();
-    setMsg(ok ? 'Skopiowano listę do schowka.' : 'Nie udało się skopiować. Zaznacz listę ręcznie.');
+    setMsg(ok ? okMsg : failMsg);
   }
+}
+$$('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(listText(), 'Skopiowano listę do schowka.', 'Nie udało się skopiować. Zaznacz listę ręcznie.')));
+
+// Link do listy: pozycje i ilości zapisane w adresie (bez serwera), np. ?lista=p123:2,p456:1
+function shareURL() {
+  const items = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => `${id}:${q}`).join(',');
+  return new URL(`oferta.html?lista=${items}#zamowienie`, location.href).href;
+}
+$$('[data-share]').forEach(b => b.addEventListener('click', () => copyText(shareURL(), 'Skopiowano link do listy. Osoba, która go otworzy, zobaczy te same pozycje i ilości.', `Nie udało się skopiować. Link: ${shareURL()}`)));
+
+// CSV dla arkusza (Excel, LibreOffice): średnik, przecinek dziesiętny, UTF-8 z BOM
+$$('[data-csv]').forEach(b => b.addEventListener('click', () => {
+  const dec = g => (g / 100).toFixed(2).replace('.', ',');
+  const cell = v => /[;"\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const t = store.totals(byId);
+  const rows = [['Lp.', 'Gatunek, odmiana', 'Pojemnik [L]', 'Wysokość [CM]', 'Cena netto [PLN]', 'Ilość [szt.]', 'Wartość netto [PLN]']];
+  store.entries().filter(([id]) => byId.has(id)).forEach(([id, q], i) => {
+    const p = byId.get(id);
+    rows.push([`${i + 1}.`, p.nazwa, p.pojemnik, p.wysokosc, dec(p.netto_gr), q, dec(q * p.netto_gr)]);
+  });
+  rows.push(['', 'Wartość zamówienia:', '', '', '', t.pieces, dec(t.grosze)]);
+  rows.push(['', 'Ceny podane w ofercie są cenami hurtowymi netto.']);
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(cell).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `piech-moja-lista-${new Date().toISOString().slice(0, 10)}.csv` });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  setMsg('Pobrano plik CSV z listą.');
 }));
+
+// Lista otwarta z linku: pytamy, zanim cokolwiek zmienimy na liście tej karty
+function handleShared() {
+  const raw = new URLSearchParams(location.search).get('lista');
+  if (raw == null) return;
+  const u = new URL(location.href); u.searchParams.delete('lista');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+  const items = raw.split(',').map(s => s.split(':')).map(([id, q]) => [id, store.clampQty(q)]).filter(([id, q]) => byId.has(id) && q > 0);
+  const bar = $('[data-shared]'), meta = $('[data-shared-meta]'), use = $('[data-shared-use]'), add = $('[data-shared-add]');
+  const done = msg => { bar.hidden = true; if (msg) setMsg(msg); };
+  if (!items.length) {
+    meta.textContent = 'Link nie zawiera pozycji z obecnego cennika.';
+    use.hidden = true;
+  } else {
+    const pieces = items.reduce((n, [, q]) => n + q, 0);
+    const gr = items.reduce((n, [id, q]) => n + q * byId.get(id).netto_gr, 0);
+    meta.textContent = `${items.length} ${plural(items.length, 'pozycja', 'pozycje', 'pozycji')} · ${pieces} szt. · ${money(gr)} PLN`;
+    const mine = store.totals(byId).lines > 0;
+    use.textContent = mine ? 'Zastąp moją listę' : 'Wczytaj tę listę';
+    add.hidden = !mine;
+    const apply = replace => {
+      importing = true;
+      if (replace) store.clear();
+      items.forEach(([id, q]) => store.setQty(id, replace ? q : store.getQty(id) + q, null));
+      importing = false;
+      if (state.only) render();
+      done(replace ? 'Wczytano listę z linku.' : 'Dodano pozycje z linku do Twojej listy.');
+      $('#zamowienie').scrollIntoView();
+      goStep(1, false);
+      $('[data-stepbox="1"] .c-stepbox__t').focus({ preventScroll: true });
+    };
+    use.onclick = () => apply(true);
+    add.onclick = () => apply(false);
+  }
+  $('[data-shared-no]').onclick = () => done();
+  bar.hidden = false;
+  document.body.classList.add('has-shared');
+  new MutationObserver(() => document.body.classList.toggle('has-shared', !bar.hidden)).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
+}
 // Wydruk / PDF: osobny dokument z pełnymi danymi pozycji, budowany tuż przed drukiem
 function buildPrint() {
   let doc = $('[data-print-doc]');
@@ -794,10 +876,12 @@ fetch('data/rosliny.json')
   .then(data => {
     plants = prepare(data);
     byId = new Map(plants.map(p => [p.id, p]));
+    sugIndex = buildIndex(plants, ALIASES);
     fillDeptCounts();
     render();
     renderList();
     goStep(1, false);
+    handleShared();
     $('.c-results').removeAttribute('aria-busy');
     const u = new URLSearchParams(location.search);
     if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();
