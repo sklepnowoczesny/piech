@@ -77,7 +77,7 @@ if (counts) {
     const n = { 6: rows.length };
     for (const r of rows) n[r.dzial] = (n[r.dzial] || 0) + 1;
     $$('[data-count]', counts).forEach(el => { const v = n[el.dataset.count] || 0; el.textContent = `${v} ${plural(v)}`; });
-    // Etykiety roślin w otwarciu: cena netto z tego samego cennika, po id wiersza
+    // Podpisy roślin w otwarciu: cena netto z tego samego cennika, po id wiersza
     const pln = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     $$('[data-tag]').forEach(tag => {
       const row = rows.find(r => r.id === tag.dataset.tag);
@@ -92,24 +92,3 @@ const markFromHome = () => { try { sessionStorage.setItem('piech.fromHome', '1')
 $('[data-home-search]')?.addEventListener('submit', markFromHome);
 $$('[data-from-home]').forEach(a => a.addEventListener('click', markFromHome));
 
-// Otwarcie: rośliny lekko podążają za kursorem i przewijaniem (bez ruchu przy prefers-reduced-motion)
-const stage = $('[data-stage]');
-if (stage && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const plants = $$('[data-depth]', stage);
-  const title = $('.h-stage__title', stage);
-  let mx = 0, my = 0, sy = 0, raf = 0;
-  const paint = () => {
-    raf = 0;
-    plants.forEach(p => { const d = Number(p.dataset.depth); p.style.translate = `${mx * 10 * d}px ${my * 6 * d - sy * .12 * d}px`; });
-    if (title) title.style.translate = `${mx * -6}px ${my * -3 + sy * .08}px`;
-  };
-  const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    stage.addEventListener('pointermove', e => {
-      const b = stage.getBoundingClientRect();
-      mx = (e.clientX - b.left) / b.width - .5; my = (e.clientY - b.top) / b.height - .5; ask();
-    });
-    stage.addEventListener('pointerleave', () => { mx = my = 0; ask(); });
-  }
-  addEventListener('scroll', () => { const y = scrollY; if (y < innerHeight * 1.2) { sy = y; ask(); } }, { passive: true });
-}

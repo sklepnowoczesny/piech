@@ -2,126 +2,72 @@
    Strona główna
    ========================================================================== */
 
-/* --- 1. Otwarcie: rośliny z cennika stoją przed nazwą szkółki ------------- */
-.h-stage {
-  position: relative; overflow: hidden; isolation: isolate;
-  background:
-    radial-gradient(ellipse 60% 55% at 72% 78%, rgba(139, 167, 35, .16), transparent 70%),
-    radial-gradient(ellipse 80% 70% at 30% 0%, #29443a, transparent 70%),
-    var(--p-forest);
-  color: var(--p-on-dark);
+/* --- 1. Otwarcie: okładka z dwóch zdjęć, hasło przechodzi przez oba -------- */
+.h-cover { position: relative; isolation: isolate; overflow: hidden; background: #14211a; color: #f3f5ee; }
+.h-cover__media { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: 1fr; }
+.h-cover__ph { position: relative; margin: 0; overflow: hidden; }
+.h-cover__ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.h-cover__ph--hort { display: none; }
+.h-cover__ph--hort img { object-position: 42% 30%; }
+.h-cover__ph--pine img { object-position: 46% 42%; }
+.h-cover__media::after { /* przyciemnienie pod tekstem */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12, 22, 16, .92) 0%, rgba(12, 22, 16, .72) 34%, rgba(12, 22, 16, .15) 62%, rgba(12, 22, 16, 0) 80%);
 }
-.h-stage__in {
-  position: relative; max-width: var(--p-max); margin-inline: auto;
-  padding: 1.25rem var(--p-gutter) 1.5rem;
-  display: grid; grid-template-columns: minmax(0, 1fr);
+.h-cover__in {
+  max-width: var(--p-max); margin-inline: auto; min-height: calc(100svh - var(--p-header-h));
+  padding: 1.5rem var(--p-gutter) 1.25rem; display: flex; flex-direction: column; justify-content: flex-end;
 }
-.h-stage__in > * { grid-column: 1; }
-.h-stage__kind { margin: 0; font-weight: 600; font-size: 1.0625rem; color: var(--p-leaf); }
-.h-stage__title {
-  position: relative; z-index: 1; margin: .1rem 0 0;
-  font-family: var(--p-serif); font-weight: 300; font-size: clamp(76px, 25.5vw, 300px);
-  line-height: .8; letter-spacing: -.045em; color: #e9ede0;
+.h-cover__kind { margin: 0 0 .6rem; font-weight: 600; font-size: 1rem; color: #cfe08a; }
+.h-cover__title {
+  margin: 0; max-width: 11em; font-family: var(--p-serif); font-weight: 330;
+  font-size: clamp(46px, 13.2vw, 200px); line-height: .92; letter-spacing: -.035em; text-wrap: balance;
 }
-.h-stage__line { display: block; overflow: hidden; padding: .14em 0 .06em; margin: -.14em 0 -.06em; }
-.h-stage__line > span { display: inline-block; }
-.h-stage__line:first-child { margin-top: -.02em; }
-.h-stage__line--2 { text-align: right; padding-right: .04em; }
+.h-cover__line { display: block; overflow: hidden; padding: .12em 0 .08em; margin: -.12em 0 -.08em; }
+.h-cover__line > span { display: inline-block; }
+.h-cover__lead { margin: 1rem 0 0; max-width: 34rem; font-size: 1.0625rem; line-height: 1.55; color: rgba(243, 245, 238, .88); }
+.h-cover__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 1.5rem; }
+.h-cover__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.h-cover__cta { min-height: 54px; padding-inline: 1.6rem; background: var(--p-leaf); border-color: var(--p-leaf); color: #14200d; }
+.h-cover__cta:hover { background: #a3be3c; border-color: #a3be3c; color: #14200d; text-decoration: underline; }
+.h-cover__film { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; color: #f3f5ee; font-weight: 600; text-decoration: none; }
+.h-cover__film svg { width: 18px; height: 18px; }
+.h-cover__film:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.h-cover__caps { display: none; list-style: none; margin: 0; padding: 0; gap: 2rem; font-size: .875rem; }
+.h-cover__caps a { display: block; min-height: 44px; padding-top: .7rem; color: rgba(243, 245, 238, .82); text-decoration: none; border-top: 1px solid rgba(243, 245, 238, .35); }
+.h-cover__caps a:hover { color: #fff; border-top-color: var(--p-leaf); }
+.h-cover__caps b { display: block; color: #fff; font-weight: 600; }
+.h-cover__caps [data-tag-price] { color: #cfe08a; font-weight: 600; }
+.h-cover__caps [data-tag-price]:empty { display: none; }
+.h-cover__credit { display: none; margin: 0; font-size: .75rem; color: rgba(243, 245, 238, .72); }
+.h-cover__kind, .h-cover__title, .h-cover__lead { text-shadow: 0 1px 18px rgba(8, 16, 11, .45); }
+.h-cover :focus-visible { --p-focus: #cfe08a; }
 
-/* Rośliny: na telefonie w osobnej scenie pod nazwą */
-.h-plant { position: relative; z-index: 2; margin: 0; pointer-events: none; }
-.h-plant img { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgba(5, 14, 9, .45)); }
-.h-plant figcaption { pointer-events: auto; }
-.h-plant--pine { grid-row: 3; width: 70%; justify-self: end; margin: -5vw -8vw -10vw 0; }
-.h-plant--hort { grid-row: 3; width: 36%; justify-self: start; align-self: end; margin: 0 0 -1vw 0; z-index: 3; }
-.h-plant--hort::after {
-  content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: -3%; height: 9%;
-  background: radial-gradient(closest-side, rgba(5, 14, 9, .55), transparent); 
-}
-
-/* Etykieta szkółkarska z danymi z cennika */
-.h-tag {
-  position: absolute; z-index: 4; display: grid; gap: .1rem; width: max-content; max-width: 15rem;
-  padding: .55rem .75rem .6rem; background: var(--p-white); color: var(--p-ink);
-  border-left: 4px solid var(--p-leaf); text-decoration: none; font-size: .8125rem; line-height: 1.3;
-  box-shadow: 0 10px 24px rgba(5, 14, 9, .35);
-  transform: rotate(-2.5deg); transform-origin: 0 0;
-  transition: transform .35s var(--p-ease);
-}
-.h-tag::before { /* sznurek */
-  content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 26px; background: rgba(238, 240, 230, .55);
-}
-.h-tag:hover, .h-tag:focus-visible { transform: rotate(0deg) translateY(-2px); }
-.h-tag__name { font-family: var(--p-serif); font-size: 1rem; font-weight: 500; color: var(--p-forest); }
-.h-tag__meta { color: var(--p-ink-2); }
-.h-tag__price { font-weight: 600; }
-.h-tag__price:empty { display: none; }
-@media (max-width: 1023px) { .h-tag { max-width: 9.5rem; font-size: .75rem; padding: .4rem .55rem; } .h-tag__name { font-size: .8125rem; } .h-tag__medal { display: none; } }
-.h-tag__medal { margin-top: .2rem; padding-top: .3rem; border-top: 1px solid var(--p-line); color: var(--p-moss); font-weight: 600; }
-.h-plant--pine { z-index: 3; }
-.h-plant--pine .h-tag { right: 6%; bottom: 20%; transform: rotate(3deg); }
-.h-plant--pine .h-tag::before { display: none; }
-.h-plant--hort .h-tag { left: 0; bottom: 102%; transform: rotate(-2deg); }
-.h-plant--hort .h-tag::before { left: 30%; }
-.h-plant--hort .h-tag:hover, .h-plant--hort .h-tag:focus-visible { transform: rotate(0deg) translateY(-2px); }
-
-.h-stage__actions {
-  position: relative; z-index: 5; grid-row: 4; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem;
-  margin: 1.25rem calc(var(--p-gutter) * -1) 0; padding: 1rem var(--p-gutter) 0;
-  border-top: 1px solid rgba(238, 240, 230, .16);
-}
-.h-stage__cta { min-height: 52px; padding-inline: 1.5rem; background: var(--p-leaf); border-color: var(--p-leaf); color: #182812; }
-.h-stage__cta:hover { background: #9bb733; border-color: #9bb733; color: #182812; text-decoration: underline; }
-.h-stage__film { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; color: var(--p-on-dark); font-weight: 600; text-decoration: none; }
-.h-stage__film svg { width: 18px; height: 18px; }
-.h-stage__film:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
-.h-stage__next {
-  position: relative; z-index: 5; grid-row: 5; display: inline-flex; align-items: center; gap: .4rem; justify-self: start;
-  min-height: 44px; color: var(--p-on-dark-2); font-size: .9375rem; text-decoration: none;
-}
-.h-stage__next svg { width: 18px; height: 18px; }
-.h-stage__next:hover { color: var(--p-on-dark); text-decoration: underline; }
-.h-stage__credit { position: relative; z-index: 5; grid-row: 6; margin: .25rem 0 0; font-size: .75rem; color: var(--p-on-dark-2); }
-
-/* Od 1024 px: jedna scena na wysokość ekranu, rośliny zachodzą na litery */
-@media (min-width: 1024px) {
-  .h-stage__in {
-    height: clamp(600px, calc(100svh - var(--p-header-h)), 980px);
-    padding: clamp(1.5rem, 3vh, 2.5rem) var(--p-gutter) 2rem;
-    grid-template-rows: auto auto 1fr auto;
-  }
-  .h-stage__kind { font-size: 1.125rem; }
-  .h-stage__title { font-size: clamp(150px, 17.2vw, 290px); grid-row: 2; }
-  .h-plant, .h-stage__next, .h-stage__credit { grid-area: auto; }
-  .h-plant { position: absolute; margin: 0; }
-  .h-plant--pine { width: clamp(420px, 37vw, 640px); right: calc(var(--p-gutter) - 1vw); bottom: -9%; }
-  .h-plant--hort { z-index: 2; width: clamp(230px, 19vw, 340px); left: 29%; bottom: 3%; }
-  .h-plant--pine { z-index: 3; }
-  .h-plant--pine .h-tag { left: -30%; right: auto; top: 14%; bottom: auto; transform: rotate(-2.5deg); }
-  .h-plant--hort .h-tag { left: -72%; top: 8%; bottom: auto; }
-  .h-tag { max-width: 16rem; }
-  .h-tag::before { display: none; }
-  .h-tag::after { /* linka od etykiety do rośliny */
-    content: ""; position: absolute; top: 50%; left: 100%; width: 3rem; height: 1px; background: rgba(238, 240, 230, .5);
-  }
-  .h-stage__actions { grid-row: 4; align-self: end; margin: 0; padding: 0; background: none; border: 0; }
-  .h-stage__next { position: absolute; left: var(--p-gutter); bottom: 5.75rem; grid-row: auto; }
-  .h-stage__credit { position: absolute; right: var(--p-gutter); bottom: .5rem; margin: 0; z-index: 6; color: rgba(238, 240, 230, .7); }
+@media (min-width: 768px) {
+  .h-cover__media { grid-template-columns: 1fr 1fr; }
+  .h-cover__ph--hort { display: block; }
+  .h-cover__media::after { background:
+    linear-gradient(to top, rgba(12, 22, 16, .9) 0%, rgba(12, 22, 16, .68) 34%, rgba(12, 22, 16, .3) 56%, rgba(12, 22, 16, 0) 76%),
+    linear-gradient(to right, rgba(12, 22, 16, .45), rgba(12, 22, 16, 0) 55%),
+    linear-gradient(to bottom, rgba(12, 22, 16, .35), transparent 18%); }
+  .h-cover__in { min-height: clamp(560px, calc(100svh - var(--p-header-h)), 1000px); padding-block: 2rem 1.5rem; }
+  .h-cover__title { font-size: clamp(64px, 9vw, 150px); max-width: none; }
+  .h-cover__lead { font-size: 1.1875rem; }
+  .h-cover__caps { display: flex; }
+  .h-cover__credit { display: block; position: absolute; left: var(--p-gutter); top: 1rem; }
+  .h-cover__in { position: relative; }
 }
 
-/* Jedno wejście sceny przy otwarciu strony */
+/* Jedno wejście: hasło wysuwa się, zdjęcia powoli się oddalają */
 @media (prefers-reduced-motion: no-preference) {
-  .h-stage__line > span { animation: h-rise 1s var(--p-ease) both; }
-  .h-stage__line--2 > span { animation-delay: .12s; }
-  .h-plant--pine img { animation: h-grow 1.2s .25s var(--p-ease) both; }
-  .h-plant--hort img { animation: h-grow 1.1s .4s var(--p-ease) both; }
-  .h-tag { animation: h-swing .9s .9s var(--p-ease) both; }
-  .h-plant { transition: translate .6s var(--p-ease); }
-  .h-stage__title { transition: translate .8s var(--p-ease); }
+  .h-cover__ph img { animation: h-settle 9s cubic-bezier(.2, .6, .2, 1) both; }
+  .h-cover__line > span { animation: h-rise 1s var(--p-ease) both; }
+  .h-cover__line + .h-cover__line > span { animation-delay: .1s; }
+  .h-cover__lead, .h-cover__row { animation: h-fade .9s .45s var(--p-ease) both; }
 }
+@keyframes h-settle { from { transform: scale(1.1); } }
 @keyframes h-rise { from { transform: translateY(105%); } }
-@keyframes h-grow { from { opacity: 0; transform: translateY(8%) scale(.96); } }
-@keyframes h-swing { from { opacity: 0; translate: 0 -12px; } }
+@keyframes h-fade { from { opacity: 0; transform: translateY(12px); } }
 
 /* --- 2. Działy oferty i wyszukiwarka ------------------------------------- */
 /* Wyszukiwarka */
