@@ -15,8 +15,8 @@
 <meta property="og:image" content="media/hero-kwatery-800.jpg">
 <link rel="icon" href="media/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="media/hero-kwatery-800.avif" type="image/avif" imagesrcset="media/hero-kwatery-480.avif 480w, media/hero-kwatery-800.avif 800w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
@@ -57,15 +57,16 @@
     <a class="p-logo" href="index.html" title="Piech"><img src="media/logo.png" width="106" height="143" alt="Piech"></a>
     <nav class="p-nav" aria-label="Menu główne">
       <ul>
-        <li><a href="index.html" aria-current="page">Strona główna</a></li>
-        <li><a href="index.html#onas">O nas</a></li>
-        <li><a href="index.html#galeria">galeria</a></li>
-        <li><a href="index.html#kontakt">kontakt</a></li>
+        <li><a href="index.html" aria-current="page"><span>Strona główna</span></a></li>
+        <li><a href="index.html#onas"><span>O nas</span></a></li>
+        <li><a href="index.html#galeria"><span>galeria</span></a></li>
+        <li><a href="index.html#kontakt"><span>kontakt</span></a></li>
       </ul>
     </nav>
     <div class="p-head__cta">
-      <a class="p-btn" href="oferta.html">Oferta</a>
-      <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button>
+      <a class="p-head__tel" href="tel:+48572011275">+48 572 011 275</a>
+      <a class="p-head__offer" href="oferta.html"><span>Oferta</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
     </div>
   </div>
 </header>
@@ -78,12 +79,13 @@
     </div>
     <nav aria-label="Menu główne">
       <ul>
-        <li><a href="index.html#tresc">Strona główna</a></li>
-        <li><a href="index.html#onas">O nas</a></li>
-        <li><a href="index.html#galeria">galeria</a></li>
-        <li><a href="index.html#kontakt">kontakt</a></li>
+        <li><a href="index.html#tresc"><span>Strona główna</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#onas"><span>O nas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#galeria"><span>galeria</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#kontakt"><span>kontakt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </nav>
+    <a class="p-drawer__offer" href="oferta.html"><span>Przejdź do oferty</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="p-drawer__meta">
       <a href="https://piech.pl/polityka-prywatnosci/">polityka prywatności</a>
       <div class="p-lang"><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a></div>
@@ -98,11 +100,13 @@
   <section class="h-split" aria-labelledby="h-title">
     <div class="h-split__in">
       <div class="h-split__text">
+        <div class="h-split__head">
         <p class="h-split__kind">Szkółka Piech · sprzedaż detaliczna i hurtowa</p>
         <h1 id="h-title" class="h-split__title"><span class="h-split__line"><span>Rośliny</span></span> <span class="h-split__line"><span>z 30 hektarów</span></span> <span class="h-split__line"><span>w Kurowie</span></span></h1>
+        </div>
         <p class="h-split__lead">Drzewa, krzewy i byliny: od sadzonek w pojemnikach po drzewa alejowe i okazy w skrzyniach. Ceny netto sprawdzisz od razu w ofercie.</p>
         <div class="h-split__actions">
-          <a class="p-btn h-split__cta" href="oferta.html" data-from-home>Przejdź do oferty</a>
+          <a class="p-btn h-split__cta" href="oferta.html" data-from-home>Przejdź do oferty<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="h-split__film" href="https://www.youtube.com/watch?v=ICpiOwJMQw0" data-video="ICpiOwJMQw0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Film o szkółce</a>
         </div>
         <dl class="h-split__facts">

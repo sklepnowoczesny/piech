@@ -30,22 +30,49 @@
 .h-split__text { padding: 1.25rem var(--p-gutter) 2.25rem; }
 .h-split__kind { margin: 0 0 .75rem; font-weight: 600; font-size: 1rem; color: var(--p-moss); }
 .h-split__title {
-  margin: 0; font-family: var(--p-serif); font-weight: 330; color: var(--p-forest);
+  margin: 0; font-family: var(--p-serif); font-weight: 500; color: var(--p-forest);
   font-size: clamp(44px, 12.4vw, 112px); line-height: .94; letter-spacing: -.035em;
 }
 .h-split__line { display: block; overflow: hidden; padding: .12em 0 .08em; margin: -.12em 0 -.08em; }
 .h-split__line > span { display: inline-block; }
 .h-split__lead { margin: 1.1rem 0 0; max-width: 32rem; font-size: 1.0625rem; line-height: 1.6; color: var(--p-ink-2); }
 .h-split__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.5rem; }
-.h-split__cta { min-height: 54px; padding-inline: 1.6rem; }
+.h-split__cta { min-height: 54px; padding-inline: 1.6rem 1.3rem; gap: 1.25rem; }
+.h-split__cta svg { width: 20px; height: 20px; color: var(--p-leaf); transition: transform .3s var(--p-ease); }
+.h-split__cta:hover svg { transform: translateX(3px); }
 .h-split__film { display: inline-flex; align-items: center; gap: .55rem; min-height: 48px; color: var(--p-forest); font-weight: 600; text-decoration: none; }
 .h-split__film svg { width: 18px; height: 18px; }
 .h-split__film:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .h-split__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0 0; border-top: 1px solid var(--p-line-strong); }
 .h-split__facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .2rem; padding: .9rem .75rem 0 0; }
 .h-split__facts div + div { padding-left: .75rem; border-left: 1px solid var(--p-line); }
-.h-split__facts dd { margin: 0; font-family: var(--p-serif); font-weight: 400; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; color: var(--p-forest); }
+.h-split__facts dd { margin: 0; font-family: var(--p-serif); font-weight: 500; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; color: var(--p-forest); }
 .h-split__facts dt { font-size: .8125rem; line-height: 1.3; color: var(--p-ink-2); }
+
+/* Telefon i tablet: zdjęcie na całą szerokość, hasło na zdjęciu, reszta pod spodem */
+@media (max-width: 1023px) {
+  .h-split__text { display: contents; }
+  .h-split__media { grid-area: 1 / 1; order: 0; padding: 0; }
+  .h-split__main { height: clamp(440px, calc(100svh - var(--p-header-h) - 140px), 680px); }
+  .h-split__main::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgb(14 26 19 / .86) 0%, rgb(14 26 19 / .5) 34%, rgb(14 26 19 / 0) 62%);
+  }
+  .h-split__head { grid-area: 1 / 1; align-self: end; position: relative; z-index: 2; padding: 0 var(--p-gutter) 1.5rem; }
+  .h-split__kind { color: var(--p-leaf-soft); font-size: .9375rem; margin-bottom: .6rem; }
+  .h-split__title { color: #fff; font-size: clamp(46px, 13.2vw, 96px); line-height: .92; font-weight: 600; letter-spacing: -.04em; }
+  .h-split__inset { left: auto; right: var(--p-gutter); top: 1rem; bottom: auto; width: clamp(104px, 28%, 200px); border-width: 4px; z-index: 2; }
+  .h-split__inset img { aspect-ratio: 1; }
+  .h-split__lead, .h-split__actions, .h-split__facts { margin-inline: var(--p-gutter); }
+  .h-split__lead { margin-top: 1.4rem; }
+  .h-split__actions { margin-top: 1.25rem; gap: .25rem 1.25rem; }
+  .h-split__cta { flex: 1 1 12rem; justify-content: space-between; }
+  .h-split__facts { margin-top: 1.75rem; margin-bottom: 2.25rem; }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .h-split__main { animation-name: h-reveal; }
+}
+@keyframes h-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* Od 1024 px: tekst po lewej w siatce strony, zdjęcie do prawej krawędzi ekranu */
 @media (min-width: 1024px) {
@@ -56,9 +83,9 @@
   }
   .h-split__text { display: flex; flex-direction: column; justify-content: center; padding: 2.5rem clamp(2rem, 4.5vw, 5rem) 2.5rem 0; }
   .h-split__kind { font-size: 1.0625rem; }
-  .h-split__title { font-size: clamp(64px, 6.4vw, 104px); }
+  .h-split__title { font-size: clamp(56px, 5.5vw, 96px); font-weight: 600; letter-spacing: -.045em; }
   .h-split__line { white-space: nowrap; }
-  .h-split__lead { font-size: 1.1875rem; }
+  .h-split__lead { font-size: 1.1875rem; max-width: 27rem; }
   .h-split__actions { margin-top: 2rem; }
   .h-split__facts { margin-top: clamp(2rem, 6vh, 4rem); max-width: 30rem; }
   .h-split__media { order: 0; padding: 0; }
@@ -119,7 +146,7 @@
 
 .h-offer { padding-block: 1.75rem 2.5rem; }
 .h-offer__in { max-width: var(--p-max); margin-inline: auto; padding-inline: var(--p-gutter); display: grid; gap: 1rem; }
-.h-offer__t { font-family: var(--p-serif); font-weight: 340; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -.015em; color: var(--p-white); }
+.h-offer__t { font-family: var(--p-serif); font-weight: 500; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -.015em; color: var(--p-white); }
 .h-offer__b2b { margin: .5rem 0 0; color: var(--p-on-dark-2); }
 .h-offer__b2b .p-link { color: var(--p-white); }
 
@@ -213,7 +240,7 @@
 .h-about .p-prose .p-lead { font-size: var(--p-step-1); line-height: 1.45; color: var(--p-forest); }
 .h-about__quote {
   margin: 0; padding: 1.5rem 0 0; border-top: 2px solid var(--p-leaf);
-  font-family: var(--p-serif); font-size: var(--p-step-1); line-height: 1.4; font-weight: 350;
+  font-family: var(--p-serif); font-size: var(--p-step-1); line-height: 1.4; font-weight: 500;
 }
 .h-about__quote p { margin: 0; }
 .h-about__quote span:first-child { font-size: 1.25em; line-height: 1.2; display: inline-block; margin-bottom: .5rem; }
@@ -231,7 +258,7 @@
 .h-years { list-style: none; margin: 0; padding: 0; position: relative; }
 .h-year { display: grid; grid-template-columns: 1fr; gap: .5rem; padding: 24px 0; border-bottom: 1px solid var(--p-line); }
 .h-year__n {
-  margin: 0; font-family: var(--p-serif); font-weight: 300; font-size: 3rem; line-height: 1;
+  margin: 0; font-family: var(--p-serif); font-weight: 500; font-size: 3rem; line-height: 1;
   color: var(--p-moss); letter-spacing: -.02em;
 }
 .h-year__body { max-width: 68ch; }

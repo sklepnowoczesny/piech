@@ -10,8 +10,8 @@
 <link rel="icon" href="media/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="data/rosliny.json" as="fetch" type="application/json" crossorigin>
-<link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/katalog.css">
@@ -27,15 +27,16 @@
     <a class="p-logo" href="index.html" title="Piech"><img src="media/logo.png" width="106" height="143" alt="Piech"></a>
     <nav class="p-nav" aria-label="Menu główne">
       <ul>
-        <li><a href="index.html">Strona główna</a></li>
-        <li><a href="index.html#onas">O nas</a></li>
-        <li><a href="index.html#galeria">galeria</a></li>
-        <li><a href="index.html#kontakt">kontakt</a></li>
+        <li><a href="index.html"><span>Strona główna</span></a></li>
+        <li><a href="index.html#onas"><span>O nas</span></a></li>
+        <li><a href="index.html#galeria"><span>galeria</span></a></li>
+        <li><a href="index.html#kontakt"><span>kontakt</span></a></li>
       </ul>
     </nav>
     <div class="p-head__cta">
-      <a class="p-btn" href="oferta.html" aria-current="page">Oferta</a>
-      <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button>
+      <a class="p-head__tel" href="tel:+48572011275">+48 572 011 275</a>
+      <a class="p-head__offer" href="oferta.html" aria-current="page"><span>Oferta</span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <button class="p-menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open><span class="p-menu-btn__ico" aria-hidden="true"><i></i><i></i></span>Menu</button>
     </div>
   </div>
 </header>
@@ -48,12 +49,13 @@
     </div>
     <nav aria-label="Menu główne">
       <ul>
-        <li><a href="index.html#tresc">Strona główna</a></li>
-        <li><a href="index.html#onas">O nas</a></li>
-        <li><a href="index.html#galeria">galeria</a></li>
-        <li><a href="index.html#kontakt">kontakt</a></li>
+        <li><a href="index.html#tresc"><span>Strona główna</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#onas"><span>O nas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#galeria"><span>galeria</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="index.html#kontakt"><span>kontakt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
     </nav>
+    <a class="p-drawer__offer" href="oferta.html"><span>Przejdź do oferty</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="p-drawer__meta">
       <a href="https://piech.pl/polityka-prywatnosci/">polityka prywatności</a>
       <div class="p-lang"><a href="https://piech.pl/ru/" hreflang="ru" lang="ru">ru</a><span aria-current="true">pl</span><a href="https://piech.pl/en/" hreflang="en" lang="en">en</a></div>
