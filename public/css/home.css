@@ -253,23 +253,64 @@
 }
 
 /* --- 6. Historia --------------------------------------------------------- */
-.h-history { padding-block: 0 var(--p-section); background: var(--p-white); }
-.h-history__t { border-top: 1px solid var(--p-line); padding-top: 1.75rem; margin-bottom: .5rem; }
-.h-years { list-style: none; margin: 0; padding: 0; position: relative; }
-.h-year { display: grid; grid-template-columns: 1fr; gap: .5rem; padding: 24px 0; border-bottom: 1px solid var(--p-line); }
-.h-year__n {
-  margin: 0; font-family: var(--p-serif); font-weight: 500; font-size: 3rem; line-height: 1;
-  color: var(--p-moss); letter-spacing: -.02em;
+.h-history { --h-inset: max(var(--p-gutter), calc((100vw - var(--p-max)) / 2 + var(--p-gutter))); padding-block: var(--p-section); overflow: hidden; }
+.h-history__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.h-history__t { font-size: var(--p-step-4); font-weight: 600; line-height: .95; letter-spacing: -.04em; color: var(--p-white); }
+.h-history__nav { display: flex; gap: .5rem; }
+.h-history__btn {
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0;
+  background: transparent; color: var(--p-on-dark); border: 1.5px solid var(--p-forest-3);
+  transition: background-color .2s var(--p-ease), border-color .2s var(--p-ease), color .2s var(--p-ease);
 }
-.h-year__body { max-width: 68ch; }
-.h-year__body p { font-size: 1.0625rem; line-height: 27px; }
+.h-history__btn svg { width: 22px; height: 22px; }
+.h-history__btn:hover:not(:disabled) { background: var(--p-leaf); border-color: var(--p-leaf); color: var(--p-forest); }
+.h-history__btn:disabled { opacity: .35; cursor: default; }
+
+/* Pas lat: przewijany w poziomie, zaczyna się w siatce strony i wychodzi do krawędzi ekranu */
+.h-years {
+  list-style: none; margin: 0; padding: 0 var(--h-inset) 1.75rem; display: flex; align-items: flex-start;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--h-inset);
+  scrollbar-width: none;
+}
+.h-years::-webkit-scrollbar { display: none; }
+.h-years:focus-visible { outline-offset: -3px; }
+.h-year {
+  position: relative; flex: 0 0 min(82vw, 340px); scroll-snap-align: start;
+  padding: 2.25rem 2rem 0 0;
+}
+.h-year--wide { flex-basis: min(88vw, 560px); }
+/* wspólna linia i znacznik roku */
+.h-year::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--p-forest-3); }
+.h-year::after { content: ""; position: absolute; left: 0; top: -6px; width: 13px; height: 13px; background: var(--p-on-dark-2); }
+.h-year--medal::after { background: var(--p-leaf); width: 13px; height: 13px; }
+.h-year__n {
+  margin: 0 0 1rem; font-family: var(--p-serif); font-weight: 600; font-size: clamp(3.25rem, 2.6rem + 2.4vw, 5rem);
+  line-height: .9; letter-spacing: -.05em; color: var(--p-white); font-variant-numeric: lining-nums;
+}
+.h-year--medal .h-year__n { color: var(--p-leaf); }
+.h-year__body { max-width: 34rem; color: var(--p-on-dark-2); }
+.h-year__body p { font-size: 1rem; line-height: 1.6; margin-bottom: .85em; }
 .h-year__body p:last-child { margin-bottom: 0; }
-.h-year__fact { font-family: var(--p-serif); color: var(--p-forest); border-left: 3px solid var(--p-leaf); padding-left: 1rem; }
-.h-years[data-collapsed="true"] .h-year:nth-child(n+5) { display: none; }
-.h-history__more { margin-top: 1.5rem; }
-@media (min-width: 760px) {
-  .h-year { grid-template-columns: minmax(7rem, 2fr) 10fr; gap: 2rem; align-items: start; }
-  .h-year__body { padding-top: .4rem; }
+.h-year__fact { color: var(--p-on-dark) !important; font-family: var(--p-serif); font-weight: 500; font-size: 1.125rem !important; line-height: 1.4 !important; border-left: 3px solid var(--p-leaf); padding-left: 1rem; }
+.h-year .p-bot { color: var(--p-on-dark); }
+
+/* Postęp przewijania */
+.h-history__bar { position: relative; height: 3px; background: var(--p-forest-2); margin-top: .5rem; }
+.h-history__bar i { position: absolute; inset: 0; background: var(--p-leaf); transform-origin: left; transform: scaleX(var(--h-p, .15)); }
+@media (prefers-reduced-motion: no-preference) {
+  .h-years { scroll-behavior: smooth; }
+  .h-history__bar i { transition: transform .15s linear; }
+}
+/* Telefon: pionowa oś zamiast pasa */
+@media (max-width: 759px) {
+  .h-history__nav, .h-history__bar { display: none; }
+  .h-years { display: block; overflow: visible; padding: 0 var(--p-gutter); scroll-snap-type: none; }
+  .h-year { padding: 0 0 2.25rem 1.75rem; }
+  .h-year:last-child { padding-bottom: .5rem; }
+  .h-year::before { left: 6px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+  .h-year:last-child::before { bottom: auto; height: 1.5rem; }
+  .h-year::after { left: 0; top: .55rem; }
+  .h-year__n { font-size: 3rem; margin-bottom: .6rem; }
 }
 
 /* --- 7. Galeria: jedna szeroka i trzy mniejsze -------------------------- */

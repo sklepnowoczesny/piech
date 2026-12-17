@@ -305,20 +305,43 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 @keyframes p-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes p-in { from { opacity: 0; transform: translateY(18px); } }
 
-/* --- Stopka -------------------------------------------------------------- */
-.p-foot { background: var(--p-ink); color: #d8d8d2; font-size: var(--p-step--1); }
-.p-foot .p-wrap { display: grid; grid-template-columns: auto 1fr auto; gap: 1.25rem 2.5rem; align-items: center; padding-block: 2rem; }
-.p-foot a { color: #f1f1ec; }
-.p-foot__logo { background: var(--p-paper); padding: 8px 10px; }
-.p-foot__logo img { width: 53px; }
-.p-foot__links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; }
-.p-foot__links a { text-decoration: none; padding: .35rem 0; }
-.p-foot__links a:hover { text-decoration: underline; }
-.p-foot__note { grid-column: 1 / -1; border-top: 1px solid #4a4946; padding-top: 1.25rem; color: #b5b5ae; display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; }
-@media (max-width: 700px) {
-  .p-foot .p-wrap { grid-template-columns: auto 1fr; }
-  .p-foot__links { grid-column: 1 / -1; }
+/* --- Stopka: duże wejście do oferty, pod nim spokojne kolumny ---------- */
+.p-foot { font-size: .9375rem; }
+.p-foot a { color: var(--p-on-dark); text-decoration: none; }
+.p-foot a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.p-foot__go {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(1.75rem, 3vw, 2.5rem); border-bottom: 1px solid var(--p-forest-3);
+  font-family: var(--p-serif); font-weight: 600; font-size: clamp(2.5rem, 1.2rem + 6.6vw, 8.5rem);
+  line-height: .9; letter-spacing: -.05em; color: var(--p-white) !important; text-decoration: none !important;
 }
+.p-foot__go svg { flex: none; width: .7em; height: .7em; color: var(--p-leaf); transition: transform .35s var(--p-ease); }
+.p-foot__go span { background: linear-gradient(var(--p-leaf), var(--p-leaf)) 0 100% / 0 4px no-repeat; transition: background-size .4s var(--p-ease); padding-bottom: .06em; }
+.p-foot__go:hover span, .p-foot__go:focus-visible span { background-size: 100% 4px; }
+.p-foot__go:hover svg, .p-foot__go:focus-visible svg { transform: translateX(.12em); }
+.p-foot__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; padding-block: 2.5rem;
+}
+.p-foot__logo { grid-column: 1 / -1; justify-self: start; align-self: start; background: var(--p-paper); padding: 8px 10px; }
+.p-foot__logo img { width: 53px; }
+.p-foot__h { margin: 0 0 .75rem; font-family: var(--p-sans); font-size: .8125rem; font-weight: 500; letter-spacing: 0; color: var(--p-on-dark-2); }
+.p-foot__col ul { list-style: none; margin: 0; padding: 0; }
+.p-foot__col li a, .p-foot__col p a { display: inline-block; padding: .3rem 0; }
+.p-foot__col li a::first-letter { text-transform: uppercase; }
+.p-foot__col p { margin: 0 0 .75rem; line-height: 1.55; }
+.p-foot__addr { color: var(--p-on-dark); }
+.p-foot .p-lang { margin-left: -.5rem; }
+.p-foot__note {
+  display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 0; padding: 1.25rem 0 calc(1.5rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--p-forest-3); color: var(--p-on-dark-2); font-size: .8125rem;
+}
+.p-foot__note a { color: var(--p-on-dark-2); }
+.p-foot__note span:last-child { margin-left: auto; }
+@media (min-width: 900px) {
+  .p-foot__grid { grid-template-columns: 1.2fr 1fr 1.3fr 1fr .8fr; padding-block: 3rem; }
+  .p-foot__logo { grid-column: auto; }
+}
+
 
 /* --- Okno filmu ---------------------------------------------------------- */
 .p-video {

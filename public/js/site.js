@@ -49,24 +49,24 @@ if (film) {
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
 }
 
-// Historia: bez JS widoczna w całości; z JS zwinięta do pierwszych lat
-const years = $('#lata');
-const more = $('[data-history]');
-if (years && more) {
-  more.hidden = false;
-  const set = open => {
-    years.dataset.collapsed = String(!open);
-    more.setAttribute('aria-expanded', String(open));
-    more.textContent = open ? 'Zwiń historię' : 'Pokaż całą historię';
+// Historia: poziomy pas lat ze strzałkami i paskiem postępu
+const years = $('[data-years]');
+if (years) {
+  const prev = $('[data-years-prev]'), next = $('[data-years-next]'), bar = $('[data-years-bar]');
+  const step = () => (years.querySelector('.h-year')?.getBoundingClientRect().width || 320);
+  const sync = () => {
+    const max = years.scrollWidth - years.clientWidth;
+    const p = max > 0 ? years.scrollLeft / max : 1;
+    const shown = years.clientWidth / years.scrollWidth;
+    bar?.parentElement.style.setProperty('--h-p', String(Math.min(1, shown + p * (1 - shown))));
+    if (prev) prev.disabled = years.scrollLeft <= 2;
+    if (next) next.disabled = years.scrollLeft >= max - 2;
   };
-  set(false);
-  more.addEventListener('click', () => {
-    const open = years.dataset.collapsed === 'true';
-    set(open);
-    if (!open) years.scrollIntoView({ block: 'start' });
-  });
-} else if (years) {
-  years.dataset.collapsed = 'false';
+  prev?.addEventListener('click', () => years.scrollBy({ left: -step() }));
+  next?.addEventListener('click', () => years.scrollBy({ left: step() }));
+  years.addEventListener('scroll', sync, { passive: true });
+  addEventListener('resize', sync);
+  sync();
 }
 
 // Strona główna: liczba pozycji w działach wyliczana z cennika (bez wpisywania na sztywno)

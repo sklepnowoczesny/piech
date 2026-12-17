@@ -386,7 +386,7 @@ bindQty(el.listItems);
 
 // ---------- Panele: filtry i lista (sidebar lub arkusz) ---------------------
 const mqFilters = matchMedia('(min-width: 1024px)');
-const mqList = matchMedia('(min-width: 1280px)');
+const mqList = matchMedia('(min-width: 1500px)');
 
 function openSheet(sheet, panel, home, focusSel) {
   if (sheet.open) return;
