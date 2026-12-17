@@ -139,6 +139,7 @@ dialog .c-only-dialog { display: inline-flex !important; }
 .c-count { margin: 0; font-weight: 600; min-height: 1.6em; }
 .c-chips { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .c-chip { display: inline-flex; align-items: center; gap: .45rem; min-height: 36px; padding: 0 .7rem; background: var(--p-forest); color: var(--p-white); border: 0; font-size: .875rem; font-weight: 500; }
+@media (pointer: coarse), (max-width: 760px) { .c-chip { min-height: 44px; } }
 .c-chip svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; }
 .c-chip:hover { background: var(--p-forest-3); }
 
@@ -353,3 +354,4 @@ html.is-locked { overflow: hidden; }
   body.p-catalog { padding: 0; }
 }
 @media (max-width: 1023px) { .c-table thead th { top: var(--c-bar-h); } }
+.c-results[aria-busy="true"] { min-height: 150vh; }

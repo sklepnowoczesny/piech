@@ -100,7 +100,7 @@
 .h-dept:hover .h-dept__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .h-dept--all { background: var(--p-leaf); color: #182812; border-bottom-color: var(--p-leaf); margin-top: 1rem; padding-inline: 1rem; }
 .h-dept--all .p-ico { color: #182812; }
-.h-dept--all .h-dept__n { color: #2c3d17; }
+.h-dept--all .h-dept__n { color: #182812; }
 .h-dept--all:hover { background: #9bb733; padding-left: 1.4rem; }
 @media (min-width: 900px) {
   .h-offer__grid { grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; }

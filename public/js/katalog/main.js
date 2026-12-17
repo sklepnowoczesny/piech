@@ -127,7 +127,10 @@ function sortGroups(items) {
     'wysokosc': [(a, b) => (a.sortH ?? 1e4) - (b.sortH ?? 1e4) || a.i - b.i, (a, b) => (a.items[0].sortH ?? 1e4) - (b.items[0].sortH ?? 1e4) || byName(a, b)],
   }[s];
   arr.forEach(g => g.items.sort(v[0]));
-  arr.sort(v[1]);
+  // Przy wyszukiwaniu z domyślnym sortowaniem: najpierw nazwy zaczynające się od frazy, potem zawierające ją jako słowo.
+  const q = (s === 'nazwa' && state.q.trim()) ? normalize(state.q.trim()) : '';
+  const rank = g => !q ? 0 : g.key.startsWith(q) ? 0 : (' ' + g.key).includes(' ' + q) ? 1 : 2;
+  arr.sort((a, b) => rank(a) - rank(b) || v[1](a, b));
   return arr;
 }
 
@@ -198,7 +201,7 @@ function renderEmpty(n) {
     html = `<p class="c-empty__t">Lista jest pusta.</p><p>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p><p><button type="button" class="p-btn" data-act="show-all">Pokaż wszystkie produkty</button></p>`;
   } else if ((state.dzial === '4' || state.dzial === '5') && !state.q && !activeFilterCount()) {
     html = `<p class="c-empty__t">Brak pozycji w tym dziale.</p>`
-      + `<p>Cennik na stronie nie zawiera obecnie pozycji z działu „${esc(DZIALY[state.dzial])}”. O rośliny z tego działu zapytaj: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:48572011275">+48 572 011 275</a>.</p>`
+      + `<p>Cennik na stronie nie zawiera obecnie pozycji z działu „${esc(DZIALY[state.dzial])}”. O rośliny z tego działu zapytaj: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:+48572011275">+48 572 011 275</a>.</p>`
       + `<p><a class="p-btn" href="oferta.html?dzial=6" data-act="all">Formularz zamówienia - Wszystkie produkty</a></p>`;
   } else {
     const elsewhere = state.dzial !== '6' ? plants.filter(p => { const d = state.dzial; state.dzial = '6'; const ok = passes(p); state.dzial = d; return ok; }).length : 0;
@@ -552,11 +555,13 @@ fetch('data/rosliny.json')
     byId = new Map(plants.map(p => [p.id, p]));
     render();
     renderList();
+    $('.c-results').removeAttribute('aria-busy');
     const cur = $('.c-dept[aria-current]'), ul = $('.c-depts ul');
     if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.parentElement.offsetLeft - 20;
     if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();
   })
   .catch(() => {
+    $('.c-results').removeAttribute('aria-busy');
     el.count.textContent = '';
     el.empty.hidden = false;
     el.empty.innerHTML = '<p class="c-empty__t">Nie udało się wczytać katalogu.</p><p>Otwórz stronę przez serwer HTTP i odśwież widok.</p>';
