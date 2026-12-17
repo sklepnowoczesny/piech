@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="media/okladka-sosna-1200.avif" type="image/avif" imagesrcset="media/okladka-sosna-720.avif 720w, media/okladka-sosna-1200.avif 1200w" imagesizes="(min-width: 768px) 50vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="media/okladka-sosna-1200.avif" type="image/avif" imagesrcset="media/okladka-sosna-720.avif 720w, media/okladka-sosna-1200.avif 1200w" imagesizes="(min-width: 1024px) 50vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/home.css">
 <script type="application/ld+json">
@@ -94,39 +94,41 @@
 
 <main id="tresc" tabindex="-1">
 
-  <!-- 1. Otwarcie: okładka z dwóch zdjęć roślin z oferty -->
-  <section class="h-cover" aria-labelledby="h-title" data-cover>
-    <div class="h-cover__media">
-      <figure class="h-cover__ph h-cover__ph--hort">
-        <picture>
-          <source type="image/avif" srcset="media/okladka-hortensja-720.avif 720w, media/okladka-hortensja-1200.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-          <source type="image/webp" srcset="media/okladka-hortensja-720.webp 720w, media/okladka-hortensja-1200.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-          <img src="media/okladka-hortensja-1200.jpg" srcset="media/okladka-hortensja-720.jpg 720w, media/okladka-hortensja-1200.jpg 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="Hydrangea quercifolia Jetstream w żółtej donicy wśród bylin" width="1200" height="1801" loading="lazy" decoding="async">
-        </picture>
-      </figure>
-      <figure class="h-cover__ph h-cover__ph--pine">
-        <picture>
-          <source type="image/avif" srcset="media/okladka-sosna-720.avif 720w, media/okladka-sosna-1200.avif 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-          <source type="image/webp" srcset="media/okladka-sosna-720.webp 720w, media/okladka-sosna-1200.webp 1200w" sizes="(min-width: 768px) 50vw, 100vw">
-          <img src="media/okladka-sosna-1200.jpg" srcset="media/okladka-sosna-720.jpg 720w, media/okladka-sosna-1200.jpg 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="Pinus nigra Ślizów w dużym pojemniku na placu szkółki, w tle okazy w skrzyniach" width="1200" height="1376" fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
-    </div>
-    <div class="h-cover__in">
-      <p class="h-cover__kind">Szkółka Piech · sprzedaż detaliczna i hurtowa</p>
-      <h1 id="h-title" class="h-cover__title"><span class="h-cover__line"><span>Rośliny z 30 hektarów</span></span> <span class="h-cover__line"><span>w Kurowie</span></span></h1>
-      <p class="h-cover__lead">Drzewa, krzewy i byliny: od sadzonek w pojemnikach po drzewa alejowe i okazy w skrzyniach. Ceny netto sprawdzisz od razu w ofercie.</p>
-      <div class="h-cover__row">
-        <div class="h-cover__actions">
-          <a class="p-btn h-cover__cta" href="oferta.html" data-from-home>Przejdź do oferty</a>
-          <a class="h-cover__film" href="https://www.youtube.com/watch?v=ICpiOwJMQw0" data-video="ICpiOwJMQw0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Film o szkółce</a>
+  <!-- 1. Otwarcie: tekst po lewej, zdjęcia z placu po prawej -->
+  <section class="h-split" aria-labelledby="h-title">
+    <div class="h-split__in">
+      <div class="h-split__text">
+        <p class="h-split__kind">Szkółka Piech · sprzedaż detaliczna i hurtowa</p>
+        <h1 id="h-title" class="h-split__title"><span class="h-split__line"><span>Rośliny</span></span> <span class="h-split__line"><span>z 30 hektarów</span></span> <span class="h-split__line"><span>w Kurowie</span></span></h1>
+        <p class="h-split__lead">Drzewa, krzewy i byliny: od sadzonek w pojemnikach po drzewa alejowe i okazy w skrzyniach. Ceny netto sprawdzisz od razu w ofercie.</p>
+        <div class="h-split__actions">
+          <a class="p-btn h-split__cta" href="oferta.html" data-from-home>Przejdź do oferty</a>
+          <a class="h-split__film" href="https://www.youtube.com/watch?v=ICpiOwJMQw0" data-video="ICpiOwJMQw0"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Film o szkółce</a>
         </div>
-        <ul class="h-cover__caps" role="list">
-          <li><a href="oferta.html?s=Hydrangea%20quercifolia%20Jetstream" data-from-home data-tag="p485351b653f2df"><b>Hydrangea quercifolia Jetstream®</b> <span>srebrny medal, Zieleń to Życie 2022</span> <span class="p-num" data-tag-price></span></a></li>
-          <li><a href="oferta.html?s=Pinus%20nigra%20%C5%9Aliz%C3%B3w" data-from-home data-tag="p8aeb50e99b2b08"><b>Pinus nigra Ślizów</b> <span class="p-num">C285 · 125-150</span> <span class="p-num" data-tag-price></span></a></li>
-        </ul>
+        <dl class="h-split__facts">
+          <div><dt>powierzchni szkółki</dt><dd class="p-num">30 ha</dd></div>
+          <div><dt>pozycji w cenniku</dt><dd class="p-num" data-total>946</dd></div>
+          <div><dt>w Kurowie od roku</dt><dd class="p-num">1999</dd></div>
+        </dl>
       </div>
-      <p class="h-cover__credit">Fot. hortensji © Konkurs Roślin Nowości ZSzP</p>
+      <div class="h-split__media">
+        <figure class="h-split__main">
+          <picture>
+          <source type="image/avif" srcset="media/okladka-sosna-720.avif 720w, media/okladka-sosna-1200.avif 1200w" sizes="(min-width: 1024px) 50vw, 100vw">
+          <source type="image/webp" srcset="media/okladka-sosna-720.webp 720w, media/okladka-sosna-1200.webp 1200w" sizes="(min-width: 1024px) 50vw, 100vw">
+          <img src="media/okladka-sosna-1200.jpg" srcset="media/okladka-sosna-720.jpg 720w, media/okladka-sosna-1200.jpg 1200w" sizes="(min-width: 1024px) 50vw, 100vw" alt="Pinus nigra Ślizów w dużym pojemniku na placu szkółki, w tle okazy w skrzyniach" width="1200" height="1376" fetchpriority="high" decoding="async">
+        </picture>
+          <figcaption><a class="h-split__tag" href="oferta.html?s=Pinus%20nigra%20%C5%9Aliz%C3%B3w" data-from-home data-tag="p8aeb50e99b2b08"><b>Pinus nigra Ślizów</b> <span class="p-num">C285 · 125-150</span> <span class="p-num" data-tag-price></span></a></figcaption>
+        </figure>
+        <figure class="h-split__inset">
+          <picture>
+          <source type="image/avif" srcset="media/okladka-hortensja-720.avif 720w, media/okladka-hortensja-1200.avif 1200w" sizes="(min-width: 1024px) 18vw, 40vw">
+          <source type="image/webp" srcset="media/okladka-hortensja-720.webp 720w, media/okladka-hortensja-1200.webp 1200w" sizes="(min-width: 1024px) 18vw, 40vw">
+          <img src="media/okladka-hortensja-1200.jpg" srcset="media/okladka-hortensja-720.jpg 720w, media/okladka-hortensja-1200.jpg 1200w" sizes="(min-width: 1024px) 18vw, 40vw" alt="Hydrangea quercifolia Jetstream w żółtej donicy" width="1200" height="1801" decoding="async">
+        </picture>
+          <figcaption><a href="oferta.html?s=Hydrangea%20quercifolia%20Jetstream" data-from-home data-tag="p485351b653f2df"><b>Hydrangea quercifolia Jetstream®</b> <span>srebrny medal, Zieleń to Życie 2022</span> <span class="p-num" data-tag-price></span></a><small>Fot. © Konkurs Roślin Nowości ZSzP</small></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

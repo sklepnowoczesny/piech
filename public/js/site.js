@@ -77,6 +77,7 @@ if (counts) {
     const n = { 6: rows.length };
     for (const r of rows) n[r.dzial] = (n[r.dzial] || 0) + 1;
     $$('[data-count]', counts).forEach(el => { const v = n[el.dataset.count] || 0; el.textContent = `${v} ${plural(v)}`; });
+    $$('[data-total]').forEach(el => { el.textContent = String(rows.length); });
     // Podpisy roślin w otwarciu: cena netto z tego samego cennika, po id wiersza
     const pln = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     $$('[data-tag]').forEach(tag => {
