@@ -74,9 +74,10 @@
       </div>
       <nav class="c-depts" aria-labelledby="dzialy-t">
         <p id="dzialy-t" class="c-depts__label">Przejdź do innego działu</p>
-        <div class="c-depts__pick">
+        <div class="c-depts__pick c-pick">
           <label class="p-sr" for="dzial-pick">Przejdź do innego działu</label>
-          <select id="dzial-pick" data-dept-pick>
+          <span class="c-pick__face" aria-hidden="true"><span class="c-pick__cur" data-dept-cur></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></span>
+          <select id="dzial-pick" class="c-pick__sel" data-dept-pick>
             <option value="1">Drzewa i krzewy liściaste</option>
             <option value="2">Drzewa i krzewy iglaste</option>
             <option value="3">Byliny</option>
@@ -108,7 +109,7 @@
           <button type="button" class="c-search__clear" data-clear-q aria-label="Wyczyść wyszukiwanie" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="c-sort">
-          <label for="sort">Sortuj</label>
+          <label for="sort"><span>Sortuj</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></label>
           <select id="sort">
             <option value="nazwa">Nazwa A–Z</option>
             <option value="nazwa-desc">Nazwa Z–A</option>
@@ -118,7 +119,7 @@
             <option value="wysokosc">Wysokość od najniższej</option>
           </select>
         </div>
-        <a class="c-bar__list" href="#zamowienie" data-open-list data-bar-list>Moja lista <span class="p-num" data-bar-list-n>(0 szt.)</span></a>
+        <button type="button" class="c-bar__list" data-open-list data-bar-list aria-haspopup="dialog" aria-controls="sheet-list">Moja lista <span class="p-num" data-bar-list-n>(0 szt.)</span></button>
         <button type="button" class="c-bar__btn c-bar__filters" data-open-filters aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtry<span class="c-badge" data-filter-count hidden></span></button>
       </div>
     </div>
@@ -130,6 +131,7 @@
             <h2 id="filtry-t" class="c-panel__t">Filtry</h2>
             <button type="button" class="p-close c-only-dialog" data-close-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Zamknij</button>
           </div>
+          <div class="c-filters__body">
           <fieldset class="c-fs">
             <legend>Pojemnik</legend>
             <div class="c-opts" data-facet="poj"></div>
@@ -155,6 +157,7 @@
             <label class="c-check"><input type="checkbox" id="nowe"><span>Tylko nowości (NEW)</span><span class="c-check__n p-num" data-new-count></span></label>
             <label class="c-check"><input type="checkbox" id="only"><span>Tylko wybrane pozycje</span></label>
           </fieldset>
+          </div>
           <div class="c-panel__foot">
             <button type="button" class="p-btn p-btn--line" data-reset-filters>Wyczyść filtry</button>
             <button type="button" class="p-btn c-only-dialog" data-close-filters data-show-results>Pokaż wyniki <span class="p-num" data-show-n></span></button>
@@ -165,7 +168,7 @@
       <div class="c-results" aria-busy="true">
         <div class="c-empty" data-empty hidden></div>
         <div class="c-results__head">
-          <p class="c-info">Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p>
+          <p class="c-info" data-info>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p>
           <p class="c-info c-info--price">Ceny podane w ofercie są cenami hurtowymi netto.</p>
           <p id="count" class="c-count" role="status" aria-live="polite"></p>
           <ul class="c-chips" data-chips role="list" aria-label="Aktywne filtry"></ul>

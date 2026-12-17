@@ -34,6 +34,8 @@ const el = {
   summary: $('[data-summary]'), dockCount: $('[data-dock-count]'), dockTotal: $('[data-dock-total]'),
   filterCount: $('[data-filter-count]'), newCount: $('[data-new-count]'), announce: $('[data-announce]'),
   sheetFilters: $('#sheet-filters'), sheetList: $('#sheet-list'),
+  barList: $('[data-bar-list]'), barListN: $('[data-bar-list-n]'), showN: $('[data-show-n]'),
+  deptPick: $('[data-dept-pick]'), deptCur: $('[data-dept-cur]'), info: $('[data-info]'),
 };
 
 const parsePLN = v => {
@@ -79,6 +81,21 @@ function syncControls() {
   $$('.c-dept').forEach(a => {
     const on = a.dataset.dzial === state.dzial;
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  el.deptPick.value = state.dzial;
+  const opt = el.deptPick.selectedOptions[0];
+  if (opt) el.deptCur.innerHTML = `<span>${esc(DZIALY[state.dzial])}</span> <span class="c-pick__n p-num">${esc(opt.dataset.n ?? '')}</span>`;
+}
+
+// Liczby pozycji w działach z cennika: zakładki, lista wyboru (puste działy pokazują 0)
+function fillDeptCounts() {
+  const n = { 6: plants.length };
+  for (const p of plants) n[p.dzial] = (n[p.dzial] || 0) + 1;
+  $$('[data-count]').forEach(e => { e.textContent = String(n[e.dataset.count] || 0); });
+  [...el.deptPick.options].forEach(o => {
+    const k = n[o.value] || 0;
+    o.dataset.n = String(k);
+    o.textContent = `${DZIALY[o.value]} (${k})`;
   });
 }
 
@@ -199,9 +216,12 @@ function render({ keepLimit = false } = {}) {
   el.caption.textContent = `${state.only ? 'Wybrane pozycje' : DZIALY[state.dzial]}: ${items.length} ${plural(items.length, 'pozycja', 'pozycje', 'pozycji')}`;
 
   // Licznik i komunikaty
+  const names = new Set(items.map(p => p.nazwa)).size;
   el.count.textContent = items.length
-    ? `Liczba pozycji: ${items.length}` + (lastGroups.length !== items.length ? ` · ${lastGroups.length} ${plural(lastGroups.length, 'roślina', 'rośliny', 'roślin')}` : '')
+    ? `Liczba pozycji: ${items.length}` + (names !== items.length ? ` · ${names} ${plural(names, 'roślina', 'rośliny', 'roślin')}` : '')
     : '';
+  el.showN.textContent = `(${items.length})`;
+  el.info.hidden = items.length === 0;
   renderEmpty(items.length);
   renderFacets();
   renderChips();
@@ -224,9 +244,10 @@ function renderEmpty(n) {
     html = `<p class="c-empty__t">Brak wyników.</p>`
       + `<p>${state.q ? `Nie znaleziono pozycji dla „${esc(state.q)}”${state.dzial !== '6' ? ` w dziale „${esc(DZIALY[state.dzial])}”` : ''}${activeFilterCount() ? ' przy wybranych filtrach' : ''}.` : 'Żadna pozycja nie spełnia wybranych filtrów.'} Sprawdź pisownię, użyj krótszej nazwy (np. samego rodzaju) albo usuń filtry.</p><p class="c-empty__acts">`
       + (elsewhere ? `<button type="button" class="p-btn" data-act="all">Pokaż wyniki ze wszystkich działów (${elsewhere})</button>` : '')
+      + (state.dzial !== '6' ? `<button type="button" class="p-btn p-btn--line" data-act="dept">Pokaż cały dział</button>` : '')
       + (state.q ? `<button type="button" class="p-btn p-btn--line" data-act="clear-q">Wyczyść wyszukiwanie</button>` : '')
       + (activeFilterCount() ? `<button type="button" class="p-btn p-btn--line" data-act="reset">Wyczyść filtry</button>` : '')
-      + `</p>`;
+      + `</p><p class="c-empty__contact">Kontakt: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:+48572011275">+48 572 011 275</a> · <a href="oferta.html?dzial=6" data-act="full">Formularz zamówienia - Wszystkie produkty</a></p>`;
   }
   el.empty.innerHTML = html;
 }
@@ -307,8 +328,9 @@ function renderList(source) {
   el.listEmpty.hidden = t.lines > 0;
   el.listFoot.classList.toggle('is-empty', !t.lines);
   el.listMeta.textContent = t.lines ? `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.` : '';
-  el.dockCount.textContent = `${t.pieces} szt.`;
+  el.dockCount.textContent = `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.`;
   el.dockTotal.textContent = sum;
+  el.barListN.textContent = `(${t.pieces} szt.)`;
   document.body.classList.toggle('has-list', t.lines > 0);
   renderSummary(ids, t);
 }
@@ -390,10 +412,11 @@ const mqList = matchMedia('(min-width: 1500px)');
 
 function openSheet(sheet, panel, home, focusSel) {
   if (sheet.open) return;
+  sheet._y = scrollY;
   sheet.append(panel);
   sheet.showModal();
   document.documentElement.classList.add('is-locked');
-  (focusSel ? panel.querySelector(focusSel) : null)?.focus();
+  (focusSel ? panel.querySelector(focusSel) : null)?.focus({ preventScroll: true });
 }
 function closeSheet(sheet, panel, home) {
   if (sheet.open) sheet.close();
@@ -403,7 +426,11 @@ function wireSheet(sheet, panel, home) {
     home.append(panel);
     document.documentElement.classList.remove('is-locked');
     const opener = sheet._opener;
-    if (opener && document.contains(opener)) opener.focus();
+    if (sheet._goto) { sheet._goto = false; return; }
+    if (sheet._y != null) scrollTo({ top: sheet._y, behavior: 'instant' });
+    if (opener && document.contains(opener) && opener.offsetParent !== null) opener.focus({ preventScroll: true });
+    else if (sheet._after) sheet._after();
+    sheet._after = null;
   });
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
 }
@@ -415,14 +442,27 @@ document.addEventListener('click', e => {
   if (of) { el.sheetFilters._opener = of; openSheet(el.sheetFilters, el.filtersPanel, el.filtersHome, 'input'); return; }
   const ol = e.target.closest('[data-open-list]');
   if (ol) {
-    if (mqList.matches) { el.listPanel.querySelector('.c-panel__t').focus(); el.listHome.scrollIntoView({ block: 'nearest' }); return; }
+    e.preventDefault();
+    if (mqList.matches) { el.listPanel.querySelector('.c-panel__t').focus({ preventScroll: true }); return; }
     el.sheetList._opener = ol; openSheet(el.sheetList, el.listPanel, el.listHome, '.c-panel__t'); return;
+  }
+  if (e.target.closest('[data-show-results]')) {
+    el.sheetFilters._opener = null;
+    el.sheetFilters._after = () => { scrollToResults(); el.table.querySelector('.c-in')?.focus({ preventScroll: true }); };
+    el.sheetFilters.close(); return;
   }
   if (e.target.closest('[data-close-filters]')) { el.sheetFilters.close(); return; }
   if (e.target.closest('[data-close-list]')) { el.sheetList.close(); return; }
   const go = e.target.closest('[data-goto-form]');
-  if (go && el.sheetList.open) { el.sheetList._opener = null; el.sheetList.close(); }
+  if (go && el.sheetList.open) { el.sheetList._goto = true; el.sheetList.close(); }
 });
+
+// Widok wyników: pasek z wyszukiwarką, liczba wyników i pierwsza pozycja z ceną na ekranie
+function scrollToResults() {
+  const top = $('#produkty').getBoundingClientRect().top + scrollY;
+  const head = getComputedStyle($('.p-head')).position === 'sticky' ? $('.p-head').offsetHeight : 0;
+  scrollTo({ top: Math.max(0, top - head), behavior: 'instant' });
+}
 el.listPanel.querySelector('.c-panel__t').tabIndex = -1;
 mqFilters.addEventListener('change', () => { if (mqFilters.matches && el.sheetFilters.open) el.sheetFilters.close(); });
 mqList.addEventListener('change', () => { if (mqList.matches && el.sheetList.open) el.sheetList.close(); });
@@ -485,6 +525,8 @@ el.empty.addEventListener('click', e => {
   if (act === 'clear-q') { state.q = ''; render(); writeURL(); el.q.focus(); }
   if (act === 'reset') { resetFilters(); render(); writeURL(); }
   if (act === 'show-all') { state.only = false; render(); writeURL(); }
+  if (act === 'dept') { state.q = ''; resetFilters(); render(); writeURL(true); el.q.focus({ preventScroll: true }); }
+  if (act === 'full') { state.dzial = '6'; state.q = ''; resetFilters(); render(); writeURL(true); }
 });
 
 // Działy bez przeładowania strony
@@ -497,6 +539,11 @@ $('.c-depts').addEventListener('click', e => {
   render(); writeURL(true);
   const top = $('#produkty').getBoundingClientRect().top;
   if (top < 0) $('#produkty').scrollIntoView({ block: 'start' });
+});
+el.deptPick.addEventListener('change', () => {
+  clearTimeout(qT); state.q = el.q.value;
+  state.dzial = el.deptPick.value; state.only = false;
+  render(); writeURL(true);
 });
 addEventListener('popstate', () => { readURL(); render(); });
 
@@ -569,12 +616,15 @@ fetch('data/rosliny.json')
   .then(data => {
     plants = prepare(data);
     byId = new Map(plants.map(p => [p.id, p]));
+    fillDeptCounts();
     render();
     renderList();
     $('.c-results').removeAttribute('aria-busy');
-    const cur = $('.c-dept[aria-current]'), ul = $('.c-depts ul');
-    if (cur && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.parentElement.offsetLeft - 20;
+    const u = new URLSearchParams(location.search);
     if (location.hash === '#zamowienie') $('#zamowienie').scrollIntoView();
+    else if ((u.get('s') || '').trim() || u.has('dzial')) {
+      if (matchMedia('(max-width: 1023px)').matches && scrollY < 10) requestAnimationFrame(scrollToResults);
+    }
   })
   .catch(() => {
     $('.c-results').removeAttribute('aria-busy');

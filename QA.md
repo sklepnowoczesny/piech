@@ -37,6 +37,21 @@ Poprawione: hero na 768 (zdjęcie wypełniało ekran) i 1920 (przyciski poza pie
   SEO 63 wynika wyłącznie z audytu `is-crawlable` (celowy `noindex,nofollow`).
   Poprawione w tej rundzie: fonty (podzbiór, Newsreader 132 → 50 kB; mobile perf 82 → 93), CLS oferty 0,081 → 0 (rezerwacja miejsca do czasu wczytania JSON), kontrast licznika „946 pozycji”.
 
+## Runda 4 — poprawki katalogu (17.12.2026)
+
+Serwer HTTP pod ścieżką `/piech/`, Playwright (Chromium), rozmiary 360×800, 390×844, 1440×900, 1920×1080. Wyniki identyczne we wszystkich rozmiarach, 0 błędów w konsoli, brak przewijania w bok.
+
+- „Acer” i „klon”: 97 pozycji, 50 roślin przy każdym z 6 sortowań (przed poprawką cena rosnąco 96, malejąco 95). „klon campestre”: 3.
+- C24–C38: 49 pozycji; + 200–300 cm: 25 (15 roślin) przy cenie rosnąco i malejąco; ceny 160,00 → … i 370,00 → … Przejście do iglaków: przyciski „Pokaż wyniki ze wszystkich działów (25)”, „Pokaż cały dział”, kontakt i link do pełnego cennika; instrukcja wpisywania ilości ukryta.
+- 2 × C45 + 1 × Nanum C15: 2 pozycje, 3 szt., 760,00 PLN w panelu, pasku, podsumowaniu i formularzu, także po odświeżeniu. Po usunięciu Nanum 2 szt. i 600,00 PLN. 125 szt. → 37 500,00 PLN po odświeżeniu. Po usunięciu ostatniej pozycji dolny pasek znika.
+- Skrót „Moja lista” przy sortowaniu: jest przyciskiem, liczy sztuki ze wspólnego stanu, widoczny tylko przy pustej liście od 641 do 1499 px; od 1500 px stały panel, poniżej dolny pasek od pierwszej sztuki.
+- Otwarcie listy w połowie katalogu: bez zmiany adresu i bez przewijania tła; zamknięcie przyciskiem i Escape wraca do tej samej pozycji (scrollY bez zmian) z fokusem na wywołującym przycisku. „Przejdź do formularza” jako jedyne przewija do #zamowienie.
+- „Wróć do wyników” i „Zamknij” w filtrach: biały tekst na #1e3328. Przyciski w liście: usuń 44×44, +/− 44×45.
+- Telefon: wejście `oferta.html?s=Acer` ze strony głównej pokazuje pasek, liczbę wyników i pierwszą pozycję z ceną i ilością (390: 277–430 px, 360: 299–452 px). Wybór działu jako jedna lista z liczbami (puste działy: 0), pasek w dwóch rzędach (wyszukiwanie; „Sortuj” + „Filtry”). Filtry: jeden przewijany obszar, „Pokaż wyniki (49)”, po zatwierdzeniu pierwszy wynik na ekranie, wybór zachowany.
+- 1440×900: tabela od 482 px (wcześniej 593), 6 pełnych wierszy wariantów na pierwszym ekranie (wcześniej 4). 1920×1080: 9 wierszy, prawa lista widoczna.
+
+Nie zmieniono położenia wyszukiwarki na stronie głównej: na pierwszym ekranie jest przycisk „Przejdź do oferty”, a wyszukiwarka zostaje w sekcji działów zgodnie z wcześniejszą decyzją o pierwszym ekranie.
+
 ## Ograniczenia
 
 - Testy na lokalnym serwerze bez kompresji; na hostingu z gzip/brotli wyniki mogą być lepsze.
