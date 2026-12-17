@@ -203,15 +203,94 @@ function groupHTML(g) {
   }).join('') + '</tbody>';
 }
 
+// Nagłówki rodzajów (Abies, Acer…) i alfabet: tylko przy sortowaniu po nazwie
+const byGenus = () => (state.sort === 'nazwa' || state.sort === 'nazwa-desc') && !state.only;
+const genusOf = name => name.split(' ')[0];
+const letterOf = gen => normalize(gen).charAt(0).toUpperCase();
+const rows = { shown: 0, gen: null, letters: new Set() };
+function rowsHTML(groups) {
+  if (!byGenus()) return groups.map(groupHTML).join('');
+  let html = '';
+  for (const g of groups) {
+    const gen = genusOf(g.name);
+    if (gen !== rows.gen) {
+      rows.gen = gen;
+      const L = letterOf(gen);
+      const id = rows.letters.has(L) ? '' : ` id="az-${L}"`;
+      rows.letters.add(L);
+      html += `<tbody class="c-gen"${id}><tr><th colspan="6" scope="colgroup" tabindex="-1"><span class="c-gen__t">${/^[A-Z][a-z]+$/.test(gen) ? `<i>${esc(gen)}</i>` : esc(gen)}</span></th></tr></tbody>`;
+    }
+    html += groupHTML(g);
+  }
+  return html;
+}
+function renderAZ() {
+  const box = $('[data-az]');
+  if (!box) return;
+  const letters = byGenus() ? [...new Set(lastGroups.map(g => letterOf(genusOf(g.name))))] : [];
+  const show = letters.length >= 3;
+  box.hidden = !show;
+  document.body.classList.toggle('has-az', show);
+  $('ul', box).innerHTML = show ? letters.map(L => `<li><button type="button" data-az-l="${L}" aria-label="Rodzaje na literę ${L}">${L}</button></li>`).join('') : '';
+}
+function jumpTo(L) {
+  const idx = lastGroups.findIndex(g => letterOf(genusOf(g.name)) === L);
+  if (idx < 0) return;
+  if (idx >= rows.shown) loadMore(false, idx + CHUNK);
+  const head = $(`#az-${L}`);
+  if (!head) return;
+  holdMore = Date.now() + 800;
+  const barH = $('[data-bar]').offsetHeight;
+  const theadH = getComputedStyle(el.table.tHead).display === 'none' ? 0 : el.table.tHead.offsetHeight;
+  // pomiar od pierwszej grupy pod nagłówkiem (nagłówek bywa przyklejony albo bez własnego pudełka)
+  const genH = head.querySelector('th').offsetHeight;
+  const top = head.nextElementSibling.getBoundingClientRect().top + scrollY - barH - theadH - genH;
+  scrollTo({ top, behavior: 'instant' });
+  head.querySelector('th').focus({ preventScroll: true });
+}
+$('[data-az]')?.addEventListener('click', e => { const b = e.target.closest('[data-az-l]'); if (b) jumpTo(b.dataset.azL); });
+
+// Szybkie skróty nad wynikami: te same filtry co w panelu, jednym kliknięciem
+const QUICK = [
+  { id: 'nowe', label: 'Nowości', skip: 'nowe', test: p => p.isNew, on: () => state.nowe, flip: () => { state.nowe = !state.nowe; } },
+  { id: 'sk', label: 'Okazy w skrzyniach', skip: 'poj', test: p => p.pojCls === 'sk', set: 'poj' },
+  { id: 'pa', label: 'Na pniu', skip: 'forma', test: p => p.forma.has('pa'), set: 'forma' },
+  { id: 'bo', label: 'Bonsai', skip: 'forma', test: p => p.forma.has('bo'), set: 'forma' },
+  { id: 'wp', label: 'Wielopienne', skip: 'forma', test: p => p.forma.has('wp'), set: 'forma' },
+];
+const qOn = d => (d.on ? d.on() : state[d.set].has(d.id));
+function renderQuick() {
+  const box = $('[data-quick]');
+  if (!box) return;
+  const html = state.only ? '' : QUICK.map(d => {
+    const n = plants.filter(p => passes(p, d.skip) && d.test(p)).length;
+    const on = qOn(d);
+    if (!n && !on) return '';
+    return `<button type="button" class="c-qk" data-qk="${d.id}" aria-pressed="${on}">${esc(d.label)}<span class="c-qk__n p-num">${n}</span></button>`;
+  }).join('');
+  box.innerHTML = html;
+  box.hidden = !html;
+}
+$('[data-quick]')?.addEventListener('click', e => {
+  const b = e.target.closest('[data-qk]');
+  if (!b) return;
+  const d = QUICK.find(x => x.id === b.dataset.qk);
+  if (d.flip) d.flip(); else if (state[d.set].has(d.id)) state[d.set].delete(d.id); else state[d.set].add(d.id);
+  render(); writeURL(); setAcc();
+  $(`[data-qk="${d.id}"]`)?.focus();
+});
+
 function render({ keepLimit = false } = {}) {
   if (!keepLimit) limit = CHUNK;
   const items = plants.filter(p => passes(p));
   lastGroups = sortGroups(items);
   const shownGroups = lastGroups.slice(0, limit);
 
-  // Wiersze
+  // Wiersze (przy sortowaniu po nazwie z nagłówkami rodzajów)
   $$('tbody', el.table).forEach(t => t.remove());
-  el.table.insertAdjacentHTML('beforeend', shownGroups.map(groupHTML).join(''));
+  rows.gen = null; rows.letters = new Set();
+  el.table.insertAdjacentHTML('beforeend', rowsHTML(shownGroups));
+  rows.shown = shownGroups.length;
   const shownItems = shownGroups.reduce((s, g) => s + g.items.length, 0);
   el.next.hidden = shownGroups.length >= lastGroups.length;
   if (!el.next.hidden) el.next.textContent = `Pokaż więcej (${items.length - shownItems} ${plural(items.length - shownItems, 'pozycja', 'pozycje', 'pozycji')})`;
@@ -226,6 +305,8 @@ function render({ keepLimit = false } = {}) {
   el.showN.textContent = `(${items.length})`;
   el.info.hidden = items.length === 0;
   renderEmpty(items.length);
+  renderQuick();
+  renderAZ();
   renderFacets();
   renderChips();
   syncControls();
@@ -344,6 +425,9 @@ function renderList(source) {
   else if (orderStep === 3) fillReview();
   document.body.classList.toggle('has-list', t.lines > 0);
   renderSummary(ids, t);
+  renderPoj();
+  if (yard?.open) renderYard();
+  if (t.lines) loadQR();
 }
 
 function renderSummary(ids, t) {
@@ -392,6 +476,7 @@ store.subscribe(e => {
     el.announce.textContent = `Moja lista: ${t.pieces} szt., ${money(t.grosze)} PLN`;
   }, 700);
   if (!e.cleared && !e.prev && e.qty && !importing) toast(byId.get(e.id));
+  if (!e.cleared && e.qty > (e.prev || 0) && !importing) bump();
 });
 
 // Krótkie potwierdzenie dodania nowej pozycji (czytniki ekranu dostają komunikat z data-announce)
@@ -625,16 +710,17 @@ addEventListener('popstate', () => { readURL(); render(); });
 
 // Pokaż więcej + automatyczne doładowanie przy przewijaniu
 el.next.addEventListener('click', () => loadMore(true));
-function loadMore(fromButton) {
-  const before = $$('tbody', el.table).length;
-  limit += CHUNK;
+function loadMore(fromButton, upTo) {
+  const before = rows.shown;
+  limit = Math.max(limit + CHUNK, upTo || 0);
   const add = lastGroups.slice(before, limit);
-  el.table.insertAdjacentHTML('beforeend', add.map(groupHTML).join(''));
-  const shown = $$('tbody', el.table).length;
+  el.table.insertAdjacentHTML('beforeend', rowsHTML(add));
+  rows.shown = before + add.length;
+  const shown = rows.shown;
   el.next.hidden = shown >= lastGroups.length;
   const left = lastGroups.slice(shown).reduce((s, g) => s + g.items.length, 0);
   if (!el.next.hidden) el.next.textContent = `Pokaż więcej (${left} ${plural(left, 'pozycja', 'pozycje', 'pozycji')})`;
-  if (fromButton) $$('tbody', el.table)[before]?.querySelector('.c-in')?.focus({ preventScroll: true });
+  if (fromButton) $$('tbody.c-g', el.table)[before]?.querySelector('.c-in')?.focus({ preventScroll: true });
 }
 // Przy formularzu dolny pasek listy jest zbędny
 new IntersectionObserver(([e]) => document.body.classList.toggle('at-order', e.isIntersecting), { rootMargin: '0px 0px -40% 0px' }).observe($('#zamowienie'));
@@ -671,7 +757,19 @@ function shareURL() {
   const items = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => `${id}:${q}`).join(',');
   return new URL(`oferta.html?lista=${items}#zamowienie`, location.href).href;
 }
-$$('[data-share]').forEach(b => b.addEventListener('click', () => copyText(shareURL(), 'Skopiowano link do listy. Osoba, która go otworzy, zobaczy te same pozycje i ilości.', `Nie udało się skopiować. Link: ${shareURL()}`)));
+// Telefon: systemowe „Udostępnij” (SMS, WhatsApp, Messenger, e-mail); komputer: kopiowanie linku
+const canShare = typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches;
+if (canShare) $$('[data-share]').forEach(b => { $('span', b).textContent = 'Wyślij listę'; b.title = 'Wyślij link do tej listy'; });
+$$('[data-share]').forEach(b => b.addEventListener('click', async () => {
+  if (canShare) {
+    const t = store.totals(byId);
+    try {
+      await navigator.share({ title: 'Moja lista – Piech', text: `Moja lista: ${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')}, ${t.pieces} szt., ${money(t.grosze)} PLN netto`, url: shareURL() });
+      return;
+    } catch (err) { if (err?.name === 'AbortError') return; }
+  }
+  copyText(shareURL(), 'Skopiowano link do listy. Osoba, która go otworzy, zobaczy te same pozycje i ilości.', `Nie udało się skopiować. Link: ${shareURL()}`);
+}));
 
 // CSV dla arkusza (Excel, LibreOffice): średnik, przecinek dziesiętny, UTF-8 z BOM
 $$('[data-csv]').forEach(b => b.addEventListener('click', () => {
@@ -730,6 +828,93 @@ function handleShared() {
   document.body.classList.add('has-shared');
   new MutationObserver(() => document.body.classList.toggle('has-shared', !bar.hidden)).observe(bar, { attributes: true, attributeFilter: ['hidden'] });
 }
+// ---------- Pojemniki na liście: ile sztuk w jakim pojemniku (planowanie transportu) ----------
+function pojSummary() {
+  const m = new Map();
+  for (const [id, q] of store.entries()) {
+    const p = byId.get(id);
+    if (!p) continue;
+    const k = p.pojemnik.trim();
+    const cur = m.get(k) || { k, q: 0, l: p.litres };
+    cur.q += q;
+    m.set(k, cur);
+  }
+  return [...m.values()].sort((a, b) => a.l - b.l || a.k.localeCompare(b.k, 'pl'));
+}
+const pojText = () => pojSummary().map(x => `${x.q} × ${x.k}`).join(', ');
+function renderPoj() {
+  const txt = pojText();
+  $$('[data-poj-sum]').forEach(box => {
+    box.hidden = !txt;
+    $('[data-poj-sum-v]', box).textContent = txt;
+  });
+}
+
+// ---------- Licznik listy: krótkie „podbicie” po dodaniu sztuk ----------
+function bump() {
+  $$('.c-dock__sum, .c-total strong, [data-bar-list-n]').forEach(n => {
+    n.classList.remove('is-bump'); void n.offsetWidth; n.classList.add('is-bump');
+  });
+}
+
+// ---------- Kod QR na wydruku: link otwierający tę samą listę ----------
+let qrLib = null;
+const loadQR = () => (loadQR.p ||= import('../../vendor/qrcode/qrcode.mjs').then(m => { qrLib = m.default; }).catch(() => {}));
+function qrSVG(text) {
+  if (!qrLib) return '';
+  try {
+    const qr = qrLib(0, 'M');
+    qr.addData(text);
+    qr.make();
+    return qr.createSvgTag({ cellSize: 2, margin: 8, scalable: true });
+  } catch { return ''; }
+}
+
+// ---------- Tryb „Na placu”: duże litery, odhaczanie zebranych pozycji ----------
+const yard = $('#plac');
+const YKEY = 'piech.plac.20261217';
+const yardGet = () => { try { return new Set(JSON.parse(sessionStorage.getItem(YKEY) || '[]')); } catch { return new Set(); } };
+const yardSet = s => { try { sessionStorage.setItem(YKEY, JSON.stringify([...s])); } catch { /* brak pamięci karty */ } };
+function renderYard() {
+  if (!yard) return;
+  const done = yardGet();
+  const items = store.entries().filter(([id]) => byId.has(id));
+  const list = $('[data-yard-list]', yard);
+  list.innerHTML = items.map(([id, q]) => {
+    const p = byId.get(id), on = done.has(id);
+    return `<li class="c-yard__item${on ? ' is-done' : ''}"><label><input type="checkbox" data-yard-id="${id}"${on ? ' checked' : ''}>`
+      + `<span class="c-yard__q p-num">${q} szt.</span><span class="c-yard__name">${nameHTML(p.nazwa)}</span>`
+      + `<span class="c-yard__meta"><span>${esc(p.pojemnik)}</span>${p.wysokosc ? `<span>${esc(p.wysokosc)}</span>` : ''}</span></label></li>`;
+  }).join('') || '<li class="c-yard__empty">Lista jest pusta.</li>';
+  const n = items.filter(([id]) => done.has(id)).length;
+  $('[data-yard-prog]', yard).textContent = items.length ? `Zebrano ${n} z ${items.length}` : '';
+  $('[data-yard-pieces]', yard).textContent = items.length ? `${pojText()}` : '';
+}
+if (yard) {
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-yard]');
+    if (!b) return;
+    if (el.sheetList.open) el.sheetList.close();
+    yard._opener = b;
+    renderYard();
+    yard.showModal();
+    $('.c-yard__t', yard).focus();
+  });
+  $('[data-yard-close]', yard).addEventListener('click', () => yard.close());
+  yard.addEventListener('close', () => { if (yard._opener?.isConnected && yard._opener.offsetParent) yard._opener.focus(); });
+  yard.addEventListener('change', e => {
+    const c = e.target.closest('[data-yard-id]');
+    if (!c) return;
+    const s = yardGet();
+    if (c.checked) s.add(c.dataset.yardId); else s.delete(c.dataset.yardId);
+    yardSet(s);
+    c.closest('.c-yard__item').classList.toggle('is-done', c.checked);
+    const items = store.entries().filter(([id]) => byId.has(id));
+    $('[data-yard-prog]', yard).textContent = `Zebrano ${items.filter(([id]) => s.has(id)).length} z ${items.length}`;
+  });
+  $('[data-yard-reset]', yard).addEventListener('click', () => { yardSet(new Set()); renderYard(); });
+}
+
 // Wydruk / PDF: osobny dokument z pełnymi danymi pozycji, budowany tuż przed drukiem
 function buildPrint() {
   let doc = $('[data-print-doc]');
@@ -753,13 +938,16 @@ function buildPrint() {
     + rows.map(([id, q], i) => { const p = byId.get(id); return `<tr><td>${i + 1}.</td><td class="c-print__name">${nameHTML(p.nazwa)}</td><td>${esc(p.pojemnik)}</td><td>${esc(p.wysokosc)}</td><td class="c-num">${money(p.netto_gr)}</td><td class="c-num">${q}</td><td class="c-num">${money(q * p.netto_gr)}</td></tr>`; }).join('')
     + `</tbody><tfoot><tr><td colspan="5">Wartość zamówienia:</td><td class="c-num">${t.pieces}</td><td class="c-num">${money(t.grosze)} PLN</td></tr></tfoot></table>`
     + `<p class="c-print__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>`
+    + (rows.length ? `<p class="c-print__poj"><b>Pojemniki:</b> ${esc(pojText())}</p>` : '')
+    + ((qr => qr ? `<figure class="c-print__qr">${qr}<figcaption>Zeskanuj telefonem, aby otworzyć tę listę na stronie.</figcaption></figure>` : '')(rows.length ? qrSVG(shareURL()) : ''))
     + `<section class="c-print__form"><h2>Dane do zamówienia</h2><div class="c-print__fields">${fields}</div></section>`
     + `<section class="c-print__terms"><h2>Warunki współpracy</h2>${$$('#wspolpraca .h-terms__col p').map(p => `<p>${esc(p.textContent)}</p>`).join('')}</section>`
     + `<p class="c-print__foot">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>`;
 }
 addEventListener('beforeprint', buildPrint);
-$$('[data-print]').forEach(b => b.addEventListener('click', () => {
+$$('[data-print]').forEach(b => b.addEventListener('click', async () => {
   if (el.sheetList.open) el.sheetList.close();
+  await loadQR();
   buildPrint();
   setTimeout(() => print(), 50);
 }));
@@ -863,8 +1051,24 @@ el.orderForm.addEventListener('submit', e => {
   const msg = $('[data-sendmsg]');
   msg.hidden = false;
   msg.innerHTML = `<p><strong>Podgląd projektu · Wysyłka zamówień jest wyłączona.</strong></p><p>To zamówienie nie zostało wysłane. W tej wersji możesz je wydrukować lub zapisać jako PDF i przesłać na <a href="mailto:piech@piech.pl">piech@piech.pl</a>.</p><p><button type="button" class="p-btn p-btn--line" data-print>Drukuj / zapisz PDF</button></p>`;
-  $('[data-print]', msg).addEventListener('click', () => { buildPrint(); setTimeout(() => print(), 50); });
+  $('[data-print]', msg).addEventListener('click', async () => { await loadQR(); buildPrint(); setTimeout(() => print(), 50); });
 });
+
+// „Do góry” przy długich wynikach (nad paskiem listy, schowany przy formularzu)
+const up = $('[data-up]');
+if (up) {
+  let ticking = false;
+  const sync = () => {
+    ticking = false;
+    const show = scrollY > innerHeight * 2 && !document.body.classList.contains('at-order');
+    if (up.hidden === show) up.hidden = !show;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sync); } }, { passive: true });
+  up.addEventListener('click', e => { e.preventDefault(); scrollToResults(); el.q.focus({ preventScroll: true }); });
+}
+// Wysokość nagłówka tabeli: nagłówki rodzajów przyklejają się tuż pod nim
+const setTheadH = () => document.documentElement.style.setProperty('--c-thead-h', `${el.table.tHead.offsetHeight}px`);
+addEventListener('resize', setTheadH);
 
 // ---------- Start --------------------------------------------------------------
 readURL();
@@ -879,6 +1083,7 @@ fetch('data/rosliny.json')
     sugIndex = buildIndex(plants, ALIASES);
     fillDeptCounts();
     render();
+    setTheadH();
     renderList();
     goStep(1, false);
     handleShared();

@@ -250,7 +250,7 @@ dialog .c-only-dialog { display: inline-flex !important; }
 /* Węższe ekrany: wartość wiersza widoczna na liście, kolumna ukryta */
 @media (min-width: 761px) and (max-width: 1100px), (min-width: 1500px) {
   .c-col-val { width: 0; }
-  .c-table th:last-child, .c-val { display: none; }
+  .c-table thead th:last-child, .c-val { display: none; }
   .c-col-name { width: 24%; }
 }
 
@@ -366,7 +366,7 @@ dialog .c-only-dialog { display: inline-flex !important; }
 .c-dock__btn:focus-visible { outline: 3px solid var(--p-leaf); outline-offset: -5px; }
 body.p-catalog.has-list:not(.at-order) .c-dock { display: block; }
 body.p-catalog.has-list { padding-bottom: 66px; }
-@media (min-width: 1500px) { body.p-catalog.has-list .c-dock { display: none; } body.p-catalog.has-list { padding-bottom: 0; } }
+@media (min-width: 1500px) { body.p-catalog.has-list:not(.at-order) .c-dock { display: none; } body.p-catalog.has-list { padding-bottom: 0; } }
 
 /* Arkusze (dialog) */
 .c-sheet {
@@ -586,7 +586,7 @@ html.is-locked { overflow: hidden; }
 .c-toast__l { font-size: .8125rem; color: var(--p-on-dark-2); }
 .c-toast__n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.p-catalog.has-list:not(.at-order) .c-toast { bottom: calc(66px + 1rem + env(safe-area-inset-bottom)); }
-@media (min-width: 1500px) { body.p-catalog.has-list .c-toast { bottom: 1.5rem; } }
+@media (min-width: 1500px) { body.p-catalog.has-list:not(.at-order) .c-toast { bottom: 1.5rem; } }
 @media (prefers-reduced-motion: reduce) { .c-toast { transition: none; transform: translate(-50%, 0); } }
 
 /* --- Lista otwarta z linku ---------------------------------------------- */
@@ -604,3 +604,150 @@ body.has-shared .c-dock { display: none !important; }
 body.has-shared { padding-bottom: 140px; }
 .c-shared .p-btn:not(.p-btn--line) { background: var(--p-leaf); color: #182812; border-color: var(--p-leaf); }
 .c-shared .p-btn:not(.p-btn--line):hover { background: #9bb733; }
+
+/* --- Szybkie skróty nad wynikami ---------------------------------------- */
+.c-quick { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .55rem; }
+.c-qk {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: 0 .8rem;
+  background: var(--p-white); color: var(--p-ink); border: 1.5px solid var(--p-line-strong);
+  font-size: .9063rem; font-weight: 550;
+}
+.c-qk__n { font-size: .8125rem; font-weight: 500; color: var(--p-ink-2); }
+.c-qk:hover { border-color: var(--p-forest); }
+.c-qk[aria-pressed="true"] { background: var(--p-forest); border-color: var(--p-forest); color: var(--p-white); }
+.c-qk[aria-pressed="true"] .c-qk__n { color: var(--p-on-dark-2); }
+.c-qk[aria-pressed="true"]::before { content: ""; width: 7px; height: 7px; background: var(--p-leaf); }
+@media (pointer: coarse), (max-width: 760px) {
+  .c-quick { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--p-gutter) * -1); padding-inline: var(--p-gutter); }
+  .c-quick::-webkit-scrollbar { display: none; }
+  .c-qk { min-height: 44px; flex: none; }
+}
+
+/* --- Nagłówki rodzajów (przyklejone) i alfabet --------------------------- */
+.c-gen th {
+  position: sticky; top: calc(var(--c-bar-h) + var(--c-thead-h, 37px)); z-index: 4;
+  padding: 0; text-align: left; background: var(--p-paper);
+  font-family: var(--p-serif); font-weight: 500; font-size: 1.3125rem; line-height: 1.1; color: var(--p-forest);
+}
+/* tło na elemencie wewnętrznym: przyklejone komórki tabeli zasłaniają się wtedy w całości */
+.c-gen__t { display: block; padding: .7rem .6rem .45rem; background: var(--p-paper); border-bottom: 1px solid var(--p-line-strong); }
+.c-gen th:focus { outline: none; }
+.c-gen th:focus-visible { outline: 3px solid var(--p-focus); outline-offset: -3px; }
+.c-gen + .c-g { border-top: 0; }
+@media (max-width: 760px) {
+  .c-table .c-gen { display: contents; }
+  .c-gen tr { display: block; position: sticky; top: var(--c-bar-h); z-index: 4; background: var(--p-paper); }
+  .c-gen th { display: block; position: static; }
+  .c-gen__t { padding: .75rem 0 .4rem; border-bottom: 1.5px solid var(--p-forest); }
+  .c-gen + .c-g { border-top: 0; }
+}
+
+.c-az ul { list-style: none; margin: 0; padding: 0; }
+.c-az button {
+  display: grid; place-items: center; width: 100%; padding: 0; background: none; border: 0;
+  font-weight: 650; font-size: .8125rem; color: var(--p-forest); font-variant-numeric: tabular-nums;
+}
+.c-az button:hover { background: var(--p-forest); color: var(--p-white); }
+.c-az button:focus-visible { outline-offset: -3px; }
+@media (min-width: 1024px) {
+  .c-results { position: relative; }
+  body.has-az .c-results { padding-right: 40px; }
+  .c-az { position: absolute; top: 0; right: 0; bottom: 0; width: 30px; }
+  .c-az ul {
+    position: sticky; top: calc(var(--c-bar-h) + 10px); max-height: calc(100vh - var(--c-bar-h) - 24px); overflow-y: auto; scrollbar-width: none;
+    border-left: 1px solid var(--p-line-strong);
+  }
+  .c-az button { height: 26px; }
+}
+@media (max-width: 1023px) {
+  .c-az { margin: 0 calc(var(--p-gutter) * -1) .5rem; }
+  .c-az ul { display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: var(--p-gutter); border-block: 1px solid var(--p-line); }
+  .c-az ul::-webkit-scrollbar { display: none; }
+  .c-az li { flex: none; }
+  .c-az button { width: 44px; height: 44px; font-size: .9375rem; }
+}
+
+/* --- Pojemniki na liście (planowanie transportu) ------------------------- */
+.c-pojsum { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .65rem; font-size: .875rem; line-height: 1.4; color: var(--p-ink); }
+.c-pojsum svg { flex: none; width: 18px; height: 18px; margin-top: .05rem; color: var(--p-moss); }
+.c-pojsum__l { font-weight: 650; }
+.c-order .c-pojsum { justify-content: flex-end; margin-top: .25rem; }
+@media (max-width: 760px) { .c-order .c-pojsum { justify-content: flex-start; } }
+
+/* --- „Na placu”: przycisk i widok pełnoekranowy -------------------------- */
+.c-yardbtn { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; color: var(--p-forest); font-weight: 600; }
+.c-yardbtn svg { width: 18px; height: 18px; }
+.c-yardbtn:hover { color: var(--p-moss); }
+.c-order__head .c-yardbtn { margin-left: 0; }
+.c-yard {
+  margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  background: #fff; color: #111;
+}
+.c-yard::backdrop { background: rgb(20 30 24 / .6); }
+.c-yard__in { max-width: 860px; height: 100%; margin: 0 auto; overflow: auto; padding: 1rem var(--p-gutter) calc(2rem + env(safe-area-inset-bottom)); }
+.c-yard__head { position: sticky; top: -1rem; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: -1rem calc(var(--p-gutter) * -1) 0; padding: 1rem var(--p-gutter) .75rem; background: #fff; border-bottom: 3px solid #111; }
+.c-yard__t { margin: 0; font-family: var(--p-serif); font-size: 2rem; font-weight: 600; line-height: 1; }
+.c-yard__t:focus { outline: none; }
+.c-yard__prog { margin: 1rem 0 .25rem; font-size: 1.375rem; font-weight: 700; }
+.c-yard__hint { margin: 0 0 .5rem; font-size: 1rem; color: #333; }
+.c-yard__poj { margin: 0 0 1rem; font-size: 1rem; }
+.c-yard__list { list-style: none; margin: 0; padding: 0; }
+.c-yard__item { border-bottom: 2px solid #111; }
+.c-yard__item label {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "box name q" "box meta q";
+  gap: .2rem 1rem; align-items: center; padding: 1rem 0; cursor: pointer;
+}
+.c-yard__item input { grid-area: box; width: 36px; height: 36px; margin: 0; accent-color: #1e3328; }
+.c-yard__name { grid-area: name; font-size: 1.5rem; line-height: 1.2; font-weight: 600; }
+.c-yard__name .c-latin { font-style: italic; }
+.c-yard__meta { grid-area: meta; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: 1.25rem; font-weight: 500; }
+.c-yard__q { grid-area: q; font-size: 1.75rem; font-weight: 800; white-space: nowrap; }
+.c-yard__item.is-done { background: #eef1e6; }
+.c-yard__item.is-done .c-yard__name, .c-yard__item.is-done .c-yard__meta, .c-yard__item.is-done .c-yard__q { text-decoration: line-through; text-decoration-thickness: 2px; color: #555; }
+.c-yard__empty { padding: 1.5rem 0; font-size: 1.25rem; }
+.c-yard__foot { margin: 1rem 0 0; }
+.c-yard .c-textbtn { font-size: 1rem; color: #111; }
+@media (max-width: 480px) {
+  .c-yard__item label { grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "box name" "box meta" "box q"; }
+  .c-yard__q { font-size: 1.5rem; }
+  .c-yard__name { font-size: 1.3125rem; }
+  .c-yard__meta { font-size: 1.125rem; }
+}
+
+/* --- Do góry -------------------------------------------------------------- */
+.c-up {
+  position: fixed; right: var(--p-gutter); bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 34;
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 48px; padding: 0 1rem;
+  background: var(--p-white); color: var(--p-forest); border: 1.5px solid var(--p-forest);
+  font-weight: 650; font-size: .9375rem; text-decoration: none;
+}
+.c-up[hidden] { display: none; }
+.c-up svg { width: 18px; height: 18px; }
+.c-up:hover { background: var(--p-forest); color: var(--p-white); }
+body.p-catalog.has-list:not(.at-order) .c-up { bottom: calc(66px + 1rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1500px) { body.p-catalog.has-list:not(.at-order) .c-up { bottom: 1.5rem; } }
+@media (max-width: 480px) { .c-up { padding: 0 .9rem; } .c-up span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+body.has-shared .c-up { display: none; }
+
+/* --- Wyraźna reakcja na kliknięcie ---------------------------------------- */
+.c-step:active:not(:disabled) { background: var(--p-forest-3); color: var(--p-white); }
+.c-step:active:not(:disabled) svg { transform: scale(.82); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-bump { animation: c-bump .32s var(--p-ease); }
+  .c-total strong, [data-bar-list-n] { display: inline-block; }
+}
+@keyframes c-bump { 40% { transform: scale(1.14); } }
+
+/* Wydruk: pojemniki i kod QR */
+@media print {
+  .c-print__poj { margin: 0 0 5mm; font-size: 9pt; }
+  .c-print__qr { display: flex; align-items: center; gap: 4mm; margin: 0 0 6mm; break-inside: avoid; }
+  .c-print__qr svg { width: 30mm; height: 30mm; flex: none; }
+  .c-print__qr figcaption { font-size: 8.5pt; color: #333; max-width: 60mm; }
+}
+.c-yard .p-close { background: var(--p-forest); color: var(--p-white); }
+.c-yard .p-close:hover { background: var(--p-forest-3); }
+.c-yard .p-close:focus-visible { outline: 3px solid var(--p-focus); outline-offset: 3px; }
+.c-list__bar { flex-wrap: wrap; row-gap: 0; column-gap: .75rem; }
+.c-list__meta { white-space: nowrap; margin-right: auto; }
+.c-list__bar .c-yardbtn { margin-left: 0; }

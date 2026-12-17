@@ -28,3 +28,6 @@ Nowe, wynikające z projektu:
 21. „Teraz otwarte / zamknięte” liczone w przeglądarce z godzin na stronie (czas polski), bez świąt i dni wolnych. Do akceptacji albo podania listy dni wolnych.
 22. Link do listy (`oferta.html?lista=…`) zawiera tylko identyfikatory pozycji i ilości. Po zmianie cennika (nowe id) stare linki pokażą tylko pozycje, które nadal istnieją.
 23. Kod QR przy mapie prowadzi do tego samego celu, co przycisk „Prowadź do zjazdu w Google Maps”. Po zmianie celu trzeba wygenerować nowy plik `media/qr-trasa.svg`.
+24. Podgląd linku (Open Graph): `og:image` i `og:url` muszą być adresami bezwzględnymi, więc wpisano adres wersji pokazowej (`https://sklepnowoczesny.github.io/piech/`). Przed publikacją na docelowej domenie zmienić je w `index.html` i `oferta.html`. Zdjęcie: `media/og-piech.jpg` (szkółka z lotu ptaka).
+25. Nowe etykiety interfejsu do akceptacji: skróty „Okazy w skrzyniach”, „Na pniu”, „Wielopienne”; tryb „Na placu”; „Wyślij listę”; „Pojemniki:”; pasek sekcji „Oferta, Warunki, O nas, Historia, Galeria, Kontakt”.
+26. Kod QR na wydruku listy prowadzi do tej samej strony z zapisaną listą. Generator kodu QR (qrcode-generator, licencja MIT) jest w `vendor/qrcode/` i ładuje się dopiero przy wydruku lub po dodaniu pozycji.

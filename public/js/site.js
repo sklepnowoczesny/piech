@@ -155,3 +155,82 @@ if (quick) {
   if (hero) new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting && e.boundingClientRect.top < 0; sync(); }).observe(hero);
   if (foot) new IntersectionObserver(([e]) => { atFoot = e.isIntersecting; sync(); }).observe(foot);
 }
+
+// Pasek sekcji na głównej: podświetla sekcję, którą właśnie czytasz
+const secnav = $('[data-secnav]');
+if (secnav) {
+  const links = $$('a', secnav);
+  const secs = links.map(a => $(a.hash)).filter(Boolean);
+  const mark = id => links.forEach(a => {
+    const on = a.hash === '#' + id;
+    if (on) {
+      a.setAttribute('aria-current', 'true');
+      const ul = a.closest('ul');
+      if (ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: a.offsetLeft - 24, behavior: 'instant' });
+    } else a.removeAttribute('aria-current');
+  });
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target.id, e.isIntersecting));
+    const cur = secs.find(s => seen.get(s.id));
+    if (cur) mark(cur.id);
+    else if (secs[0].getBoundingClientRect().top > innerHeight * .4) mark('');
+  }, { rootMargin: '-35% 0px -60% 0px' });
+  secs.forEach(s => io.observe(s));
+}
+
+// Warunki współpracy: na komputerze kafle (zawsze otwarte), na telefonie akordeon
+const terms = $$('[data-terms] > details');
+if (terms.length) {
+  const wide = matchMedia('(min-width: 900px)');
+  const set = () => terms.forEach((d, i) => {
+    const s = $('summary', d);
+    if (wide.matches) { d.open = true; s.tabIndex = -1; }
+    else { s.removeAttribute('tabindex'); d.open = i === 0; }
+  });
+  terms.forEach(d => $('summary', d).addEventListener('click', e => { if (wide.matches) e.preventDefault(); }));
+  wide.addEventListener('change', set);
+  set();
+}
+
+// Historia: pasek lat nad osią przenosi do karty wybranego roku
+const yearnav = $('[data-yearnav]');
+if (yearnav && years) {
+  const links = $$('a', yearnav);
+  const cards = links.map(a => $(a.hash));
+  const horiz = () => getComputedStyle(years).overflowX === 'auto';
+  const mark = i => links.forEach((a, j) => { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  yearnav.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    const card = $(a.hash), i = links.indexOf(a);
+    if (horiz()) {
+      years.scrollTo({ left: card.offsetLeft - years.offsetLeft - parseFloat(getComputedStyle(years).paddingLeft) });
+      const top = years.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight * .6) years.scrollIntoView({ block: 'center' });
+    } else card.scrollIntoView({ block: 'start' });
+    mark(i);
+    lock = Date.now() + 900;
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
+  });
+  // bieżący rok: na pasku poziomym pierwsza widoczna karta, na osi pionowej karta w środku ekranu
+  let lock = 0;
+  const syncH = () => {
+    if (!horiz() || Date.now() < lock) return;
+    const left = years.scrollLeft, pad = parseFloat(getComputedStyle(years).paddingLeft);
+    let best = 0;
+    cards.forEach((c, i) => { if (c.offsetLeft - years.offsetLeft - pad - 24 <= left) best = i; });
+    if (left >= years.scrollWidth - years.clientWidth - 2) best = Math.max(best, cards.length - 1);
+    mark(best);
+  };
+  years.addEventListener('scroll', syncH, { passive: true });
+  const io = new IntersectionObserver(es => {
+    if (horiz()) return;
+    const vis = es.filter(e => e.isIntersecting);
+    if (vis.length) mark(cards.indexOf(vis[0].target));
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  cards.forEach(c => io.observe(c));
+  syncH();
+}

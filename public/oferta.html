@@ -7,6 +7,17 @@
 <title>Oferta – Piech</title>
 <meta name="description" content="Formularz zamówienia - Wszystkie produkty. Drzewa i krzewy liściaste, Drzewa i krzewy iglaste, Byliny. Ceny podane w ofercie są cenami hurtowymi netto.">
 <meta name="theme-color" content="#1e3328">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Szkółka Piech">
+<meta property="og:title" content="Oferta – Szkółka Piech">
+<meta property="og:description" content="Formularz zamówienia - Wszystkie produkty. Ceny podane w ofercie są cenami hurtowymi netto.">
+<meta property="og:url" content="https://sklepnowoczesny.github.io/piech/oferta.html">
+<meta property="og:image" content="https://sklepnowoczesny.github.io/piech/media/og-piech.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teren szkółki w Kurowie z lotu ptaka: kwatery roślin, tunele foliowe i hala">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="data/rosliny.json" as="fetch" type="application/json" crossorigin>
@@ -190,9 +201,11 @@
         <div class="c-results__head">
           <p class="c-info" data-info>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p>
           <p class="c-info c-info--price">Ceny podane w ofercie są cenami hurtowymi netto.</p>
+          <div class="c-quick" role="group" aria-label="Szybki wybór" data-quick hidden></div>
           <p id="count" class="c-count" role="status" aria-live="polite"></p>
           <ul class="c-chips" data-chips role="list" aria-label="Aktywne filtry"></ul>
         </div>
+        <nav class="c-az" aria-label="Skok do rodzajów według litery" data-az hidden><ul role="list"></ul></nav>
         <table class="c-table" data-table hidden>
           <caption class="p-sr" data-caption>Lista produktów</caption>
           <colgroup><col class="c-col-name"><col class="c-col-poj"><col class="c-col-wys"><col class="c-col-cena"><col class="c-col-qty"><col class="c-col-val"></colgroup>
@@ -210,7 +223,7 @@
             <h2 id="lista-t" class="c-panel__t">Moja lista</h2>
             <button type="button" class="p-close c-only-dialog" data-close-list><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Wróć do wyników</button>
           </div>
-          <div class="c-list__bar"><p class="c-list__meta p-num" data-list-meta></p><button type="button" class="c-textbtn" data-clear-list>Wyczyść listę</button></div>
+          <div class="c-list__bar"><p class="c-list__meta p-num" data-list-meta></p><button type="button" class="c-textbtn c-yardbtn" data-yard aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5.5l1.5 1.5 2.5-3M3.5 12.5l1.5 1.5 2.5-3"/><path d="M4 19h2"/></svg>Na placu</button><button type="button" class="c-textbtn" data-clear-list>Wyczyść listę</button></div>
           <ol class="c-list__items" data-list-items role="list"></ol>
           <div class="c-list__empty" data-list-empty>
             <p><strong>Lista jest pusta.</strong></p>
@@ -219,6 +232,7 @@
           <div class="c-list__foot" data-list-foot>
             <p class="c-total"><span>Wartość zamówienia:</span> <strong class="p-num"><span data-total>0,00</span> PLN</strong></p>
             <p class="c-total__note">Ceny podane w ofercie są cenami hurtowymi netto.</p>
+            <p class="c-pojsum" data-poj-sum hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9h12l-1.5 11h-9z"/><path d="M4 9h16M12 9V4M9 6l3-2 3 2"/></svg><span><span class="c-pojsum__l">Pojemniki:</span> <span data-poj-sum-v></span></span></p>
             <div class="c-list__actions">
               <a class="p-btn c-list__go" href="#zamowienie" data-goto-form><span>Przejdź do formularza</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <div class="c-tools" role="group" aria-label="Zapisz lub przekaż listę">
@@ -240,6 +254,7 @@
       <div class="c-order__head">
         <h2 id="zamowienie-t" class="p-h2" tabindex="-1">Formularz zamówienia</h2>
         <p class="c-order__meta p-num" data-order-meta></p>
+        <button type="button" class="c-textbtn c-yardbtn" data-yard aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11"/><path d="M3.5 5.5l1.5 1.5 2.5-3M3.5 12.5l1.5 1.5 2.5-3"/><path d="M4 19h2"/></svg>Tryb „Na placu”</button>
         <a class="c-order__back" href="#produkty" data-back-results><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Wróć do wyników</a>
       </div>
       <ol class="c-steps" aria-label="Kroki zamówienia">
@@ -252,6 +267,7 @@
         <h3 class="c-stepbox__t" tabindex="-1">Moja lista</h3>
         <div class="c-order__summary" data-order-summary>
           <div data-summary></div>
+          <p class="c-pojsum" data-poj-sum hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9h12l-1.5 11h-9z"/><path d="M4 9h16M12 9V4M9 6l3-2 3 2"/></svg><span><span class="c-pojsum__l">Pojemniki:</span> <span data-poj-sum-v></span></span></p>
           <p class="p-noship"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h15v12H3zM18 13h6l4 4v4h-10"/><circle cx="8" cy="23" r="2.5"/><circle cx="23" cy="23" r="2.5"/><path d="M4 4l24 24"/></svg><strong>NIE PROWADZIMY SPRZEDAŻY WYSYŁKOWEJ.</strong></p>
           <div class="c-order__actions" data-order-actions>
             <button type="button" class="p-btn c-next" data-go-step="2"><span>Dalej: dane do zamówienia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -356,6 +372,22 @@
 <dialog class="c-sheet c-sheet--list" id="sheet-list" aria-labelledby="lista-t"></dialog>
 <p class="p-sr" aria-live="polite" data-announce></p>
 <div class="c-toast" data-toast aria-hidden="true"></div>
+<a class="c-up" href="#produkty" data-up hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Do góry</span></a>
+
+<!-- Tryb „Na placu”: lista do zbierania roślin, duże litery -->
+<dialog class="c-yard" id="plac" aria-labelledby="plac-t">
+  <div class="c-yard__in">
+    <div class="c-yard__head">
+      <h2 id="plac-t" class="c-yard__t" tabindex="-1">Na placu</h2>
+      <button type="button" class="p-close" data-yard-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Zamknij</button>
+    </div>
+    <p class="c-yard__prog p-num" data-yard-prog role="status" aria-live="polite"></p>
+    <p class="c-yard__hint">Zaznaczaj pozycje już zebrane. Zaznaczenia zostają w tej karcie do jej zamknięcia.</p>
+    <p class="c-yard__poj p-num"><span class="c-pojsum__l">Pojemniki:</span> <span data-yard-pieces></span></p>
+    <ol class="c-yard__list" role="list" data-yard-list></ol>
+    <p class="c-yard__foot"><button type="button" class="c-textbtn" data-yard-reset>Odznacz wszystko</button></p>
+  </div>
+</dialog>
 
 <!-- Lista otwarta z linku -->
 <div class="c-shared" data-shared role="region" aria-labelledby="shared-t" hidden>

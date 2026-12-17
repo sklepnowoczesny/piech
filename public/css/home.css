@@ -258,7 +258,7 @@
 }
 
 /* --- 6. Historia --------------------------------------------------------- */
-.h-history { --h-inset: max(var(--p-gutter), calc((100vw - var(--p-max)) / 2 + var(--p-gutter))); padding-block: var(--p-section); overflow: hidden; }
+.h-history { --h-inset: max(var(--p-gutter), calc((100vw - var(--p-max)) / 2 + var(--p-gutter))); padding-block: var(--p-section); overflow: hidden; overflow: clip; }
 .h-history__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 .h-history__t { font-size: var(--p-step-3); font-weight: 600; line-height: .95; letter-spacing: -.04em; color: var(--p-white); }
 .h-history__nav { display: flex; gap: .5rem; }
@@ -454,3 +454,107 @@
 .h-shield span { display: grid; place-items: center; flex: 1; background: #c4432b; color: #fff; font: 700 12px/1 var(--p-sans); border: 2px solid #fff; }
 .leaflet-tooltip.h-tip--road { font-size: .8125rem; padding: .3rem .55rem; }
 .h-map.is-far .h-arrow, .h-map.is-far .h-car { display: none; }
+
+/* --- Pasek sekcji (przyklejony pod nagłówkiem) --------------------------- */
+html:has(.p-home) { --h-secnav-h: 48px; scroll-padding-top: calc(var(--p-header-h) + var(--h-secnav-h) + 12px); }
+.h-secnav {
+  position: sticky; top: var(--p-header-h); z-index: 39; height: var(--h-secnav-h);
+  background: var(--p-white); border-block: 1px solid var(--p-line);
+}
+.h-secnav ul { list-style: none; margin: 0; padding: 0; display: flex; height: 100%; overflow-x: auto; scrollbar-width: none; }
+.h-secnav ul::-webkit-scrollbar { display: none; }
+.h-secnav li { flex: none; }
+.h-secnav a {
+  position: relative; display: flex; align-items: center; height: 100%; padding: 0 1rem;
+  font-size: .9375rem; font-weight: 550; color: var(--p-ink-2); text-decoration: none; white-space: nowrap;
+}
+.h-secnav li:first-child a { padding-left: 0; }
+.h-secnav a:hover { color: var(--p-forest); }
+.h-secnav a[aria-current] { color: var(--p-forest); }
+.h-secnav a[aria-current]::after { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: -1px; height: 3px; background: var(--p-leaf); }
+.h-secnav li:first-child a[aria-current]::after { left: 0; }
+.h-secnav a:focus-visible { outline-offset: -3px; }
+@media (max-width: 1023px) {
+  .h-secnav .p-wrap { padding-inline: 0; }
+  .h-secnav ul { padding-inline: var(--p-gutter); }
+  .h-secnav a { padding: 0 .8rem; }
+  .h-secnav a[aria-current]::after { left: .8rem; right: .8rem; }
+}
+
+/* --- Warunki: kafle z ikonami (komputer), akordeon (telefon) ------------- */
+.h-terms__items { display: grid; gap: 0; border-top: 1.5px solid var(--p-ink); }
+.h-term { border-bottom: 1px solid var(--p-line-strong); }
+.h-term summary {
+  display: flex; align-items: center; gap: .9rem; min-height: 64px; padding: .5rem 0; cursor: pointer; list-style: none;
+}
+.h-term summary::-webkit-details-marker { display: none; }
+.h-term summary .p-h3 { margin: 0 !important; flex: 1; }
+.h-term__ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; background: var(--p-forest); color: var(--p-leaf); }
+.h-term__ico svg { width: 26px; height: 26px; }
+.h-term__chev { flex: none; width: 22px; height: 22px; color: var(--p-forest); transition: transform .2s var(--p-ease); }
+.h-term[open] .h-term__chev { transform: rotate(180deg); }
+.h-term .h-terms__col { padding: 0 0 1.25rem calc(44px + .9rem); }
+.h-term .h-terms__col p:last-child { margin-bottom: 0; }
+@media (max-width: 559px) { .h-term .h-terms__col { padding-left: 0; } }
+@media (min-width: 900px) {
+  .h-terms__t { grid-column: 1 / 4 !important; }
+  .h-terms__items { grid-column: 4 / 13; grid-template-columns: 1fr 1fr; gap: 1.25rem; border-top: 0; }
+  .h-term { border: 0; background: var(--p-white); padding: 1.5rem 1.75rem 1.75rem; border-top: 4px solid var(--p-forest); }
+  .h-term summary { cursor: default; min-height: 0; padding: 0 0 1rem; align-items: center; }
+  .h-term__chev { display: none; }
+  .h-term__ico { width: 52px; height: 52px; }
+  .h-term__ico svg { width: 30px; height: 30px; }
+  .h-term .h-terms__col { padding: 0; }
+  .h-term .h-terms__col p { max-width: none; }
+}
+
+/* --- Historia: pasek lat ------------------------------------------------- */
+.h-yearnav { margin-bottom: 1.75rem; }
+.h-yearnav ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; border-left: 1px solid var(--p-forest-3); }
+.h-yearnav a {
+  display: grid; place-items: center; min-width: 64px; min-height: 44px; padding: 0 .75rem;
+  border: 1px solid var(--p-forest-3); border-left: 0; margin-top: -1px;
+  color: var(--p-on-dark-2); text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.h-yearnav a:hover { background: var(--p-forest-2); color: var(--p-white); }
+.h-yearnav a[aria-current] { background: var(--p-leaf); color: var(--p-forest); border-color: var(--p-leaf); }
+.h-yearnav a:focus-visible { outline: 3px solid var(--p-leaf); outline-offset: 2px; }
+.h-year:focus { outline: none; }
+@media (max-width: 759px) {
+  .h-yearnav { position: sticky; top: calc(var(--p-header-h) + var(--h-secnav-h)); z-index: 3; margin: 0 0 1.5rem; padding: .5rem 0; background: var(--p-forest); }
+  .h-yearnav ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-left: 0; }
+  .h-yearnav ol::-webkit-scrollbar { display: none; }
+  .h-yearnav li { flex: none; }
+  .h-yearnav a { min-width: 60px; border: 1px solid var(--p-forest-3); margin: 0 -1px 0 0; }
+  .h-year { scroll-margin-top: calc(var(--p-header-h) + var(--h-secnav-h) + 72px); }
+}
+
+/* --- Galeria: mozaika czterech galerii ----------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .h-gal__img img { transition: transform .6s var(--p-ease); }
+  .h-gal a:hover .h-gal__img img, .h-gal a:focus-visible .h-gal__img img { transform: scale(1.04); }
+}
+@media (min-width: 760px) {
+  .h-gallery__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(230px, 22vw, 340px); gap: 1.25rem;
+    grid-template-areas: "a a a a a a a a d d d d" "b b b b b c c c d d d d";
+  }
+  .h-gal--wide { grid-area: a; }
+  .h-gal--b { grid-area: b; }
+  .h-gal--c { grid-area: c; }
+  .h-gal--season { grid-area: d; }
+  .h-gal__img, .h-gal--wide .h-gal__img { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
+  .h-gal__t { flex: none; }
+  .h-gal--season .h-gal__img img { object-position: 50% 30%; }
+  .h-gal--wide .h-gal__img img { object-position: 50% 100%; }
+}
+
+/* --- Motyw rzędów szkółki (cienkie linie jak kwatery z lotu ptaka) ------- */
+.p-rows {
+  height: 22px; margin-block: .25rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='22'%3E%3Cpath d='M0 3.5h12M5 11h12M0 18.5h12' stroke='%23a9b29b' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center;
+}
+
+/* --- Spokojne wczytywanie zdjęć: kolor tła zanim przyjdzie obraz ---------- */
+img[style*="--ph"] { background-color: color-mix(in srgb, var(--ph) 60%, var(--p-paper-2)); }

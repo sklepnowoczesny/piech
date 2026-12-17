@@ -100,3 +100,20 @@ Zmiany:
 - mapa: domyślnie „Dojazd”, „Okolica” na podkładzie z nazwami miejscowości, bez strzałek z daleka; etykieta węzła Kurów Wschód po prawej; mała tabliczka 874 i podpis zjazdu pod drogą.
 
 Testy: akceptacja przy 1440 i 390 (bez zmian w wynikach: 760,00 PLN, odświeżenie, usunięcie, pusty dział, brak wyników, brak błędów), kroki formularza, link do listy i CSV przy 1440 i 1280.
+
+## Runda 8 (17.12.2026)
+
+Zmiany:
+- główna: przyklejony pasek sekcji pod nagłówkiem (Oferta, Warunki, O nas, Historia, Galeria, Kontakt) z podświetleniem bieżącej sekcji; „Warunki współpracy” jako dwa kafle z ikonami na komputerze i akordeon na telefonie (tekst bez zmian); pasek lat nad osią historii; galeria w mozaice z delikatnym przybliżeniem po najechaniu; motyw rzędów szkółki między aktualnościami a „O nas”; kolor tła zdjęć przed wczytaniem;
+- oferta: skróty nad wynikami (Nowości, Okazy w skrzyniach, Na pniu, Bonsai, Wielopienne) na tych samych filtrach co panel; przyklejone nagłówki rodzajów i alfabet (z boku na komputerze, pasek liter na telefonie); „Do góry” nad paskiem listy; podsumowanie pojemników na liście, w kroku 1 i na wydruku; „Wyślij listę” przez systemowe „Udostępnij” na urządzeniach dotykowych (na komputerze kopiowanie linku jak wcześniej); kod QR z linkiem do listy na wydruku; tryb „Na placu” z dużym tekstem i odhaczaniem (zapis w sessionStorage karty); podbicie licznika listy po dodaniu i widoczny stan wciśnięcia +/−;
+- podgląd linku (Open Graph i Twitter): zdjęcie szkółki z lotu ptaka 1200×630, adresy bezwzględne wersji pokazowej;
+- poprawka wcześniejszego błędu: przy szerokości od 1500 px dolny pasek listy był widoczny obok bocznej listy.
+
+Testy uruchomione lokalnie (Playwright, Chromium):
+- akceptacja (`acc.js`) przy 360×740, 390×844 i 1440×900: Acer z głównej (97 pozycji), 2 + 1 szt. → 760,00 PLN, odświeżenie, usunięcie Nanum → 600,00, 125 szt., pusty dział, brak wyników, brak przewijania w bok, brak błędów konsoli;
+- formularz (`r6.js`), podpowiedzi, link i CSV (`r7.js`), lista (`r8.js`): wyniki bez zmian;
+- nowe funkcje (`r9.js`) przy 390×844, 768×1024 i 1440×900: pasek sekcji przewija do sekcji z nagłówkiem pod paskiem i podświetla właściwą pozycję; warunki otwarte na komputerze i akordeon na telefonie; klik w rok 2018 pokazuje kartę 2018 i ją zaznacza; skróty zmieniają liczbę wyników (Okazy w skrzyniach 53, Bonsai 38) i adres (`?poj=sk`); alfabet przenosi do „Pachysandra” pod nagłówek tabeli, nagłówek rodzaju zostaje przyklejony; „Do góry” wraca do wyszukiwarki; pojemniki „1 × C15, 2 × C45”; „Na placu”: 1 z 2 zaznaczone zostaje po odświeżeniu; wydruk zawiera pojemniki i kod QR;
+- kod QR z wydruku odczytany biblioteką zxing-cpp: link do listy z dwoma pozycjami i ilościami;
+- axe-core 4 (WCAG 2.1 AA i dobre praktyki) przy 360, 768 i 1440 dla głównej, oferty z wynikami i pustego działu oraz przy 390 i 1440 dla pełnego katalogu z alfabetem i otwartego trybu „Na placu”: 0 naruszeń po poprawce kontrastu przycisku „Zamknij”.
+
+Nie testowano: systemowego „Udostępnij” na prawdziwym telefonie (w Chromium bez dotyku działa kopiowanie linku), podglądu linku w Messengerze, WhatsAppie i Facebooku (wymaga opublikowanej wersji), skanowania wydrukowanego QR telefonem, czytnika ekranu, Safari i Firefoxa.
