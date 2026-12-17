@@ -17,10 +17,14 @@ const menu = $('#menu');
 if (menu) {
   const opener = $('[data-menu-open]');
   opener?.addEventListener('click', () => { menu.showModal(); opener.setAttribute('aria-expanded', 'true'); });
-  menu.addEventListener('close', () => opener?.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('close', () => {
+    opener?.setAttribute('aria-expanded', 'false');
+    if (opener && !menu._nav && getComputedStyle(opener).display !== 'none') opener.focus();
+    menu._nav = false;
+  });
   $('[data-menu-close]', menu)?.addEventListener('click', () => menu.close());
-  $$('a', menu).forEach(a => a.addEventListener('click', () => menu.close()));
-  matchMedia('(min-width: 1081px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => { menu._nav = true; menu.close(); }));
+  matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 }
 
 // Film: odtwarzacz ładowany dopiero po kliknięciu (youtube-nocookie)
@@ -37,10 +41,11 @@ if (film) {
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.replaceChildren(iframe);
+    film._opener = link;
     film.showModal();
   }));
   $('[data-video-close]', film)?.addEventListener('click', () => film.close());
-  film.addEventListener('close', () => frame.replaceChildren());
+  film.addEventListener('close', () => { frame.replaceChildren(); film._opener?.focus(); });
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
 }
 
@@ -63,3 +68,19 @@ if (years && more) {
 } else if (years) {
   years.dataset.collapsed = 'false';
 }
+
+// Strona główna: liczba pozycji w działach wyliczana z cennika (bez wpisywania na sztywno)
+const counts = $('[data-dept-counts]');
+if (counts) {
+  const plural = n => { const d = n % 10, t = n % 100; return n === 1 ? 'pozycja' : d >= 2 && d <= 4 && !(t >= 12 && t <= 14) ? 'pozycje' : 'pozycji'; };
+  fetch('data/rosliny.json').then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(rows => {
+    const n = { 6: rows.length };
+    for (const r of rows) n[r.dzial] = (n[r.dzial] || 0) + 1;
+    $$('[data-count]', counts).forEach(el => { const v = n[el.dataset.count] || 0; el.textContent = `${v} ${plural(v)}`; });
+  }).catch(() => {});
+}
+
+// Wejście do oferty ze strony głównej: katalog ustawi widok na polu i wynikach
+const markFromHome = () => { try { sessionStorage.setItem('piech.fromHome', '1'); } catch { /* brak pamięci karty */ } };
+$('[data-home-search]')?.addEventListener('submit', markFromHome);
+$$('[data-from-home]').forEach(a => a.addEventListener('click', markFromHome));

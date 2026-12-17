@@ -1,5 +1,5 @@
 // Katalog roślin — wyszukiwanie, filtry, grupowanie wariantów, lista wybranych.
-import { DZIALY, POJ, WYS, FORMA, normalize, prepare, splitBotanical } from './data.js';
+import { DZIALY, POJ, WYS, FORMA, ALIASES, normalize, prepare, splitBotanical } from './data.js';
 import * as store from './store.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -83,12 +83,18 @@ function syncControls() {
 }
 
 // ---------- Filtrowanie ------------------------------------------------------
+// Słowa zapytania po normalizacji; całe słowo z ALIASES zamieniane na nazwę z cennika (klon → acer).
+let qCache = { q: null, w: [] };
+function qWords() {
+  if (qCache.q !== state.q) qCache = { q: state.q, w: normalize(state.q).split(/\s+/).filter(Boolean).map(w => ALIASES[w] || w) };
+  return qCache.w;
+}
+
 function passes(p, skip) {
   if (state.only) return store.getQty(p.id) > 0;
   if (state.dzial !== '6' && String(p.dzial) !== state.dzial) return false;
   if (state.q) {
-    const words = normalize(state.q).split(/\s+/).filter(Boolean);
-    if (!words.every(w => p.text.includes(w))) return false;
+    if (!qWords().every(w => p.text.includes(w))) return false;
   }
   if (skip !== 'poj' && state.poj.size && !state.poj.has(p.pojCls)) return false;
   if (skip !== 'wys' && state.wys.size) {
@@ -108,6 +114,26 @@ function passes(p, skip) {
 const activeFilterCount = () => state.poj.size + state.wys.size + state.forma.size + (state.cmin != null) + (state.cmax != null) + state.nowe;
 
 function sortGroups(items) {
+  const s = state.sort;
+  const coll = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
+  // Cena, pojemnik, wysokość: porządek wszystkich pasujących wariantów przed podziałem na partie.
+  // Kolejne warianty tej samej nazwy łączą się wizualnie; gdy grupa się rozdziela, nazwa się powtarza.
+  if (s !== 'nazwa' && s !== 'nazwa-desc') {
+    const H = p => p.sortH ?? 1e4;
+    const cmp = {
+      'cena': (a, b) => a.netto_gr - b.netto_gr || coll.compare(a.nazwa, b.nazwa) || a.i - b.i,
+      'cena-desc': (a, b) => b.netto_gr - a.netto_gr || coll.compare(a.nazwa, b.nazwa) || a.i - b.i,
+      'pojemnik': (a, b) => a.litres - b.litres || H(a) - H(b) || coll.compare(a.nazwa, b.nazwa) || a.i - b.i,
+      'wysokosc': (a, b) => H(a) - H(b) || coll.compare(a.nazwa, b.nazwa) || a.i - b.i,
+    }[s];
+    const out = [];
+    for (const p of [...items].sort(cmp)) {
+      const last = out[out.length - 1];
+      if (last && last.name === p.nazwa) last.items.push(p);
+      else out.push({ name: p.nazwa, key: p.nameKey, items: [p], flat: true });
+    }
+    return out;
+  }
   const groups = new Map();
   for (const p of items) {
     let g = groups.get(p.nazwa);
@@ -115,22 +141,12 @@ function sortGroups(items) {
     g.items.push(p);
   }
   const arr = [...groups.values()];
-  const coll = new Intl.Collator('pl', { sensitivity: 'base', numeric: true });
   const byName = (a, b) => coll.compare(a.name, b.name);
-  const s = state.sort;
-  const v = {
-    'nazwa': [(a, b) => a.i - b.i, byName],
-    'nazwa-desc': [(a, b) => a.i - b.i, (a, b) => byName(b, a)],
-    'cena': [(a, b) => a.netto_gr - b.netto_gr || a.i - b.i, (a, b) => a.items[0].netto_gr - b.items[0].netto_gr || byName(a, b)],
-    'cena-desc': [(a, b) => b.netto_gr - a.netto_gr || a.i - b.i, (a, b) => b.items[0].netto_gr - a.items[0].netto_gr || byName(a, b)],
-    'pojemnik': [(a, b) => a.litres - b.litres || (a.sortH ?? 1e4) - (b.sortH ?? 1e4) || a.i - b.i, (a, b) => a.items[0].litres - b.items[0].litres || byName(a, b)],
-    'wysokosc': [(a, b) => (a.sortH ?? 1e4) - (b.sortH ?? 1e4) || a.i - b.i, (a, b) => (a.items[0].sortH ?? 1e4) - (b.items[0].sortH ?? 1e4) || byName(a, b)],
-  }[s];
-  arr.forEach(g => g.items.sort(v[0]));
+  arr.forEach(g => g.items.sort((a, b) => a.i - b.i));
   // Przy wyszukiwaniu z domyślnym sortowaniem: najpierw nazwy zaczynające się od frazy, potem zawierające ją jako słowo.
-  const q = (s === 'nazwa' && state.q.trim()) ? normalize(state.q.trim()) : '';
+  const q = (s === 'nazwa' && state.q.trim()) ? qWords().join(' ') : '';
   const rank = g => !q ? 0 : g.key.startsWith(q) ? 0 : (' ' + g.key).includes(' ' + q) ? 1 : 2;
-  arr.sort((a, b) => rank(a) - rank(b) || v[1](a, b));
+  arr.sort((a, b) => rank(a) - rank(b) || (s === 'nazwa' ? byName(a, b) : byName(b, a)));
   return arr;
 }
 

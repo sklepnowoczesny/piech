@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>C: Indeks</title><link rel="stylesheet" href="../public/css/base.css"><style>
+.m-search{display:flex;height:60px;background:var(--p-white);border:1.5px solid var(--p-moss);max-width:560px}
+.m-search input{flex:1;min-width:0;border:0;background:none;padding:0 18px;font:400 18px/1 var(--p-sans);color:var(--p-ink)}
+.m-search button{width:60px;border:0;background:var(--p-forest);color:#fff;display:grid;place-items:center;cursor:pointer}
+.m-film{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;color:inherit;font-weight:600;text-decoration:none}
+.m-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 1.4rem;background:var(--p-forest);color:#fff;font-weight:600;text-decoration:none}
+.m-depts{list-style:none;margin:0;padding:0}
+.m-depts a{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.8rem 0;border-top:1px solid currentColor;color:inherit;text-decoration:none}
+.m-depts .n{font-variant-numeric:tabular-nums;opacity:.75;font-size:.95rem}
+
+.c{background:var(--p-forest);color:var(--p-on-dark)}
+.c__in{max-width:var(--p-max);margin:auto;padding:clamp(1.5rem,4vw,3.5rem) var(--p-gutter) clamp(2rem,4vw,3.5rem);display:grid;gap:2rem}
+.c__kind{margin:0;font-weight:600;color:var(--p-leaf)}
+.c h1{margin:.25rem 0 0;font:330 clamp(50px,6.2vw,104px)/.95 var(--p-serif);letter-spacing:-.03em}
+.c__facts{margin:1.1rem 0 1.75rem;max-width:36ch;color:var(--p-on-dark-2);font-size:clamp(17px,1.3vw,19px)}
+.c .m-search{border-color:var(--p-white)} .c .m-search button{background:var(--p-leaf);color:var(--p-forest)}
+.c__act{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:1.25rem}
+.c .m-btn{background:var(--p-on-dark);color:var(--p-forest)}
+.c__idx h2{margin:0 0 .5rem;font:600 15px/1.3 var(--p-sans);color:var(--p-on-dark-2)}
+.c .m-depts{font:400 clamp(22px,2.1vw,34px)/1.15 var(--p-serif)}
+.c .m-depts a{padding:.7rem 0;border-color:rgba(238,240,230,.22);align-items:center}
+.c .m-depts a:hover span:first-child{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em}
+.c .m-depts .n{font:500 15px/1 var(--p-sans);color:var(--p-on-dark-2)}
+.c .m-depts .all a{color:var(--p-leaf)}
+.c__photo{height:clamp(160px,18vw,260px);overflow:hidden}
+.c__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+@media(min-width:1024px){.c__in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(3rem,6vw,7rem);align-items:start}}
+</style></head><body>
+<header class="p-head"><div class="p-wrap">
+<a class="p-logo" href="#"><img src="../public/media/logo.png" width="106" height="143" alt="Piech"></a>
+<nav class="p-nav" aria-label="Menu główne"><ul><li><a href="#" aria-current="page">Strona główna</a></li><li><a href="#">O nas</a></li><li><a href="#">galeria</a></li><li><a href="#">kontakt</a></li></ul></nav>
+<div class="p-head__cta"><a class="p-btn" href="#">Oferta</a><button class="p-menu-btn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>Menu</button></div>
+</div></header><section class="c"><div class="c__in"><div><p class="c__kind">Sprzedaż detaliczna i hurtowa</p><h1>Szkółka Piech</h1>
+<p class="c__facts">30 ha upraw w Kurowie: 22 ha w gruncie, 6 ha w kontenerach i 1800 m² pod osłonami.</p>
+<form class="m-search " action="#"><label class="p-sr" for="q">Wyszukaj produkty</label><input id="q" type="search" placeholder="Wyszukaj produkty..."><button type="submit" aria-label="Wyszukaj produkty"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form><div class="c__act"><a class="m-btn" href="#">Przejdź do oferty</a><a class="m-film" href="#"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Film o szkółce</a></div></div>
+<div class="c__idx"><h2>Wybierz dział oferty</h2><ul class="m-depts "><li><a href="#"><span>Drzewa i krzewy liściaste</span><span class="n">463</span></a></li><li><a href="#"><span>Drzewa i krzewy iglaste</span><span class="n">202</span></a></li><li><a href="#"><span>Byliny</span><span class="n">281</span></a></li><li><a href="#"><span>Trawy ozdobne i byliny</span><span class="n">0</span></a></li><li><a href="#"><span>Krzewy liściaste z gołym korzeniem</span><span class="n">0</span></a></li><li class="all"><a href="#"><span>Wszystkie produkty</span><span class="n">946</span></a></li></ul></div></div>
+<div class="c__photo"><img src="../public/media/szkolka-800.jpg" alt=""></div></section></body></html>

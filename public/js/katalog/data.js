@@ -37,6 +37,10 @@ export const FORMA = [
   { id: 'ob', label: 'Z obwodem pnia (Ø)' },
 ];
 
+// Lokalne aliasy całych słów wyszukiwania (polska nazwa → rodzaj w cenniku).
+// Dane się nie zmieniają; pełnej bazy polskich synonimów brak.
+export const ALIASES = { klon: 'acer' };
+
 export const normalize = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[‘’'`]/g, '').trim();
 
 function pojKey(raw) {
