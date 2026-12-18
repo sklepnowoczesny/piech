@@ -133,3 +133,22 @@ Testy uruchomione lokalnie (Playwright, Chromium):
 - axe-core 4 jak w rundzie 8: 0 naruszeń.
 
 Nie testowano: jak w rundzie 8.
+
+## Runda 10 (18.12.2026)
+
+Zmiany:
+- jedno menu w nagłówku (Warunki, O nas, Historia, Galeria, Kontakt + Oferta) w otwarciu i po przewinięciu, to samo w ofercie (z adresami `index.html#…`) i w menu mobilnym;
+- usunięte „Archiwum aktualności” i motyw przerywanych kresek;
+- historia jako pionowa lista lat (rok obok tekstu na komputerze, nad tekstem na telefonie), cztery pierwsze lata widoczne, reszta po „Pokaż całą historię”; usunięte strzałki, pasek postępu i pasek lat;
+- stopka jako jeden niski pas (logo, adres, telefon i e-mail, ikony Facebook/Instagram, języki, nota): 164 px na komputerze; mniejszy wiersz „Adres email” w kontakcie;
+- hasło w otwarciu skaluje się do szerokości kolumny (jednostki kontenera), bez ucinania „hektarów”;
+- film: duży przycisk odtwarzania na zdjęciu w otwarciu; parametry odtwarzacza `rel=0`, `iv_load_policy=3`, `modestbranding=1`, `playsinline=1`; po zakończeniu własna plansza zamiast propozycji YouTube.
+
+Testy uruchomione lokalnie (Playwright, Chromium):
+- szerokość linii hasła przy 320, 360, 390, 600, 768, 900, 1023, 1024, 1100, 1200, 1279, 1280, 1366, 1440 i 1920 px: żadna linia nie wychodzi poza kolumnę (przed poprawką przy 1920 px „z 30 hektarów” wystawało o 25 px);
+- akceptacja (`acc.js`) przy 360, 390 i 1440: wyniki jak w rundzie 9 (97 wyników, 760,00, 600,00, 125 szt., pusty dział, brak wyników, brak przewijania w bok, 0 błędów);
+- `r10.js` przy 390, 768 i 1440: linki menu przewijają pod nagłówek i podświetlają sekcję; „Pokaż całą historię” pokazuje 11 lat i przenosi fokus na 2014; skok do litery; suma 760,00;
+- film: adres odtwarzacza z parametrami, plansza końcowa po zasymulowanym zdarzeniu zakończenia, „Obejrzyj ponownie” wczytuje odtwarzacz;
+- axe-core: 0 naruszeń (główna, oferta, pusty dział przy 360/768/1440; pełny katalog i „Na placu” przy 390/1440).
+
+Nie testowano: prawdziwego odtworzenia filmu do końca (zdarzenie zakończenia sprawdzone symulacją), Safari, Firefoxa, czytnika ekranu.

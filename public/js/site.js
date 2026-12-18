@@ -27,46 +27,80 @@ if (menu) {
   matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches && menu.open && !opener?.closest('.c-bar')) menu.close(); });
 }
 
-// Film: odtwarzacz ładowany dopiero po kliknięciu (youtube-nocookie)
+// Film: odtwarzacz ładowany dopiero po kliknięciu (youtube-nocookie), bez proponowanych filmów na końcu
 const film = $('#film');
 if (film) {
   const frame = $('[data-video-frame]', film);
-  $$('[data-video]').forEach(link => link.addEventListener('click', e => {
-    if (typeof film.showModal !== 'function') return; // starsze przeglądarki: zwykły link
-    e.preventDefault();
+  const YT = 'https://www.youtube-nocookie.com';
+  let vid = '', poll = 0;
+  const play = () => {
+    const q = new URLSearchParams({ autoplay: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, playsinline: 1, color: 'white', enablejsapi: 1, origin: location.origin });
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(link.dataset.video)}?autoplay=1&rel=0`;
+    iframe.src = `${YT}/embed/${encodeURIComponent(vid)}?${q}`;
     iframe.title = 'Film o szkółce';
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    // prośba o zdarzenia odtwarzacza (bez zewnętrznego skryptu API), powtarzana aż odtwarzacz odpowie
+    iframe.addEventListener('load', () => {
+      let n = 0;
+      clearInterval(poll);
+      poll = setInterval(() => {
+        if (++n > 40 || !iframe.isConnected) { clearInterval(poll); return; }
+        iframe.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), YT);
+      }, 250);
+    });
     frame.replaceChildren(iframe);
+  };
+  // po zakończeniu własna plansza zamiast proponowanych filmów YouTube
+  const ended = () => {
+    const end = document.createElement('div');
+    end.className = 'p-video__end';
+    end.innerHTML = '<button type="button" class="p-btn p-btn--leaf" data-video-again><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>Obejrzyj ponownie</button><a class="p-btn p-video__go" href="oferta.html">Przejdź do oferty</a>';
+    frame.replaceChildren(end);
+    const again = $('[data-video-again]', end);
+    again.addEventListener('click', play);
+    again.focus();
+  };
+  addEventListener('message', e => {
+    if (e.origin !== YT || !film.open) return;
+    let d;
+    try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    if (!d) return;
+    clearInterval(poll);
+    const state = d.event === 'onStateChange' ? d.info : d.event === 'infoDelivery' ? d.info?.playerState : undefined;
+    if (state === 0) ended();
+  });
+  $$('[data-video]').forEach(link => link.addEventListener('click', e => {
+    if (typeof film.showModal !== 'function') return; // starsze przeglądarki: zwykły link
+    e.preventDefault();
+    vid = link.dataset.video;
+    play();
     film._opener = link;
     film.showModal();
   }));
   $('[data-video-close]', film)?.addEventListener('click', () => film.close());
-  film.addEventListener('close', () => { frame.replaceChildren(); film._opener?.focus(); });
+  film.addEventListener('close', () => { clearInterval(poll); frame.replaceChildren(); film._opener?.focus(); });
   film.addEventListener('click', e => { if (e.target === film) film.close(); });
 }
 
-// Historia: poziomy pas lat ze strzałkami i paskiem postępu
-const years = $('[data-years]');
-if (years) {
-  const prev = $('[data-years-prev]'), next = $('[data-years-next]'), bar = $('[data-years-bar]');
-  const step = () => (years.querySelector('.h-year')?.getBoundingClientRect().width || 320);
-  const sync = () => {
-    const max = years.scrollWidth - years.clientWidth;
-    const p = max > 0 ? years.scrollLeft / max : 1;
-    const shown = years.clientWidth / years.scrollWidth;
-    bar?.parentElement.style.setProperty('--h-p', String(Math.min(1, shown + p * (1 - shown))));
-    if (prev) prev.disabled = years.scrollLeft <= 2;
-    if (next) next.disabled = years.scrollLeft >= max - 2;
+// Historia: pierwsze lata widoczne, reszta po rozwinięciu
+const years = $('[data-years]'), more = $('[data-years-more]');
+if (years && more) {
+  const label = $('span', more);
+  const set = open => {
+    years.classList.toggle('is-short', !open);
+    more.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? 'Zwiń historię' : 'Pokaż całą historię';
   };
-  prev?.addEventListener('click', () => years.scrollBy({ left: -step() }));
-  next?.addEventListener('click', () => years.scrollBy({ left: step() }));
-  years.addEventListener('scroll', sync, { passive: true });
-  addEventListener('resize', sync);
-  sync();
+  more.hidden = false;
+  set(false);
+  more.addEventListener('click', () => {
+    const open = more.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    if (open) { const li = years.children[4]; li.tabIndex = -1; li.focus({ preventScroll: true }); }
+    else if (years.getBoundingClientRect().top < 0) years.scrollIntoView({ block: 'start' });
+  });
 }
 
 // Strona główna: liczba pozycji w działach wyliczana z cennika (bez wpisywania na sztywno)
@@ -177,48 +211,6 @@ if (secnav) {
     else if (secs[0].getBoundingClientRect().top > innerHeight * .4) mark('');
   }, { rootMargin: '-35% 0px -60% 0px' });
   secs.forEach(s => io.observe(s));
-}
-
-// Historia: pasek lat nad osią przenosi do karty wybranego roku
-const yearnav = $('[data-yearnav]');
-if (yearnav && years) {
-  const links = $$('a', yearnav);
-  const cards = links.map(a => $(a.hash));
-  const horiz = () => getComputedStyle(years).overflowX === 'auto';
-  const mark = i => links.forEach((a, j) => { if (i === j) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  yearnav.addEventListener('click', e => {
-    const a = e.target.closest('a');
-    if (!a) return;
-    e.preventDefault();
-    const card = $(a.hash), i = links.indexOf(a);
-    if (horiz()) {
-      years.scrollTo({ left: card.offsetLeft - years.offsetLeft - parseFloat(getComputedStyle(years).paddingLeft) });
-      const top = years.getBoundingClientRect().top;
-      if (top < 0 || top > innerHeight * .6) years.scrollIntoView({ block: 'center' });
-    } else card.scrollIntoView({ block: 'start' });
-    mark(i);
-    lock = Date.now() + 900;
-    card.tabIndex = -1;
-    card.focus({ preventScroll: true });
-  });
-  // bieżący rok: na pasku poziomym pierwsza widoczna karta, na osi pionowej karta w środku ekranu
-  let lock = 0;
-  const syncH = () => {
-    if (!horiz() || Date.now() < lock) return;
-    const left = years.scrollLeft, pad = parseFloat(getComputedStyle(years).paddingLeft);
-    let best = 0;
-    cards.forEach((c, i) => { if (c.offsetLeft - years.offsetLeft - pad - 24 <= left) best = i; });
-    if (left >= years.scrollWidth - years.clientWidth - 2) best = Math.max(best, cards.length - 1);
-    mark(best);
-  };
-  years.addEventListener('scroll', syncH, { passive: true });
-  const io = new IntersectionObserver(es => {
-    if (horiz()) return;
-    const vis = es.filter(e => e.isIntersecting);
-    if (vis.length) mark(cards.indexOf(vis[0].target));
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  cards.forEach(c => io.observe(c));
-  syncH();
 }
 
 // Główna: po zejściu z otwarcia niższy nagłówek, a w nim linki do sekcji zamiast menu
