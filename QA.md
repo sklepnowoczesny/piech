@@ -152,3 +152,9 @@ Testy uruchomione lokalnie (Playwright, Chromium):
 - axe-core: 0 naruszeń (główna, oferta, pusty dział przy 360/768/1440; pełny katalog i „Na placu” przy 390/1440).
 
 Nie testowano: prawdziwego odtworzenia filmu do końca (zdarzenie zakończenia sprawdzone symulacją), Safari, Firefoxa, czytnika ekranu.
+
+## Runda 11 (18.12.2026)
+
+Zmiany: film otwiera się na cały ekran na pełnym ciemnym tle, w największym rozmiarze 16:9, jaki mieści ekran (na telefonie cała szerokość), z „Zamknij” w rogu; klik obok filmu lub Esc zamyka. Przycisk na zdjęciu bez półprzezroczystej ramki: zielony kwadrat z ikoną i pole „Film o szkółce” (na komputerze na środku zdjęcia, na telefonie w lewym górnym rogu).
+
+Testy (Playwright, Chromium): Pixel 7, 360×740 i 1440×900: odtwarzacz 412×232, 360×203 i 1376×774 px; tło nieprzezroczyste (sprawdzone pikselem zrzutu); plansza końcowa po zasymulowanym zakończeniu; Esc zamyka i wraca fokusem na przycisk. Odtwarzacz YouTube wczytuje się i odpowiada na zdarzenia (onReady), ale Chromium bez kodeków nie odtwarza obrazu, więc samego odtwarzania nie sprawdzono. `acc.js` przy 390 i 1440 oraz axe: bez zmian.

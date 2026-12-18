@@ -81,7 +81,7 @@ if (film) {
   }));
   $('[data-video-close]', film)?.addEventListener('click', () => film.close());
   film.addEventListener('close', () => { clearInterval(poll); frame.replaceChildren(); film._opener?.focus(); });
-  film.addEventListener('click', e => { if (e.target === film) film.close(); });
+  film.addEventListener('click', e => { if (e.target === film || e.target.classList.contains('p-video__stage')) film.close(); });
 }
 
 // Historia: pierwsze lata widoczne, reszta po rozwinięciu
