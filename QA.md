@@ -158,3 +158,9 @@ Nie testowano: prawdziwego odtworzenia filmu do końca (zdarzenie zakończenia s
 Zmiany: film otwiera się na cały ekran na pełnym ciemnym tle, w największym rozmiarze 16:9, jaki mieści ekran (na telefonie cała szerokość), z „Zamknij” w rogu; klik obok filmu lub Esc zamyka. Przycisk na zdjęciu bez półprzezroczystej ramki: zielony kwadrat z ikoną i pole „Film o szkółce” (na komputerze na środku zdjęcia, na telefonie w lewym górnym rogu).
 
 Testy (Playwright, Chromium): Pixel 7, 360×740 i 1440×900: odtwarzacz 412×232, 360×203 i 1376×774 px; tło nieprzezroczyste (sprawdzone pikselem zrzutu); plansza końcowa po zasymulowanym zakończeniu; Esc zamyka i wraca fokusem na przycisk. Odtwarzacz YouTube wczytuje się i odpowiada na zdarzenia (onReady), ale Chromium bez kodeków nie odtwarza obrazu, więc samego odtwarzania nie sprawdzono. `acc.js` przy 390 i 1440 oraz axe: bez zmian.
+
+## Runda 12 (18.12.2026)
+
+Zmiany: na telefonie bez górnego paska (e-mail, telefon, języki są w menu) i bez małego zdjęcia w otwarciu; godziny jako dwa okresy w ramkach, bieżący z oznaczeniem „teraz”, dzisiejszy wiersz wyróżniony; w otwarciu „Teraz otwarte, do …” tylko w godzinach otwarcia (link do kontaktu).
+
+Testy (Playwright, Chromium, strefa Europe/Warsaw, czwartek 18.12.2026 po południu): przy 390 i 1440 w otwarciu „Teraz otwarte, do 15:30”, wyróżniony wiersz „pon – pt. 7.30 – 15.30” w okresie „W pozostałych miesiącach”; brak przewijania w bok, 0 błędów; `acc.js` przy 390 i axe: bez zmian.

@@ -335,9 +335,14 @@
 .h-hours { color: var(--p-on-dark-2); }
 .h-hours strong { color: var(--p-white); font-weight: 600; }
 .h-hours__t { font-family: var(--p-serif); font-size: var(--p-step-2); color: var(--p-white); margin-bottom: .75rem; }
-.h-period { padding: .9rem 0; border-top: 1px solid var(--p-forest-3); }
+.h-period { margin-top: .5rem; padding: .8rem 1rem .85rem; border: 1px solid var(--p-forest-3); color: var(--p-on-dark-2); }
+.h-period.is-now { background: var(--p-forest-2); border-color: var(--p-forest-3); border-left: 3px solid var(--p-leaf); color: var(--p-on-dark); }
+.h-period__when { margin-bottom: .3rem !important; }
+.h-period__tag { display: inline-block; margin-left: .4rem; padding: .05rem .4rem; background: var(--p-leaf); color: var(--p-forest); font-size: .75rem; font-weight: 600; vertical-align: .1em; }
+.h-period__full span { display: inline-flex; align-items: center; gap: .45rem; }
+.h-period__full .is-today { color: var(--p-white); font-weight: 600; }
+.h-period__full .is-today::before { content: ""; width: 7px; height: 7px; background: var(--p-leaf); margin-left: -.85rem; }
 .h-period p { margin: 0; }
-.h-period__short { display: flex; flex-wrap: wrap; gap: 0 1rem; margin: .2rem 0 .35rem !important; color: var(--p-leaf); font-weight: 600; font-size: 1.0625rem; }
 .h-contact__export { border-top: 1px solid var(--p-forest-3); padding-top: 2rem; }
 .h-contact__mail { border-top: 1px solid var(--p-forest-3); padding-top: 1.25rem; }
 .h-contact__mail h3 { margin: 0; font-family: var(--p-sans); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
@@ -422,8 +427,6 @@
 .h-now small { flex-basis: 100%; font-weight: 400; font-size: .75rem; color: var(--p-on-dark-2); }
 .h-now__dot { width: 10px; height: 10px; background: #c9583c; }
 .h-now.is-open .h-now__dot { background: var(--p-leaf); }
-.h-period.is-now { position: relative; }
-.h-period.is-now::before { content: ""; position: absolute; left: -12px; top: .9rem; bottom: .9rem; width: 3px; background: var(--p-leaf); }
 
 /* Liczby w otwarciu: tekst nie wchodzi pod zdjęcie z lotu ptaka */
 @media (min-width: 1280px) {
@@ -474,3 +477,14 @@ html.p-compact .p-head__offer { min-height: 44px; }
 
 /* --- Spokojne wczytywanie zdjęć: kolor tła zanim przyjdzie obraz ---------- */
 img[style*="--ph"] { background-color: color-mix(in srgb, var(--ph) 60%, var(--p-paper-2)); }
+
+/* --- Otwarcie: dyskretna informacja, że szkółka jest teraz otwarta -------- */
+.h-split__open { display: inline-flex; align-items: center; gap: .5rem; min-height: 32px; margin-top: 1rem; color: var(--p-moss); font-weight: 600; font-size: .9375rem; text-decoration: none; }
+.h-split__open:hover { text-decoration: underline; text-underline-offset: .22em; }
+.h-split__open .h-now__dot { width: 8px; height: 8px; background: var(--p-leaf); }
+@media (prefers-reduced-motion: no-preference) { .h-split__open .h-now__dot { animation: h-pulse 2.4s ease-in-out infinite; } }
+@keyframes h-pulse { 50% { opacity: .35; } }
+@media (max-width: 1023px) {
+  .h-split__open { margin: 1rem var(--p-gutter) 0; }
+  .h-split__inset { display: none; }
+}

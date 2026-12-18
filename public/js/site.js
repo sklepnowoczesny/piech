@@ -177,6 +177,16 @@ if (now) {
     now.innerHTML = `<span class="h-now__dot" aria-hidden="true"></span>${txt}<small>Wg godzin podanych poniżej, bez świąt.</small>`;
     now.classList.toggle('is-open', open);
     now.hidden = false;
+    // bieżący okres i dzisiejszy wiersz godzin
+    $('.h-period__when', cur.el)?.insertAdjacentHTML('beforeend', ' <span class="h-period__tag">teraz</span>');
+    const row = dow === 0 ? null : $(`[data-day="${dow === 6 ? 'sat' : 'wk'}"]`, cur.el);
+    row?.classList.add('is-today');
+    // w otwarciu strony: dyskretna informacja tylko wtedy, gdy szkółka jest otwarta
+    const heroOpen = $('[data-open-hero]');
+    if (heroOpen && open) {
+      heroOpen.innerHTML = `<span class="h-now__dot" aria-hidden="true"></span>${txt}`;
+      heroOpen.hidden = false;
+    }
   }
 }
 

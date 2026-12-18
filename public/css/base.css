@@ -200,7 +200,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; letter-spacing: -.02em; text-wrap:
 .p-top__lang a, .p-top__lang span { display: grid; place-items: center; min-width: 40px; min-height: 40px; padding: 0 .4rem; text-transform: uppercase; font-weight: 600; letter-spacing: .02em; color: var(--p-on-dark); text-decoration: none; }
 .p-top__lang span { color: var(--p-forest); background: var(--p-leaf); }
 .p-top__lang a:hover { background: var(--p-forest-3); }
-@media (max-width: 640px) { .p-top__tel { display: none; } .p-top__in { gap: 1rem; } }
+@media (max-width: 759px) { .p-top { display: none; } }
 
 .p-head {
   position: sticky; top: 0; z-index: 40;
