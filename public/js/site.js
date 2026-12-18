@@ -84,23 +84,40 @@ if (film) {
   film.addEventListener('click', e => { if (e.target === film || e.target.classList.contains('p-video__stage')) film.close(); });
 }
 
-// Historia: pierwsze lata widoczne, reszta po rozwinięciu
-const years = $('[data-years]'), more = $('[data-years-more]');
-if (years && more) {
-  const label = $('span', more);
-  const set = open => {
-    years.classList.toggle('is-short', !open);
-    more.setAttribute('aria-expanded', String(open));
-    label.textContent = open ? 'Zwiń historię' : 'Pokaż całą historię';
-  };
-  more.hidden = false;
-  set(false);
-  more.addEventListener('click', () => {
-    const open = more.getAttribute('aria-expanded') !== 'true';
-    set(open);
-    if (open) { const li = years.children[4]; li.tabIndex = -1; li.focus({ preventScroll: true }); }
-    else if (years.getBoundingClientRect().top < 0) years.scrollIntoView({ block: 'start' });
+// Historia: lista lat obok wpisów, bieżący rok podświetlany przy przewijaniu
+const yearnav = $('[data-yearnav]');
+if (yearnav) {
+  const links = $$('a', yearnav);
+  const cards = links.map(a => $(a.hash));
+  let lock = 0, last = -1;
+  const mark = i => { if (i === last) return; last = i; links.forEach((a, j) => {
+    if (i === j) {
+      a.setAttribute('aria-current', 'true');
+      const ol = a.closest('ol');
+      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - ol.clientWidth / 2 + a.offsetWidth / 2, behavior: 'instant' });
+    } else a.removeAttribute('aria-current');
+  }); };
+  yearnav.addEventListener('click', e => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    const i = links.indexOf(a), card = cards[i];
+    lock = Date.now() + 900;
+    mark(i);
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: 'start' });
+    history.replaceState(null, '', a.hash);
   });
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.isIntersecting));
+    if (Date.now() < lock) return;
+    const i = cards.findIndex(c => seen.get(c));
+    if (i >= 0) mark(i);
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  cards.forEach(c => io.observe(c));
+  mark(0);
 }
 
 // Strona główna: liczba pozycji w działach wyliczana z cennika (bez wpisywania na sztywno)

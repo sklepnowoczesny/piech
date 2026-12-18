@@ -164,3 +164,9 @@ Testy (Playwright, Chromium): Pixel 7, 360×740 i 1440×900: odtwarzacz 412×232
 Zmiany: na telefonie bez górnego paska (e-mail, telefon, języki są w menu) i bez małego zdjęcia w otwarciu; godziny jako dwa okresy w ramkach, bieżący z oznaczeniem „teraz”, dzisiejszy wiersz wyróżniony; w otwarciu „Teraz otwarte, do …” tylko w godzinach otwarcia (link do kontaktu).
 
 Testy (Playwright, Chromium, strefa Europe/Warsaw, czwartek 18.12.2026 po południu): przy 390 i 1440 w otwarciu „Teraz otwarte, do 15:30”, wyróżniony wiersz „pon – pt. 7.30 – 15.30” w okresie „W pozostałych miesiącach”; brak przewijania w bok, 0 błędów; `acc.js` przy 390 i axe: bez zmian.
+
+## Runda 13 (18.12.2026)
+
+Zmiany: historia w wariancie A wybranym przez zamawiającego: na komputerze przyklejona kolumna z nagłówkiem i listą lat, wszystkie wpisy obok; na telefonie i tablecie poziomy pasek lat przyklejony pod nagłówkiem; bieżący rok podświetla się przy przewijaniu, klik przenosi do wpisu. Usunięte przypadkowo dodane w rundzie 11 zrzuty testowe `public/acc/` (9 plików PNG, trafiły też na Pages w wersji 3916285).
+
+Testy (Playwright, Chromium) przy 390, 768 i 1440: klik w 2018 zaznacza 2018 i przenosi fokus na wpis; wpis zaczyna się pod paskiem lat (telefon: pasek do 119 px, wpis od 137 px; komputer: wpis 82 px pod górą okna, nagłówek 59 px); przewinięcie strony zmienia zaznaczony rok; brak przewijania w bok, 0 błędów; `acc.js` przy 1440 i axe: bez zmian.
