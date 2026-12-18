@@ -200,3 +200,9 @@ Testy (Playwright, Chromium):
 
 Nie sprawdzono: Safari, Firefox, czytniki ekranu.
 
+## Runda 15 (18.12.2026)
+
+Zmiana na prośbę zamawiającego: w otwarciu wraca hasło, tym razem z tekstu firmy (UZGODNIENIA 32): „Moda na zieleń, która nie przemija”, oryginalne zdanie „Szkółka Piech to rodzinna firma, która od lat uczy miłości do zieleni.”, przycisk „Przejdź do oferty” i odnośnik „Oferta jesień 2026”. Na komputerze małe zdjęcie z lotu ptaka przy dolnej krawędzi; tekst ma ograniczoną szerokość, żeby nie wchodził pod zdjęcie.
+
+Testy (Playwright, Chromium) przy 1920, 1440, 1280, 1024, 768, 390 i 360: tekst otwarcia nie nachodzi na zdjęcie, brak przewijania w bok; `acc.js` przy 390: Acer 97 wyników, 760,00 PLN także po odświeżeniu, 0 błędów; axe na głównej (także z błędami formularza): 0 naruszeń.
+

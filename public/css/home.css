@@ -22,9 +22,15 @@
 .h-split__text { container-type: inline-size; padding: 1.5rem var(--p-gutter) 2rem; }
 .h-split__title {
   margin: 0; font-family: var(--p-serif); font-weight: 500; color: var(--p-forest);
-  font-size: min(clamp(48px, 14vw, 120px), 19cqi); line-height: .95; letter-spacing: -.03em;
+  font-size: min(clamp(40px, 11vw, 88px), 15cqi); line-height: 1; letter-spacing: -.03em; text-wrap: balance;
 }
-.h-split__line { display: block; }
+.h-split__lead { margin: 1.25rem 0 0; max-width: 30rem; font-family: var(--p-serif); font-size: 1.25rem; line-height: 1.45; color: var(--p-ink-2); }
+.h-split__season {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 44px;
+  font-family: var(--p-serif); font-weight: 500; font-size: 1.125rem; color: var(--p-forest);
+  text-decoration: underline; text-decoration-color: var(--p-leaf); text-decoration-thickness: 2px; text-underline-offset: .3em;
+}
+.h-split__season:hover { text-decoration-color: currentColor; }
 .h-split__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.5rem; }
 .h-split__cta { min-height: 54px; padding-inline: 1.75rem; font-size: 1.0625rem; }
 .h-split__play {
@@ -52,13 +58,14 @@
     min-height: clamp(560px, calc(100svh - var(--p-header-h) - 40px), 900px);
     padding-left: max(var(--p-gutter), calc((100vw - var(--p-max)) / 2 + var(--p-gutter)));
   }
-  .h-split__text { display: flex; flex-direction: column; justify-content: flex-end; padding: 3rem clamp(2rem, 4vw, 4.5rem) clamp(3rem, 9vh, 6rem) 0; }
-  .h-split__title { font-size: min(clamp(64px, 7vw, 132px), 24cqi); line-height: .9; }
+  .h-split__text { display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(2rem, 4vw, 4.5rem) 3rem 0; }
+  .h-split__title { font-size: min(clamp(52px, 5vw, 96px), 16cqi); line-height: .98; }
+  .h-split__lead { font-size: 1.375rem; }
   .h-split__actions { margin-top: 2.25rem; }
   .h-split__media { order: 0; }
   .h-split__main { position: absolute; inset: 0; height: auto; }
   .h-split__inset {
-    left: auto; right: calc(100% - clamp(80px, 7vw, 140px)); top: clamp(2rem, 7vh, 5rem); bottom: auto;
+    left: auto; right: calc(100% - clamp(80px, 7vw, 140px)); top: auto; bottom: clamp(2rem, 7vh, 5rem);
     width: clamp(220px, 19vw, 340px); border-width: 10px;
   }
   .h-split__inset figcaption { display: block; }
@@ -68,6 +75,8 @@
 }
 @media (min-width: 1280px) {
   .h-split__text { padding-right: calc(clamp(80px, 7vw, 140px) + 2.5rem); }
+  /* tekst kończy się przed zdjęciem z lotu ptaka, które wchodzi w kolumnę */
+  .h-split__lead, .h-split__actions { max-width: calc(100% - (clamp(220px, 19vw, 340px) - clamp(80px, 7vw, 140px) - 2.5rem) - 2rem); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .h-split__inset { right: auto; left: 1.5rem; width: 220px; border-width: 8px; }
