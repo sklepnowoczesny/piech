@@ -170,3 +170,33 @@ Testy (Playwright, Chromium, strefa Europe/Warsaw, czwartek 18.12.2026 po połud
 Zmiany: historia w wariancie A wybranym przez zamawiającego: na komputerze przyklejona kolumna z nagłówkiem i listą lat, wszystkie wpisy obok; na telefonie i tablecie poziomy pasek lat przyklejony pod nagłówkiem; bieżący rok podświetla się przy przewijaniu, klik przenosi do wpisu. Usunięte przypadkowo dodane w rundzie 11 zrzuty testowe `public/acc/` (9 plików PNG, trafiły też na Pages w wersji 3916285).
 
 Testy (Playwright, Chromium) przy 390, 768 i 1440: klik w 2018 zaznacza 2018 i przenosi fokus na wpis; wpis zaczyna się pod paskiem lat (telefon: pasek do 119 px, wpis od 137 px; komputer: wpis 82 px pod górą okna, nagłówek 59 px); przewinięcie strony zmienia zaznaczony rok; brak przewijania w bok, 0 błędów; `acc.js` przy 1440 i axe: bez zmian.
+
+## Runda 14 (18.12.2026)
+
+Przegląd: czterech niezależnych recenzentów (wygląd i ślady szablonu, wytyczne interfejsu, ścieżki klienta na telefonie i firmy na komputerze, teksty interfejsu). Wspólny wniosek: najbardziej „wygenerowane” było otwarcie z dopisanym hasłem i liczbami.
+
+Zmiany:
+- otwarcie: „Oferta jesień 2026”, „Przejdź do oferty”, film na zdjęciu; bez dopisanego hasła, zdania i liczb; na telefonie zdjęcie u góry, tytuł pod nim (bez napisu na zdjęciu i bez gradientu); wyszukiwarka mieści się na pierwszym ekranie przy 390 × 844;
+- bez animacji wejścia (otwarcie, menu mobilne, przejścia między stronami, przesuwające się strzałki, powiększanie zdjęć w galerii, pulsująca kropka);
+- przyciski bez strzałek (strzałka została tylko w przycisku wyszukiwania, jak „→” w oryginale, i w „Wstecz” / „Wróć do wyników”); „Oferta” w nagłówku jako jeden przycisk;
+- nagłówek z pełnym tłem (wcześniej półprzezroczysty, tekst prześwitywał przy przewijaniu na telefonie);
+- działy na głównej jako lista w dwóch kolumnach zamiast sześciu jednakowych kafli, „Formularz zamówienia - Wszystkie produkty” jako pasek pod listą; w Warunkach bez ikon w ramkach;
+- bez kropek „·” w tekstach interfejsu (przecinki, kropki, nawiasy);
+- typografia: najmniejszy tekst 14 px (wyjątki: znacznik NEW 12 px, liczniki w kwadratach i napisy na mapie), grubości 400/500/600/700, rozmiary bez wartości bliskich sobie, mniej `!important`, usunięte nieużywane reguły; nazwy łacińskie kursywą na obu stronach; języki małymi literami;
+- cele dotyku 44 px: filtry, pola wyboru, skróty nad wynikami, języki, linki w stopce, lista lat, pole w trybie zbierania;
+- ujednolicone nazwy: „mojej listy”, „Drukuj” / „Drukuj lub zapisz PDF”, „Wróć do wyników”, „Dane do zamówienia” i „Sprawdź zamówienie” zamiast „Dalej: …”, „Zbieranie na placu” zamiast „Na placu”, przycisk mapy „Włącz przesuwanie i przybliżanie mapy”;
+- godziny: „Godziny otwarcia” w menu mobilnym i „Godziny” w dolnym pasku na telefonie; informacja „Teraz otwarte…” w otwarciu prowadzi do godzin;
+- ikona Instagrama bez zaokrąglenia;
+- formularz kontaktowy w sekcji kontaktu (podgląd bez wysyłki, patrz UZGODNIENIA 33).
+
+Testy (Playwright, Chromium):
+- `acc.js` przy 360, 390 i 1440: Acer z głównej 97 wyników, 2 × C45 + 1 × Nanum C15 = 760,00 PLN, po odświeżeniu bez zmian, pusty dział i brak wyników z komunikatami, brak przewijania w bok, 0 błędów;
+- `r15.js` (r10 bez nieistniejącego już przycisku historii) przy 390, 768 i 1440: menu prowadzi do sekcji, lista, zbieranie na placu, wydruk z kodem QR, 0 błędów;
+- `hist14.js`: historia bez zmian (klik 2018, fokus na wpisie, zaznaczanie przy przewijaniu);
+- formularz kontaktowy przy 390: puste pola pokazują trzy błędy i fokus na polu mail; po wypełnieniu komunikat o wyłączonej wysyłce, adres strony bez zmian, brak żądań wysyłających dane;
+- dolny pasek na telefonie: 4 pozycje po 98 × 60 px, „Godziny” przewija do bloku godzin (70 px od góry okna);
+- axe (wcag2a, wcag2aa, wcag21aa, best-practice): główna, główna z błędami formularza, pusty dział, pełny katalog, zbieranie na placu przy 390 i 1440: 0 naruszeń;
+- teksty względem `materialy/*.txt`: brakuje tylko tekstów usuniętych wcześniej na prośbę zamawiającego (UZGODNIENIA 27, 30, 33), „Copyright © 2009-2021” (zmienione na 2026), „→” (ikona strzałki) oraz starej informacji o podglądzie z kropką „·”, zastąpionej kropką.
+
+Nie sprawdzono: Safari, Firefox, czytniki ekranu.
+

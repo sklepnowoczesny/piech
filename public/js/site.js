@@ -127,15 +127,7 @@ if (counts) {
   fetch('data/rosliny.json').then(r => (r.ok ? r.json() : Promise.reject(r.status))).then(rows => {
     const n = { 6: rows.length };
     for (const r of rows) n[r.dzial] = (n[r.dzial] || 0) + 1;
-    $$('[data-count]', counts).forEach(el => { const v = n[el.dataset.count] || 0; el.textContent = v ? `${v} ${plural(v)}` : ''; });
-    $$('[data-total]').forEach(el => { el.textContent = String(rows.length); });
-    // Podpisy roślin w otwarciu: cena netto z tego samego cennika, po id wiersza
-    const pln = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    $$('[data-tag]').forEach(tag => {
-      const row = rows.find(r => r.id === tag.dataset.tag);
-      const out = $('[data-tag-price]', tag);
-      if (row && out) out.textContent = `${pln.format(row.netto_gr / 100)} PLN netto`;
-    });
+    $$('[data-count]', counts).forEach(el => { const v = n[el.dataset.count] || 0; el.textContent = v ? `${v} ${plural(v)}` : 'brak w cenniku'; el.classList.toggle('is-zero', !v); });
   }).catch(() => {});
 }
 
@@ -246,4 +238,23 @@ if (heroEl) {
   new IntersectionObserver(([e]) => {
     document.documentElement.classList.toggle('p-compact', !e.isIntersecting && e.boundingClientRect.top < 0);
   }, { rootMargin: '-90px 0px 0px 0px' }).observe(heroEl);
+}
+
+// Formularz kontaktowy: podgląd. Nic nie jest wysyłane ani zapisywane.
+const cform = $('[data-contact-form]');
+if (cform) {
+  const f = n => cform.elements[n];
+  const err = (n, id, txt) => { const e = document.getElementById(id); e.textContent = txt; f(n).setAttribute('aria-invalid', txt ? 'true' : 'false'); return !txt; };
+  cform.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = $('[data-contact-msg]', cform);
+    out.hidden = true;
+    const mail = f('email').value.trim(), phone = f('phone').value.trim();
+    const okMail = err('email', 'ce-email', !mail && !phone ? 'Podaj mail albo telefon.' : mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail) ? 'Sprawdź adres mail.' : '');
+    const okMsg = err('msg', 'ce-msg', f('msg').value.trim() ? '' : 'Wpisz wiadomość.');
+    const okRodo = err('rodo', 'ce-rodo', f('rodo').checked ? '' : 'Zaznacz zgodę na przetwarzanie danych.');
+    if (!(okMail && okMsg && okRodo)) { cform.querySelector('[aria-invalid="true"]')?.focus(); return; }
+    out.innerHTML = '<p><strong>Podgląd projektu. Wysyłka wiadomości jest wyłączona.</strong></p><p>Ta wiadomość nie została wysłana. Napisz na <a href="mailto:piech@piech.pl">piech@piech.pl</a> lub zadzwoń: <a href="tel:+48572011275">+48 572 011 275</a>.</p>';
+    out.hidden = false;
+  });
 }

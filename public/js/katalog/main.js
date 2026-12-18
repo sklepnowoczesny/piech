@@ -94,7 +94,7 @@ function syncControls() {
 function fillDeptCounts() {
   const n = { 6: plants.length };
   for (const p of plants) n[p.dzial] = (n[p.dzial] || 0) + 1;
-  $$('[data-count]').forEach(e => { e.textContent = n[e.dataset.count] ? String(n[e.dataset.count]) : ''; });
+  $$('[data-count]').forEach(e => { e.textContent = n[e.dataset.count] ? String(n[e.dataset.count]) : '0'; });
   [...el.deptPick.options].forEach(o => {
     const k = n[o.value] || 0;
     o.dataset.n = k ? String(k) : '';
@@ -304,7 +304,7 @@ function render({ keepLimit = false } = {}) {
   // Licznik i komunikaty
   const names = new Set(items.map(p => p.nazwa)).size;
   el.count.textContent = items.length
-    ? `Liczba pozycji: ${items.length}` + (names !== items.length ? ` · ${names} ${plural(names, 'roślina', 'rośliny', 'roślin')}` : '')
+    ? `Liczba pozycji: ${items.length}` + (names !== items.length ? ` (${names} ${plural(names, 'nazwa', 'nazwy', 'nazw')})` : '')
     : '';
   el.showN.textContent = `(${items.length})`;
   el.info.hidden = items.length === 0;
@@ -335,7 +335,7 @@ function renderEmpty(n) {
       + (state.dzial !== '6' ? `<button type="button" class="p-btn p-btn--line" data-act="dept">Pokaż cały dział</button>` : '')
       + (state.q ? `<button type="button" class="p-btn p-btn--line" data-act="clear-q">Wyczyść wyszukiwanie</button>` : '')
       + (activeFilterCount() ? `<button type="button" class="p-btn p-btn--line" data-act="reset">Wyczyść filtry</button>` : '')
-      + `</p><p class="c-empty__contact">Kontakt: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:+48572011275">+48 572 011 275</a> · <a href="oferta.html?dzial=6" data-act="full">Formularz zamówienia - Wszystkie produkty</a></p>`;
+      + `</p><p class="c-empty__contact">Kontakt: <a href="mailto:piech@piech.pl">piech@piech.pl</a>, tel. <a href="tel:+48572011275">+48 572 011 275</a>.</p><p class="c-empty__contact"><a href="oferta.html?dzial=6" data-act="full">Formularz zamówienia - Wszystkie produkty</a></p>`;
   }
   el.empty.innerHTML = html;
 }
@@ -417,8 +417,8 @@ function renderList(source) {
   el.suma.textContent = sum;
   el.listEmpty.hidden = t.lines > 0;
   el.listFoot.classList.toggle('is-empty', !t.lines);
-  el.listMeta.textContent = t.lines ? `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.` : '';
-  el.dockCount.textContent = `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.`;
+  el.listMeta.textContent = t.lines ? `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')}, ${t.pieces} szt.` : '';
+  el.dockCount.textContent = `${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')}, ${t.pieces} szt.`;
   el.dockTotal.textContent = sum;
   el.barListN.textContent = `(${t.pieces} szt.)`;
   el.orderMeta.textContent = el.listMeta.textContent;
@@ -437,7 +437,7 @@ function renderList(source) {
 function renderSummary(ids, t) {
   let tbl = el.summary.querySelector('.c-sum');
   if (!ids.length) {
-    el.summary.innerHTML = `<div class="c-summary__empty"><p><strong>Lista jest pusta.</strong></p><p>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p><p><a class="p-btn" href="#produkty" data-back-results>Wybierz produkty</a></p></div>`;
+    el.summary.innerHTML = `<div class="c-summary__empty"><p><strong>Lista jest pusta.</strong></p><p>Aby dodać produkt do zamówienia wpisz zamawianą ilość w odpowiednim polu.</p><p><a class="p-btn" href="#produkty" data-back-results>Wróć do wyników</a></p></div>`;
     return;
   }
   if (!tbl) {
@@ -488,7 +488,7 @@ const toastEl = $('[data-toast]');
 let toastT, importing = false;
 function toast(p) {
   if (!p || !toastEl) return;
-  toastEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="c-toast__l">Dodano do listy</span><span class="c-toast__n">${nameHTML(p.nazwa)} · ${esc(p.pojemnik)}</span></span>`;
+  toastEl.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span class="c-toast__l">Dodano do listy</span><span class="c-toast__n">${nameHTML(p.nazwa)}, ${esc(p.pojemnik)}</span></span>`;
   toastEl.classList.remove('is-on'); void toastEl.offsetWidth; toastEl.classList.add('is-on');
   clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 2600);
 }
@@ -809,7 +809,7 @@ function handleShared() {
   } else {
     const pieces = items.reduce((n, [, q]) => n + q, 0);
     const gr = items.reduce((n, [id, q]) => n + q * byId.get(id).netto_gr, 0);
-    meta.textContent = `${items.length} ${plural(items.length, 'pozycja', 'pozycje', 'pozycji')} · ${pieces} szt. · ${money(gr)} PLN`;
+    meta.textContent = `${items.length} ${plural(items.length, 'pozycja', 'pozycje', 'pozycji')}, ${pieces} szt., ${money(gr)} PLN`;
     const mine = store.totals(byId).lines > 0;
     use.textContent = mine ? 'Zastąp moją listę' : 'Wczytaj tę listę';
     add.hidden = !mine;
@@ -819,7 +819,7 @@ function handleShared() {
       items.forEach(([id, q]) => store.setQty(id, replace ? q : store.getQty(id) + q, null));
       importing = false;
       if (state.only) render();
-      done(replace ? 'Wczytano listę z linku.' : 'Dodano pozycje z linku do Twojej listy.');
+      done(replace ? 'Wczytano listę z linku.' : 'Dodano pozycje z linku do mojej listy.');
       $('#zamowienie').scrollIntoView();
       goStep(1, false);
       $('[data-stepbox="1"] .c-stepbox__t').focus({ preventScroll: true });
@@ -935,9 +935,9 @@ function buildPrint() {
   const d = now.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' });
   const h = now.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
   const fields = $$('.c-form .c-field').map(f => { const v = $('input, textarea', f).value.trim(); return `<div class="c-print__field${f.classList.contains('c-field--wide') ? ' c-print__field--wide' : ''}"><span>${esc($('span', f).textContent)}</span>${v ? `<b>${esc(v)}</b>` : ''}</div>`; }).join('');
-  doc.innerHTML = `<header class="c-print__head"><img src="media/logo.png" width="106" height="143" alt=""><div><p class="c-print__addr">24-170 Kurów, ul. Puławska 40<br>droga nr 874 23km/800</p><p class="c-print__addr">+48 572 011 275 · piech@piech.pl<br>www.piech.pl</p></div></header>`
+  doc.innerHTML = `<header class="c-print__head"><img src="media/logo.png" width="106" height="143" alt=""><div><p class="c-print__addr">24-170 Kurów, ul. Puławska 40<br>droga nr 874 23km/800</p><p class="c-print__addr">+48 572 011 275, piech@piech.pl<br>www.piech.pl</p></div></header>`
     + `<h1 class="c-print__t">Moja lista</h1>`
-    + `<p class="c-print__meta">Wydruk: ${d}, ${h} · ${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')} · ${t.pieces} szt.</p>`
+    + `<p class="c-print__meta">Wydruk: ${d}, ${h}. ${t.lines} ${plural(t.lines, 'pozycja', 'pozycje', 'pozycji')}, ${t.pieces} szt.</p>`
     + `<table class="c-print__tbl"><thead><tr><th>Lp.</th><th>Gatunek, odmiana</th><th>Pojemnik [L]</th><th>Wysokość [CM]</th><th class="c-num">Cena netto [PLN]</th><th class="c-num">Ilość [szt.]</th><th class="c-num">Wartość netto [PLN]</th></tr></thead><tbody>`
     + rows.map(([id, q], i) => { const p = byId.get(id); return `<tr><td>${i + 1}.</td><td class="c-print__name">${nameHTML(p.nazwa)}</td><td>${esc(p.pojemnik)}</td><td>${esc(p.wysokosc)}</td><td class="c-num">${money(p.netto_gr)}</td><td class="c-num">${q}</td><td class="c-num">${money(q * p.netto_gr)}</td></tr>`; }).join('')
     + `</tbody><tfoot><tr><td colspan="5">Wartość zamówienia:</td><td class="c-num">${t.pieces}</td><td class="c-num">${money(t.grosze)} PLN</td></tr></tfoot></table>`
@@ -946,7 +946,7 @@ function buildPrint() {
     + ((qr => qr ? `<figure class="c-print__qr">${qr}<figcaption>Zeskanuj telefonem, aby otworzyć tę listę na stronie.</figcaption></figure>` : '')(rows.length ? qrSVG(shareURL()) : ''))
     + `<section class="c-print__form"><h2>Dane do zamówienia</h2><div class="c-print__fields">${fields}</div></section>`
     + `<section class="c-print__terms"><h2>Warunki współpracy</h2>${$$('#wspolpraca .h-terms__col p').map(p => `<p>${esc(p.textContent)}</p>`).join('')}</section>`
-    + `<p class="c-print__foot">Podgląd projektu · Wysyłka zamówień jest wyłączona.</p>`;
+    + `<p class="c-print__foot">Podgląd projektu. Wysyłka zamówień jest wyłączona.</p>`;
 }
 addEventListener('beforeprint', buildPrint);
 $$('[data-print]').forEach(b => b.addEventListener('click', async () => {
@@ -959,7 +959,7 @@ const clearBtn = $('[data-clear-list]');
 let clearArm;
 clearBtn.addEventListener('click', () => {
   if (!clearArm) {
-    clearBtn.textContent = 'Kliknij ponownie, aby wyczyścić';
+    clearBtn.textContent = 'Potwierdź: wyczyść listę';
     clearArm = setTimeout(() => { clearArm = null; clearBtn.textContent = 'Wyczyść listę'; }, 4000);
     return;
   }
@@ -993,7 +993,7 @@ function validateData(show = true) {
   const v = n => F(n).value.trim();
   const errs = [];
   if (!v('name')) errs.push(['name', 'Wpisz nazwę firmy albo imię i nazwisko.']);
-  if (!v('phone') && !v('email')) errs.push(['phone', 'Podaj telefon albo mail, żebyśmy mogli się skontaktować.']);
+  if (!v('phone') && !v('email')) errs.push(['phone', 'Podaj telefon albo mail.']);
   if (v('phone') && v('phone').replace(/\D/g, '').length < 9) errs.push(['phone', 'Numer telefonu wygląda na niepełny.']);
   if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) errs.push(['email', 'Sprawdź adres mail, np. nazwa@firma.pl.']);
   if (v('code') && !/^\d{2}-?\d{3}$/.test(v('code'))) errs.push(['code', 'Kod pocztowy w formacie 00-000.']);
@@ -1011,7 +1011,7 @@ function fillReview() {
   $('[data-review-data]').innerHTML = names.filter(n => F(n).value.trim()).map(n => `<dt>${esc(LBL(n))}</dt><dd>${esc(F(n).value.trim())}</dd>`).join('');
   $('[data-review-list]').innerHTML = store.entries().filter(([id]) => byId.has(id)).map(([id, q]) => {
     const p = byId.get(id);
-    return `<li><span class="c-review__name">${nameHTML(p.nazwa)}</span><span class="c-review__meta">${esc(p.pojemnik)}${p.wysokosc ? ' · ' + esc(p.wysokosc) : ''} · ${q} szt. × ${money(p.netto_gr)} PLN</span><span class="c-review__val p-num">${money(q * p.netto_gr)} PLN</span></li>`;
+    return `<li><span class="c-review__name">${nameHTML(p.nazwa)}</span><span class="c-review__meta">${esc(p.pojemnik)}${p.wysokosc ? ', ' + esc(p.wysokosc) : ''}, ${q} szt. × ${money(p.netto_gr)} PLN</span><span class="c-review__val p-num">${money(q * p.netto_gr)} PLN</span></li>`;
   }).join('');
 }
 function goStep(n, focus = true) {
@@ -1050,11 +1050,11 @@ el.orderForm.addEventListener('submit', e => {
   e.preventDefault();
   if (orderStep !== 3) { goStep(orderStep + 1); return; }
   const rodo = $('#f-rodo');
-  if (!rodo.checked) { fieldError('rodo', 'Zaznacz zgodę, aby wysłać zamówienie.'); rodo.focus(); return; }
+  if (!rodo.checked) { fieldError('rodo', 'Zaznacz zgodę na przetwarzanie danych.'); rodo.focus(); return; }
   fieldError('rodo', '');
   const msg = $('[data-sendmsg]');
   msg.hidden = false;
-  msg.innerHTML = `<p><strong>Podgląd projektu · Wysyłka zamówień jest wyłączona.</strong></p><p>To zamówienie nie zostało wysłane. W tej wersji możesz je wydrukować lub zapisać jako PDF i przesłać na <a href="mailto:piech@piech.pl">piech@piech.pl</a>.</p><p><button type="button" class="p-btn p-btn--line" data-print>Drukuj / zapisz PDF</button></p>`;
+  msg.innerHTML = `<p><strong>Podgląd projektu. Wysyłka zamówień jest wyłączona.</strong></p><p>To zamówienie nie zostało wysłane. W tej wersji możesz je wydrukować lub zapisać jako PDF i przesłać na <a href="mailto:piech@piech.pl">piech@piech.pl</a>.</p><p><button type="button" class="p-btn p-btn--line" data-print>Drukuj lub zapisz PDF</button></p>`;
   $('[data-print]', msg).addEventListener('click', async () => { await loadQR(); buildPrint(); setTimeout(() => print(), 50); });
 });
 
